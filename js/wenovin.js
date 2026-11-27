@@ -264,7 +264,7 @@ export function createWenovIn({ background }){
 			{ id:"hiptown", icon:"☕", name:"Coworking et café", pos:[-HX + 4, 5, 3] },
 			{ id:"robot", icon:"🦾", name:"Plateau robotique · mini-jeu", pos:[HX - 4, 4.6, -4] },
 			{ id:"boutique", icon:"🛍️", name:"Studio e-commerce · autre version du jeu (Master E-Business)", pos:[6, 4.6, PZ + 4] },
-			{ id:"telephone", icon:"📱", name:"Un téléphone vibre sur ce banc… · mini-jeu (Master E-Business)", pos:[8.75, 2.6, 6.45] },
+			{ id:"telephone", icon:"📱", name:"Le téléphone oublié de Camille · mini-jeu (Master E-Business)", pos:[8.75, 2.6, 6.45] },
 			{ id:"biolab", icon:"🧬", name:"Laboratoire bio-data · mini-jeu (en anglais)", pos:[-4, 4.6, PZ + 4] },
 			{ id:"sortir", icon:"🚪", name:"Ressortir dans le quartier", pos:[HX - 4, 4.4, 12] }
 		]

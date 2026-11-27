@@ -1,15 +1,18 @@
 /* Le dossier de Camille (Master E-Business & Marketing Digital).
-   Un téléphone oublié vibre sur un banc jaune du patio de Wenov : c'est celui de Camille, e-commerce manager de Courée,
-   une jeune marque lilloise (fictive). À 18 h, comité Black Friday en visio : Marc, le fondateur, veut −50 % sur tout
-   et 30 000 € de pub sur les réseaux. Camille pensait que c'était une erreur, mais elle est coincée à Euratech.
-   On fouille son téléphone pour monter un dossier de preuves, puis on contredit le comité preuve à l'appui.
+   Le joueur est stagiaire chez Courée, une jeune marque lilloise (fictive), dans ses bureaux de Wenov. Camille, l'e-commerce
+   manager, lui écrit sur Teams : elle a oublié son téléphone en salle de réunion, elle est repartie en télétravail et
+   ne pourra pas le récupérer avant le comité Black Friday de 18 h. Marc, le fondateur, veut −50 % sur tout et 30 000 €
+   de pub sur les réseaux ; Camille pense que c'est une erreur. Elle donne son code et la liste des preuves à réunir.
+   On fouille son téléphone pour monter le dossier, puis on contredit le comité preuve à l'appui (retour au téléphone possible).
+   (Retours de la RP, 27/11/2026 : scénario Teams, liste guidée, captures plus tolérantes, plus de temps, seconde chance.)
    Mécaniques : recherche par mots-clés (à la Her Story), captures d'écran à cadrer, graphique trompeur à démasquer,
    assistant IA qui invente parfois, batterie comme budget, notifications à saisir au vol, navigation privée sur le site,
    et comité en appel vidéo où l'on objecte en gardant le doigt sur la personne qui parle. */
 import { jpoCard } from "./jpo.js?v=8ee610d7d8";
 import { palier } from "./palier.js?v=8ee610d7d8";
 
-const CODE = "2021", T0 = 16*60 + 30, T1 = 18*60, SEC_MIN = 3, BAT0 = 50;
+const CODE = "2021", T0 = 16*60 + 30, T1 = 18*60, SEC_MIN = 4.4, BAT0 = 60;   // ≈ 6 min 30 d'enquête
+const MAXF = 4;   // au-delà de 4 informations dans le cadre, la capture est trop chargée pour convaincre
 const MENTIONS = ["De justesse", "Assez bien", "Bien", "Très bien"];
 
 // informations repérables dans les documents (une capture montre celles qui sont entièrement dans le cadre)
@@ -35,7 +38,7 @@ const CLAIMS = [
 	{ who:"marc", txt:"L'an dernier, le Black Friday a fait +400 % ! Mon graphique parle de lui-même.", need:["vraie"], course:"Web analytics", good:"Bon… +4 %. L'axe ne partait pas de zéro, d'accord. 😶", plan:null },
 	{ who:"helene", txt:"Je rappelle qu'un sweat nous coûte 32,40 € à produire, emballer et livrer.", truth:1, course:"Contrôle de gestion" },
 	{ who:"marc", txt:"Donc −50 % sur tout le site ! On fera du volume, et le volume, c'est de la marge.", need:["perte"], course:"Contrôle de gestion", good:"Vendre à perte… Bon, pas −50 % sur tout.", plan:"promo" },
-	{ who:"bruno", txt:"Côté entrepôt, aucun souci : on suit, quel que soit le volume.", need:["cap", "stock"], course:"E-logistics", good:"Euh… oui, au-delà de 800 colis par jour, ça coince. 😬", plan:"logi" },
+	{ who:"bruno", txt:"Côté entrepôt, aucun souci : on suit, quel que soit le volume.", need:["cap", "stock"], course:"E-logistique", good:"Euh… oui, au-delà de 800 colis par jour, ça coince. 😬", plan:"logi" },
 	{ who:"helene", txt:"Et les retours restent marginaux : 8 % d'après l'assistant IA de Camille.", need:["ret23", "avis"], trap:"ia8", course:"IA appliquée au marketing", good:"23 %… L'IA s'est trompée. Il faut traiter les problèmes de taille.", plan:"retours" },
 	{ who:"ines", txt:"Nos clients fidèles font 60 % du chiffre d'affaires.", truth:1, course:"CRM" },
 	{ who:"marc", txt:"Pour la pub : 30 000 € sur les réseaux sociaux. C'est là que tout se passe.", need:["roas_social"], course:"Acquisition et stratégies de croissance", good:"0,8… on perd de l'argent sur chaque euro investi ? Ah.", plan:"pub" },
@@ -91,14 +94,15 @@ const DOCS = {
 	n12:{ app:"Mail · Blog e-commerce", ic:"✉️", t:"5 erreurs à éviter pour votre Black Friday", d:"mardi", k:"black friday blog conseils erreurs mail ecommerce" }
 };
 // indices : ce qu'il faut chercher pour chaque preuve, du plus discret au plus direct
+// t : la ligne de la liste que Camille envoie sur Teams ; kw : le mot que la liste tape dans la recherche
 const HINTS = [
-	{ need:["vraie"], doc:"chart", h:["Marc t'a envoyé un graphique hier…", "Cherche « graphique »."] },
-	{ need:["perte"], doc:"marge", h:["Hélène suit la marge de chaque produit.", "Cherche « marge »."] },
-	{ need:["cap", "stock"], doc:"logi", h:["L'entrepôt tiendra-t-il la cadence ?", "Cherche « colis »."] },
-	{ need:["ret23", "avis"], doc:"logi", h:["Combien de sweats reviennent ? Bruno en parle.", "Cherche « retours »."] },
-	{ need:["roas_social"], doc:"camp", h:["Inès a fait le bilan des campagnes.", "Cherche « roas »."] },
-	{ need:["cnil", "precoche"], doc:"cnil", h:["Nadia, la juriste, a écrit à Camille.", "Cherche « cookies »."] },
-	{ need:["geo"], doc:"geo", h:["Inès a testé un assistant IA…", "Cherche « assistant »."] }
+	{ need:["vraie"], doc:"chart", t:"Le graphique de Marc sur le BF 2025 (il me paraît bizarre)", kw:"graphique", h:["Marc t'a envoyé un graphique hier…", "Cherche « graphique »."] },
+	{ need:["perte"], doc:"marge", t:"La marge d'un sweat, et ce qu'elle devient à −50 % (tableur d'Hélène)", kw:"marge", h:["Hélène suit la marge de chaque produit.", "Cherche « marge »."] },
+	{ need:["cap", "stock"], doc:"logi", t:"Ce que l'entrepôt LogiNord peut expédier par jour (mail de Bruno)", kw:"colis", h:["L'entrepôt tiendra-t-il la cadence ?", "Cherche « colis »."] },
+	{ need:["ret23", "avis"], doc:"logi", t:"Notre vrai taux de retour sur les sweats (Bruno en parle aussi)", kw:"retours", h:["Combien de sweats reviennent ? Bruno en parle.", "Cherche « retours »."] },
+	{ need:["roas_social"], doc:"camp", t:"Le bilan des campagnes pub d'octobre (rapport d'Inès)", kw:"roas", h:["Inès a fait le bilan des campagnes.", "Cherche « roas »."] },
+	{ need:["cnil", "precoche"], doc:"cnil", t:"La bannière cookies du site (Nadia, la juriste, m'a écrit)", kw:"cookies", h:["Nadia, la juriste, a écrit à Camille.", "Cherche « cookies »."] },
+	{ need:["geo"], doc:"geo", t:"Le test d'Inès sur les assistants IA", kw:"assistant", h:["Inès a testé un assistant IA…", "Cherche « assistant »."] }
 ];
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const rnd = (a, b) => a + Math.random()*(b - a);
@@ -347,6 +351,40 @@ const CSS = `.tp{--ink:#16141f;--ink2:#4a4759;--mut:#8b879a;--line:#e8e5f0;--sof
 .dc-bat-low .tp-status .bat i b{background:#ff5a5f}
 .dc-plan li.ok i{color:var(--ok)}.dc-plan li.ko i{color:var(--ko)}
 .dc-skills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.dc-skills span{border-radius:999px;padding:4px 10px;font:300 12px Inter,Arial,sans-serif;background:var(--soft);color:var(--mut)}.dc-skills span.on{background:var(--okb);color:#0a6b4b}
+/* Teams : Camille écrit au stagiaire depuis son ordinateur (à gauche du téléphone ; en surimpression sur mobile) */
+.tp-side.dc-tm{width:min(350px,28vw);color:var(--ink);text-align:left}
+.dc-tm .loc{font:700 11px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cb971a;margin:0 0 8px}
+.dc-tm .card{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 150px)}
+.dc-tm .hd{background:#4f52b2;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;font:300 13px/1.25 Inter,Arial,sans-serif}
+.dc-tm .hd .av{width:34px;height:34px;flex:none;border-radius:50%;background:linear-gradient(135deg,#cb971a,#b23a24);display:grid;place-items:center;font:700 15px Inter,Arial,sans-serif;position:relative}
+.dc-tm .hd .av:after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#5fd068;border:2px solid #4f52b2}
+.dc-tm .hd b{display:block;font-weight:700}.dc-tm .hd small{opacity:.8}
+.dc-tm .hd .cl{margin-left:auto;border:0;background:none;color:#fff;font-size:20px;cursor:pointer;display:none}
+.dc-tm .msgs{overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:60px}
+.dc-tm .m{background:#f0f0f8;border-radius:4px 14px 14px 14px;padding:8px 10px;font-size:13.5px;line-height:1.4;max-width:92%;animation:tpUp .3s ease both}
+.dc-tm .m.me{background:#e5e6fa;border-radius:14px 4px 14px 14px;align-self:flex-end}
+.dc-tm .m.typ{color:var(--mut)}
+.dc-tm .chips{padding:0 12px 10px;display:flex;flex-direction:column;gap:6px}
+.dc-tm .chips button{border:1.5px solid #4f52b2;background:#fff;color:#4f52b2;border-radius:14px;padding:8px 12px;font:700 13.5px Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.dc-tm .list{border-top:1px solid var(--line);padding:10px 12px 12px;background:#fbfbfd;flex:none}
+.dc-tm .list h5{margin:0 0 4px;font:700 12px Inter,Arial,sans-serif;color:var(--ink2);display:flex;justify-content:space-between}
+.dc-tm .list ol{margin:0;padding:0}
+.dc-tm .list li{list-style:none;display:flex;gap:8px;align-items:flex-start;padding:5px 6px;margin:0 -6px;border-radius:8px;font-size:13px;line-height:1.35;cursor:pointer;color:var(--ink2)}
+.dc-tm .list li:hover{background:#f0f0f8}
+.dc-tm .list li i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #c9c6d4;display:grid;place-items:center;font-size:11px;margin-top:1px}
+.dc-tm .list li.ok{color:var(--mut)}.dc-tm .list li.ok span{text-decoration:line-through}.dc-tm .list li.ok i{background:var(--ok);border-color:var(--ok);color:#fff}
+.dc-tm .list li small{display:block;color:#4f52b2;font-size:11.5px}
+.dc-tm .list p{margin:6px 0 0;font-size:11.5px;color:var(--mut)}
+.dc-tpill{position:absolute;left:12px;top:14px;z-index:31;display:none;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:20px;border:0;background:#4f52b2;color:#fff;font:700 13px Inter,Arial,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.35);cursor:pointer}
+.dc-tpill .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#cb971a,#b23a24);display:grid;place-items:center}
+.dc-tpill s{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff3b30;font:700 11px/20px Inter,Arial,sans-serif;text-decoration:none;display:none}.dc-tpill s.on{display:block}
+.dc-tpill.pulse{animation:tpPulse 1.1s ease-in-out infinite}
+@media (max-width:900px){.dc-tpill{display:flex}.tp .tp-side.dc-tm.open{display:block;position:fixed;left:10px;right:10px;top:64px;transform:none;width:auto;z-index:36}.dc-tm.open .hd .cl{display:block}.dc-tm .card{max-height:calc(100vh - 90px)}.dc-tm .loc,.dc-tm .cur{display:none}}
+@media (max-width:560px){.dc-tpill{top:46px;left:8px;height:32px;font-size:12px}}
+/* retour au comité pendant une recherche */
+.dc-back{position:absolute;left:50%;top:52px;transform:translateX(-50%);z-index:17;border:0;border-radius:20px;height:38px;padding:0 16px;background:#5ff0b4;color:#0f2d22;font:700 13.5px Inter,Arial,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}
+.dc-back.pulse{animation:tpPulse 1.1s ease-in-out infinite}
+.dc-sheet .away{display:block;width:100%;margin-top:8px;border:1.5px solid var(--vio);border-radius:14px;background:#fff;color:var(--vio);font:700 14px Inter,Arial,sans-serif;padding:11px;cursor:pointer}
 `;
 
 export function openDossier(opts = {}){
@@ -358,7 +396,10 @@ export function openDossier(opts = {}){
 
 	const root = document.createElement("div"); root.className = "tp"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Mini-jeu : le dossier de Camille");
 	root.innerHTML = `<button class="tp-x" aria-label="Quitter le jeu">×</button>
-		<div class="tp-side"><p class="k">📍 Wenov · patio, banc jaune</p><h1>Un téléphone vibre sur le banc.</h1><p>Personne autour. L'écran s'allume sans arrêt…</p><p class="cur"></p></div>
+		<div class="tp-side dc-tm"><p class="loc">📍 Wenov · bureaux de Courée, salle de réunion</p>
+			<div class="card"><div class="hd"><span class="av">C</span><span><b>Camille · Teams</b><small>e-commerce manager · en télétravail</small></span><button class="cl" aria-label="Fermer Teams">×</button></div>
+				<div class="msgs"></div><div class="chips"></div><div class="list" hidden></div></div><p class="cur"></p></div>
+		<button class="dc-tpill" aria-label="Ouvrir la conversation Teams avec Camille"><span class="av">C</span>Camille · Teams<s></s></button>
 		<div class="tp-hint"></div>
 		<div class="tp-wrap"><div class="tp-flip">
 			<div class="tp-front"><div class="tp-scr">
@@ -401,7 +442,7 @@ export function openDossier(opts = {}){
 				<div class="tp-banners"></div>
 				<div class="tp-homebar"></div>
 			</div></div>
-			<div class="tp-backf"><div class="cam"></div><div class="tp-postit">Code = l'année où j'ai lancé Courée 😉<small>— C.</small></div><div class="logo">Camille</div></div>
+			<div class="tp-backf"><div class="cam"></div><div class="tp-postit">Comité BF : 18 h, en visio !<small>— C.</small></div><div class="logo">Camille</div></div>
 		</div></div>`;
 	document.body.appendChild(root);
 
@@ -451,11 +492,10 @@ export function openDossier(opts = {}){
 		const n = document.createElement("div"); n.className = "tp-nt"; n.innerHTML = `<span class="ic" style="color:${c}">${ic}</span><span><b>${who}<small>maintenant</small></b>${txt}</span>`;
 		$(".tp-notifs").prepend(n); vibrate();
 	}));
-	later(4200, () => { if(view === "lock") hint("Glisse l'écran vers le haut pour le déverrouiller", 0); });
 	function vibrate(){ flip.classList.remove("buzz"); void flip.offsetWidth; flip.classList.add("buzz"); play("pop"); buzz([40, 60, 40]); }
 	let code = "", flipped = false, padOn = false, tries = 0, unlocked = false;
 	const pad = $(".tp-pad");
-	function showPad(on){ padOn = on; pad.classList.toggle("on", on); if(on){ hint("Il faut le code de Camille…", 0); later(9000, () => { if(!unlocked && !flipped) padHint("Les gens notent souvent leur code… regarde au dos du téléphone : glisse-le sur le côté."); }); } }
+	function showPad(on){ padOn = on; pad.classList.toggle("on", on); if(on){ hint("Tape le code que Camille t'a donné sur Teams", 0); padHint(said.has("code") ? "Camille, sur Teams : « Le code, c'est 2021 »" : ""); } }
 	function padHint(t){ pad.querySelector(".hintc").textContent = t; }
 	function dotsCode(){ pad.querySelectorAll(".dots i").forEach((d, i) => d.classList.toggle("f", i < code.length)); }
 	pad.addEventListener("click", e => {
@@ -467,16 +507,68 @@ export function openDossier(opts = {}){
 		if(code.length === 4) later(180, () => {
 			if(code === CODE) return unlock();
 			tries++; code = ""; dotsCode(); const d = pad.querySelector(".dots"); d.classList.remove("err"); void d.offsetWidth; d.classList.add("err"); buzz(120); play("bad");
-			padHint(tries === 1 ? "Code incorrect. Camille a peut-être laissé un indice… au dos du téléphone ?" : tries === 2 ? "Retourne le téléphone : glisse-le vers la gauche ou la droite." : "Le post-it parle de l'année où Camille a lancé Courée. Regarde bien le fond d'écran 😉");
+			padHint("Code incorrect. Camille l'a écrit sur Teams : 2021 (l'année du lancement de Courée).");
 		});
 	});
-	function setFlip(on){ flipped = on; flip.classList.toggle("back", on); play("pop"); if(on) hint("Un post-it ! Glisse encore pour retourner le téléphone", 0); else if(!unlocked) hint(padOn ? "Tape le code" : "Glisse vers le hautpour taper le code".replace("hautpour", "haut pour"), 0); }
+	function setFlip(on){ flipped = on; flip.classList.toggle("back", on); play("pop"); if(on) hint("Un post-it de Camille. Glisse encore pour retourner le téléphone", 0); else if(!unlocked) hint(padOn ? "Tape le code donné par Camille" : "Glisse l'écran vers le haut pour taper le code", 0); }
 	function unlock(){
 		unlocked = true; play("good"); buzz(30); hint(""); go("home");
-		badge("messages", 2); pulseApp("messages", true);
-		later(800, () => banner({ ic:"💬", c:"#22b35e", who:"Inès", txt:"Camille ? Tu as débloqué ton tel ! Réponds-moi 🙏", go:"messages" }));
-		later(1500, () => { if(view === "home") hint("Ouvre Messages pour lire ce qu'Inès écrit", 0); });
+		if(!said.has("brief")) brief();
+		startInvestigation();
 	}
+
+	/* ---------- Teams : Camille guide le stagiaire depuis son ordinateur ---------- */
+	const TM = $(".dc-tm"), tmMsgs = TM.querySelector(".msgs"), tmChips = TM.querySelector(".chips"), tmList = TM.querySelector(".list"), pill = $(".dc-tpill");
+	let tmUnread = 0, tmQueue = Promise.resolve(), tmOk = new Set();
+	const tmOpen = () => getComputedStyle(pill).display === "none" || TM.classList.contains("open");
+	function tmBadge(n){ tmUnread = n; const s = pill.querySelector("s"); s.textContent = n; s.classList.toggle("on", !!n); pill.classList.toggle("pulse", !!n); }
+	function tmAdd(txt, me){ const m = document.createElement("div"); m.className = "m" + (me ? " me" : ""); m.innerHTML = txt; tmMsgs.appendChild(m); tmMsgs.scrollTop = tmMsgs.scrollHeight; if(!me && !tmOpen()) tmBadge(tmUnread + 1); }
+	// Camille écrit : « … » puis le message, à la suite des précédents
+	function tsay(txt, delay = 900){
+		tmQueue = tmQueue.then(() => new Promise(res => {
+			const t = document.createElement("div"); t.className = "m typ"; t.textContent = "Camille écrit…";
+			later(delay*.3, () => { tmMsgs.appendChild(t); tmMsgs.scrollTop = tmMsgs.scrollHeight; });
+			later(delay, () => { t.remove(); tmAdd(txt); play("pop"); res(); });
+		}));
+		return tmQueue;
+	}
+	function tmSetChips(opts, cb){ tmChips.innerHTML = opts.map((o, i) => `<button data-tc="${i}">${o}</button>`).join(""); tmChips._cb = cb; tmChips._opts = opts; }
+	tmChips.addEventListener("click", e => { const b = e.target.closest("[data-tc]"); if(!b) return; const txt = tmChips._opts[+b.dataset.tc], cb = tmChips._cb; tmChips.innerHTML = ""; tmAdd(txt, true); play("pop"); cb && cb(); });
+	pill.addEventListener("click", () => { TM.classList.add("open"); tmBadge(0); play("pop"); });
+	TM.querySelector(".cl").addEventListener("click", () => { TM.classList.remove("open"); play("pop"); });
+	function renderList(){
+		if(!said.has("brief")) return;
+		const n = HINTS.filter(h => covered(h.need)).length;
+		tmList.hidden = false;
+		tmList.innerHTML = `<h5><span>📋 Les preuves à réunir</span><span>${n} / ${HINTS.length}</span></h5><ol>${HINTS.map((h, i) => { const ok = covered(h.need); return `<li class="${ok ? "ok" : ""}" data-li="${i}"><i>${ok ? "✓" : ""}</i><span>${h.t}${!ok && h.shown ? `<small>🔎 cherche « ${h.kw} »</small>` : ""}</span></li>`; }).join("")}</ol><p>Touche une ligne pour lancer la recherche. Une preuve est cochée quand sa capture est nette.</p>`;
+		// Camille réagit à chaque nouvelle preuve
+		HINTS.forEach((h, i) => { if(covered(h.need) && !tmOk.has(i)){ tmOk.add(i); if(investigating) tsay(n === HINTS.length ? "Tout y est !! 🎉 Tu peux rejoindre la visio depuis l'appli Dossier, sans attendre 18 h." : `Parfait, c'est exactement ça 👌 (${n}/${HINTS.length})`, 700); } });
+	}
+	tmList.addEventListener("click", e => {
+		const li = e.target.closest("[data-li]"); if(!li || !unlocked || (cm && !cm.away && view === "comite")) return;
+		const h = HINTS[+li.dataset.li]; h.shown = true; TM.classList.remove("open"); play("pop");
+		input.value = h.kw; go("search"); renderResults(); renderList();
+	});
+	function teamsIntro(){
+		if(!tmOpen()) TM.classList.add("open");          // sur mobile, la conversation s'ouvre d'elle-même
+		tsay("Salut ! C'est Camille 👋 Tu es encore dans les bureaux, à Wenov ?", 700);
+		tsay("J'ai oublié mon téléphone sur la table de la salle de réunion 🤦‍♀️ Je suis repartie en télétravail et je n'aurai pas le temps de repasser avant le comité de 18 h.", 1700);
+		tsay("Marc veut −50 % sur tout le site et 30 000 € de pub sur les réseaux sociaux. Je suis sûre que c'est une erreur, mais il ne croit que les chiffres.", 1900);
+		tsay("Tout ce qu'il faut est dans mon téléphone : mails, tableaux, rapports. Tu veux bien monter le dossier de preuves pour moi ?", 1600)
+			.then(() => tmSetChips(["Oui, je m'en occupe !"], () => brief()));
+	}
+	function brief(){
+		if(said.has("brief")) return; said.add("brief"); said.add("code");
+		tmChips.innerHTML = "";
+		tsay("Merci !! 🙏 Le code, c'est <b>2021</b> (l'année où j'ai lancé Courée).", 800);
+		tsay("Voici ma liste 👇 Pour chaque point : cherche le document avec la loupe en haut de l'accueil, puis 📸 capture <b>juste le passage</b> qui prouve quelque chose.", 1500).then(renderList);
+		tsay("À 18 h, Inès t'appelle en visio et tu montres les captures au comité. Si une preuve te manque, tu pourras retourner dans le téléphone pendant la réunion.", 1700)
+			.then(() => later(2600, () => TM.classList.remove("open")));
+		if(padOn) padHint("Camille, sur Teams : « Le code, c'est 2021 »");
+		later(2400, () => { if(!unlocked) hint(padOn ? "Tape le code : 2021" : "Glisse l'écran du téléphone vers le haut, puis tape le code 2021", 0); });
+	}
+	later(1200, teamsIntro);
+	later(8200, () => { if(view === "lock" && !padOn) hint("Lis le message de Camille sur Teams, puis glisse l'écran vers le haut", 0); });
 
 	/* ---------- bannières et notifications ---------- */
 	let banT = 0;
@@ -494,35 +586,14 @@ export function openDossier(opts = {}){
 	function keepNotif(id){ const facts = [...new DOMParser().parseFromString(DOCS[id].body(), "text/html").querySelectorAll("[data-f]")].map(n => n.dataset.f); addCapture(id, facts, true); }
 
 	/* ---------- Messages ---------- */
-	const THREAD = [["t", "Aujourd'hui 16:12"], ["in", "Camille ?? Le comité Black Friday est à 18 h 😱"], ["in", "Marc veut −50 % sur tout + 30 000 € de pub. Tu avais dit que tu monterais un dossier…"]];
-	let chips = null, typing = false;
+	// les messages reçus par Camille (lecture seule) : Inès s'inquiète du comité
+	const THREAD = [["t", "Aujourd'hui 16:12"], ["in", "Camille ?? Le comité Black Friday est à 18 h 😱"], ["in", "Marc veut −50 % sur tout + 30 000 € de pub. Tu avais dit que tu monterais un dossier…"], ["in", "Ah, tu as oublié ton tel ici ? Ton stagiaire s'en occupe, top 👍 Je l'appelle à 18 h."]];
 	function renderMessages(){
 		const v = V("messages"); badge("messages", 0); pulseApp("messages", false);
 		v.innerHTML = `<div class="tp-ah"><span class="back" data-go="home">‹ Accueil</span><h2>Inès</h2><small style="color:var(--mut)">head of growth chez Courée</small></div>
-			<div class="tp-ab"><div class="tp-th">${THREAD.map(([w, txt]) => w === "t" ? `<small class="t">${txt}</small>` : `<div class="tp-bub ${w === "me" ? "me" : ""}">${txt}</div>`).join("")}${typing ? `<div class="tp-bub typing">…</div>` : ""}</div></div>
-			${chips ? `<div class="tp-chips">${chips.opts.map((o, i) => `<button data-chip="${i}">${o}</button>`).join("")}</div>` : ""}`;
+			<div class="tp-ab"><div class="tp-th">${THREAD.map(([w, txt]) => w === "t" ? `<small class="t">${txt}</small>` : `<div class="tp-bub ${w === "me" ? "me" : ""}">${txt}</div>`).join("")}</div></div>`;
 		const ab = v.querySelector(".tp-ab"); ab.scrollTop = ab.scrollHeight;
-		if(!said.has("met")){ said.add("met"); later(600, () => setChips(["Ce n'est pas Camille. J'ai trouvé son téléphone sur un banc, à Wenov."], meetInes)); }
 	}
-	function setChips(opts, cb){ chips = { opts, cb }; if(view === "messages") renderMessages(); }
-	function say(txt, delay = 900){
-		return new Promise(res => {
-			later(delay*.35, () => { typing = true; if(view === "messages") renderMessages(); });
-			later(delay, () => { typing = false; THREAD.push(["in", txt]); if(view === "messages"){ renderMessages(); play("pop"); } else { badge("messages", 1); banner({ ic:"💬", c:"#22b35e", who:"Inès", txt, go:"messages" }); } res(); });
-		});
-	}
-	async function meetInes(){
-		await say("Quoi ?! 😳 Camille est coincée à Euratech…", 900);
-		await say("Elle voulait montrer à Marc que son plan est une erreur, chiffres à l'appui. Tout est dans son téléphone : mails, tableaux, rapports.", 1700);
-		await say("Tu veux bien monter le dossier ? Cherche les preuves, fais des captures d'écran, et à 18 h tu me rejoins en visio. Je dirai que tu es son stagiaire 😅", 1900);
-		setChips(["OK, je m'en occupe !"], async () => {
-			await say("Merci !! 🙏 Commence par la recherche, en haut de l'accueil. Essaie « black friday ».", 1000);
-			startInvestigation();
-		});
-	}
-	V("messages").addEventListener("click", e => {
-		const ch = e.target.closest("[data-chip]"); if(ch && chips){ const c = chips; chips = null; THREAD.push(["me", c.opts[+ch.dataset.chip]]); renderMessages(); play("pop"); c.cb && c.cb(); }
-	});
 
 	/* ---------- l'enquête : temps, batterie, indices ---------- */
 	let invT = 0, lastProgress = 0, hintLevel = 0, docOpenedAt = 0;
@@ -539,15 +610,15 @@ export function openDossier(opts = {}){
 	function tickHints(){
 		if(!investigating || comiteOn) return;
 		const idle = invT - lastProgress, h = nextHint();
-		if(!h){ if(!said.has("allDone")){ said.add("allDone"); say("Ton dossier a l'air complet ! Tu peux rejoindre la visio depuis l'appli Dossier, sans attendre 18 h.", 600); pulseApp("dossier", true); } return; }
+		if(!h){ if(!said.has("allDone")){ said.add("allDone"); pulseApp("dossier", true); hint("Dossier complet : rejoins la visio depuis l'appli Dossier", 6000); } return; }
 		// dans un document utile mais pas encore capturé
 		if(view === "doc" && curDoc && !cropOn){
 			const d = curDoc, inDoc = HINTS.filter(x => !covered(x.need) && x.doc === d);
 			if(d === "chart" && !axisDone && invT - docOpenedAt > 7 && hintLevel < 9){ hintLevel = 9; return hint("💡 Ce graphique part de 9 900… Fais glisser l'axe vers le bas pour le remettre à zéro.", 6000); }
 			if(inDoc.length && invT - docOpenedAt > 9 && hintLevel < 8 && (d !== "chart" || axisDone)){ hintLevel = 8; $(".dc-shot") && $(".dc-shot").classList.add("hot"); return hint("💡 Il y a une preuve ici : 📸 capture-la, en cadrant juste le bon passage.", 6000); }
 		}
-		if(idle > 11 && hintLevel < 1){ hintLevel = 1; showTip("💡 " + h.h[0]); }
-		else if(idle > 21 && hintLevel < 2){ hintLevel = 2; showTip("💡 " + h.h[1]); }
+		if(idle > 14 && hintLevel < 1){ hintLevel = 1; showTip("💡 " + h.h[0]); }
+		else if(idle > 26 && hintLevel < 2){ hintLevel = 2; h.shown = true; renderList(); showTip("💡 " + h.h[1] + " (ou touche la ligne dans la liste de Camille)"); }
 	}
 	function showTip(t){ if(view !== "search") hint(t, 6000); else { const ab = V("search").querySelector(".tp-ab"), old = ab.querySelector(".dc-tip"); old && old.remove(); ab.insertAdjacentHTML("afterbegin", `<div class="dc-tip">${t}</div>`); } }
 	function die(){
@@ -592,7 +663,7 @@ export function openDossier(opts = {}){
 		spend(.3); docOpenedAt = invT; if(hintLevel >= 8) hintLevel = 0;
 		const v = V("doc");
 		v.innerHTML = `<div class="tp-ah"><span class="back" data-back="1">‹ ${{ dossier:"Dossier", home:"Accueil", assistant:"Assistant", web:"Navigateur" }[backTo] || "Recherche"}</span><h2 style="font-size:21px">${d.t}</h2><small style="color:var(--mut)">${d.ic} ${d.app} · ${d.d}</small></div>
-			<div class="tp-ab dc-area">${d.body ? d.body() : `<p class="dc-meta">Rien d'utile pour le comité ici.</p>`}</div>${d.body && investigating ? `<button class="dc-shot">📸 Capturer</button>` : ""}`;
+			<div class="tp-ab dc-area">${d.body ? d.body() : `<p class="dc-meta">Rien d'utile pour le comité ici.</p>`}</div>${d.body && (investigating || (cm && cm.away)) ? `<button class="dc-shot">📸 Capturer</button>` : ""}`;
 		go("doc");
 		if(id === "chart") drawChart();
 	}
@@ -620,14 +691,14 @@ export function openDossier(opts = {}){
 		V("doc").appendChild(o); drawCrop();
 		o.querySelector(".no").addEventListener("click", endCrop);
 		o.querySelector(".yes").addEventListener("click", takeShot);
-		if(!said.has("cropTip")){ said.add("cropTip"); hint("Ajuste le cadre avec les coins : garde seulement le passage qui prouve quelque chose", 5000); }
+		if(!said.has("cropTip")){ said.add("cropTip"); hint("Touche le passage qui prouve quelque chose : le cadre se place dessus. Les coins servent à ajuster.", 6000); }
 	}
 	function factsIn(){
 		const out = [];
 		V("doc").querySelectorAll(".dc-area [data-f]").forEach(n => {
 			if(n.classList.contains("dc-vraie") && !axisDone) return n.classList.remove("dc-in-frame");
 			const r = localRect(n), ox = Math.min(r.x + r.w, crop.x + crop.w) - Math.max(r.x, crop.x), oy = Math.min(r.y + r.h, crop.y + crop.h) - Math.max(r.y, crop.y);
-			const inside = r.w > 0 && ox >= r.w*.8 && oy >= r.h*.6;
+			const inside = r.w > 0 && ox >= r.w*.6 && oy >= r.h*.5;
 			n.classList.toggle("dc-in-frame", inside); if(inside) out.push(n.dataset.f);
 		});
 		return out;
@@ -636,8 +707,16 @@ export function openDossier(opts = {}){
 		const f = V("doc").querySelector(".dc-frame"); if(!f) return;
 		Object.assign(f.style, { left:crop.x + "px", top:crop.y + "px", width:crop.w + "px", height:crop.h + "px" });
 		const n = factsIn().length, s = V("doc").querySelector(".dc-cbar span");
-		s.textContent = n === 0 ? "Aucune info chiffrée dans le cadre" : n <= 2 ? `${n} info${n > 1 ? "s" : ""} : capture nette` : `${n} infos : trop chargé, resserre le cadre`;
-		s.className = n === 0 || n > 2 ? "warn" : "okk";
+		s.textContent = n === 0 ? "Rien d'utile dans le cadre : touche un passage" : n <= MAXF ? `${n} info${n > 1 ? "s" : ""} : capture nette` : `${n} infos : trop chargé, resserre le cadre`;
+		s.className = n === 0 || n > MAXF ? "warn" : "okk";
+	}
+	// le cadre saute sur le passage touché (une ligne de tableau, une phrase de mail…)
+	function snapAt(lx, ly){
+		const n = [...V("doc").querySelectorAll(".dc-area [data-f]")].filter(n => !(n.classList.contains("dc-vraie") && !axisDone)).map(n => ({ n, r:localRect(n) }))
+			.filter(({ r }) => lx >= r.x - 6 && lx <= r.x + r.w + 6 && ly >= r.y - 6 && ly <= r.y + r.h + 6).sort((a, b) => a.r.w*a.r.h - b.r.w*b.r.h)[0];
+		if(!n) return false;
+		const r = n.r, P = 8; crop = { x:Math.max(4, r.x - P), y:Math.max(96, r.y - P), w:Math.min(382, r.w + 2*P), h:Math.max(40, r.h + 2*P) };
+		play("pop"); buzz(10); drawCrop(); return true;
 	}
 	function endCrop(){ cropOn = false; V("doc").classList.remove("cropping"); const o = V("doc").querySelector(".dc-crop"); o && o.remove(); V("doc").querySelectorAll(".dc-in-frame").forEach(n => n.classList.remove("dc-in-frame")); }
 	function takeShot(){
@@ -648,7 +727,7 @@ export function openDossier(opts = {}){
 		$(".dc-shot") && $(".dc-shot").classList.remove("hot");
 	}
 	function addCapture(doc, facts, fromNotif){
-		const blur = facts.length > 2;
+		const blur = facts.length > MAXF;
 		captures.push({ id:++capSeq, doc, facts, blur });
 		badge("dossier", captures.length);
 		if(HINTS.some(h => h.need.some(f => facts.includes(f))) && !blur){
@@ -659,7 +738,11 @@ export function openDossier(opts = {}){
 				texte:"À 18 h, le comité Black Friday commence en visio. D'ici là : les marges, la logistique, la pub, le RGPD… et un assistant IA qui invente parfois.",
 				suite:"Monter tout le dossier (≈ 7 min)" }).then(() => { paused = false; lastTs = 0; }); }); }
 		}
-		hint(fromNotif ? "📌 Notification gardée dans le Dossier" : facts.length === 0 ? "Capture sans info chiffrée… elle ne prouvera pas grand-chose" : blur ? "Capture trop chargée : au comité, on ne verra pas ce que tu veux montrer" : "📁 Capture ajoutée au Dossier", 3200);
+		hint(fromNotif ? "📌 Notification gardée dans le Dossier" : facts.length === 0 ? "Capture sans info utile… elle ne prouvera pas grand-chose" : blur ? "Capture trop chargée : reprends-la en touchant juste le bon passage" : cm && cm.away ? "📁 Capture ajoutée : reviens au comité (bouton vert en haut)" : "📁 Capture ajoutée au Dossier", 3600);
+		if(!fromNotif && blur && !said.has("tmBlur")){ said.add("tmBlur"); tsay("Ta capture est un peu chargée, Marc va s'y perdre 😅 Reprends-la en touchant juste le passage utile. Tu peux supprimer l'ancienne dans le Dossier.", 900); }
+		if(!fromNotif && !facts.length && !said.has("tmZero")){ said.add("tmZero"); tsay("Cette capture ne montre aucun chiffre utile. Dans un document, touche la ligne ou la phrase qui prouve quelque chose : le cadre se place dessus.", 900); }
+		renderList();
+		if(cm && cm.away){ const b = $(".dc-back"); b && b.classList.add("pulse"); }
 		if(fromNotif) play("stamp");
 	}
 
@@ -672,7 +755,7 @@ export function openDossier(opts = {}){
 			${investigating ? `<button class="tp-btn" data-a="join">Rejoindre la visio maintenant</button><p class="dc-meta" style="text-align:center">Sinon, le comité commence à 18:00.</p>` : ""}</div>`;
 	}
 	V("dossier").addEventListener("click", e => {
-		const del = e.target.closest("[data-del]"); if(del){ const i = captures.findIndex(c => c.id === +del.dataset.del); if(i >= 0) captures.splice(i, 1); badge("dossier", captures.length); renderDossier(); play("pop"); return; }
+		const del = e.target.closest("[data-del]"); if(del){ const i = captures.findIndex(c => c.id === +del.dataset.del); if(i >= 0) captures.splice(i, 1); badge("dossier", captures.length); renderDossier(); renderList(); play("pop"); return; }
 		const c = e.target.closest("[data-cap]"); if(c){ const cp = captures.find(x => x.id === +c.dataset.cap); if(cp) openDoc(cp.doc, "dossier"); return; }
 		if(e.target.closest("[data-a=join]")){ play("pop"); incomingCall(); }
 	});
@@ -724,14 +807,15 @@ export function openDossier(opts = {}){
 	let cm = null;
 	function startComite(){
 		hint(""); go("comite"); onEvent && onEvent("stage", "Le comité de 18 h");
-		cm = { i:-1, t:0, dur:0, cred:50, res:[], hold:null, sheet:false, wait:0, typed:0 };
+		const ob = $(".dc-back"); ob && ob.remove();
+		cm = { i:-1, t:0, dur:0, cred:50, res:[], hold:null, sheet:false, wait:0, typed:0, away:false, tries:0 };
 		const v = V("comite");
 		v.innerHTML = `<div class="top">Crédibilité<span class="dc-cred"><i style="width:50%"></i></span></div>
 			<div class="dc-grid">${Object.entries(PEOPLE).map(([k, p]) => `<div class="dc-tile ${k === "ines" ? "" : ""}" data-p="${k}"><span class="av" style="background:${p.c}">${p.n[0]}</span><span class="nm">${p.n}<small>${p.r}</small></span><span class="ring"></span></div>`).join("")}</div>
 			<div class="dc-sub"></div><div class="dc-tbar"><i></i></div><div class="dc-react"></div>`;
 		const c = document.createElement("div"); c.className = "tp-coach";
 		c.innerHTML = `<div><h3>Le comité, en direct</h3><p>Marc, Hélène et Bruno vont défendre le plan. Inès est de ton côté. Tu as ${captures.length} capture${captures.length > 1 ? "s" : ""} dans ton dossier.</p>
-			<ul><li>✋ <span>Quand quelqu'un dit quelque chose de <b>faux</b>, <b>garde le doigt appuyé sur son visage</b>, puis montre la bonne capture.</span></li><li>⚠️ <span>Contredire une chose vraie, ou montrer une preuve à côté, te fait perdre en crédibilité.</span></li></ul>
+			<ul><li>✋ <span>Quand quelqu'un dit quelque chose de <b>faux</b>, <b>garde le doigt appuyé sur son visage</b>, puis montre la bonne capture.</span></li><li>📱 <span>Une preuve manque, ou ta capture est floue ? Pendant l'objection, <b>retourne dans le téléphone</b> : Inès fait patienter le comité.</span></li><li>⚠️ <span>Contredire une chose vraie, ou montrer une preuve à côté, te fait perdre en crédibilité.</span></li></ul>
 			<button class="tp-btn" data-a="cgo">C'est parti</button></div>`;
 		v.appendChild(c); c.querySelector("[data-a=cgo]").addEventListener("click", () => { c.remove(); play("chime"); nextClaim(); });
 	}
@@ -741,13 +825,13 @@ export function openDossier(opts = {}){
 		cm.i++; const v = V("comite");
 		v.querySelectorAll(".dc-tile").forEach(n => n.classList.remove("talk"));
 		if(cm.i >= CLAIMS.length) return endComite();
-		const c = CLAIMS[cm.i]; cm.t = 0; cm.dur = Math.max(7, c.txt.length*.075) + 2; cm.typed = 0; cm.done = false;
+		const c = CLAIMS[cm.i]; cm.t = 0; cm.dur = Math.max(9, c.txt.length*.09) + 3; cm.typed = 0; cm.done = false; cm.tries = 0;
 		v.querySelector(`[data-p="${c.who}"]`).classList.add("talk");
 		v.querySelector(".dc-sub").innerHTML = `<b>${PEOPLE[c.who].n}</b><span></span>`;
 		react("");
 	}
 	function tickComite(dt){
-		if(!cm || cm.i < 0 || cm.i >= CLAIMS.length || cm.sheet || cm.pause) return;
+		if(!cm || cm.i < 0 || cm.i >= CLAIMS.length || cm.sheet || cm.pause || cm.away) return;
 		const c = CLAIMS[cm.i], v = V("comite");
 		cm.t += dt;
 		const n = Math.min(c.txt.length, Math.floor(cm.t*38)); if(n !== cm.typed){ cm.typed = n; v.querySelector(".dc-sub span").textContent = c.txt.slice(0, n); }
@@ -765,8 +849,14 @@ export function openDossier(opts = {}){
 			const f = cap.facts, good = !cap.blur && c.need.some(x => f.includes(x));
 			if(good){ cm.res.push({ c, r:"won" }); setCred(+8); txt = `✋ Objection retenue ! ${PEOPLE[c.who].n} : « ${c.good} »`; cls = "ok"; play("good"); buzz([20, 40, 20]); wait = 3400; }
 			else if(c.trap && f.includes(c.trap)){ cm.res.push({ c, r:"trap" }); setCred(-15); txt = "Hélène : « C'est justement le chiffre de l'IA… sans source. » Tu as montré la même erreur. 😬"; cls = "ko"; play("bad"); wait = 3600; }
-			else if(cap.blur){ cm.res.push({ c, r:"blur" }); setCred(-8); txt = "Marc : « On ne voit rien sur ta capture, il y a trop de chiffres. »"; cls = "ko"; play("bad"); }
-			else { cm.res.push({ c, r:"off" }); setCred(-8); txt = "Marc : « Et alors ? Ça ne prouve pas ce que tu dis. »"; cls = "ko"; play("bad"); }
+			else {
+				const r = cap.blur ? "blur" : "off", t0 = cap.blur ? "Marc : « On ne voit rien sur ta capture, il y a trop de chiffres. »" : "Marc : « Et alors ? Ça ne prouve pas ce que tu dis. »";
+				play("bad");
+				// seconde chance : une autre capture, ou un détour par le téléphone
+				if(cm.tries < 1){ cm.tries++; setCred(-4); react(t0 + " Inès : « Montre une autre preuve, ou va la chercher dans le téléphone ! »", "ko");
+					later(2600, () => { cm.pause = false; cm.done = false; cm.t = Math.min(cm.t, cm.dur - 8); }); return; }
+				cm.res.push({ c, r }); setCred(-8); txt = t0; cls = "ko";
+			}
 		}
 		react(txt, cls);
 		later(wait, () => { cm.pause = false; nextClaim(); });
@@ -774,13 +864,22 @@ export function openDossier(opts = {}){
 	function openSheet(){
 		cm.sheet = true;
 		const s = document.createElement("div"); s.className = "dc-sheet";
-		s.innerHTML = `<h3>✋ Objection ! Quelle preuve montres-tu ?</h3><p>${PEOPLE[CLAIMS[cm.i].who].n} : « ${CLAIMS[cm.i].txt} »</p>${captures.length ? captures.map(cp => capHTML(cp, 0)).join("") : `<p class="dc-empty">Ton dossier est vide…</p>`}<button class="cancel">Finalement, je ne dis rien</button>`;
+		s.innerHTML = `<h3>✋ Objection ! Quelle preuve montres-tu ?</h3><p>${PEOPLE[CLAIMS[cm.i].who].n} : « ${CLAIMS[cm.i].txt} »</p>${captures.length ? captures.map(cp => capHTML(cp, 0)).join("") : `<p class="dc-empty">Ton dossier est vide…</p>`}<button class="away" data-a="away">📱 Chercher la preuve dans le téléphone</button><button class="cancel">Finalement, je ne dis rien</button>`;
 		V("comite").appendChild(s);
 		s.addEventListener("click", e => {
 			const c = e.target.closest("[data-cap]");
 			if(c){ const cp = captures.find(x => x.id === +c.dataset.cap); s.remove(); cm.sheet = false; cm.done = true; resolve(cp); return; }
+			if(e.target.closest("[data-a=away]")){ s.remove(); cm.sheet = false; goAway(); return; }
 			if(e.target.closest(".cancel")){ s.remove(); cm.sheet = false; }
 		});
+	}
+	// pendant l'objection : Inès fait patienter, on retourne fouiller le téléphone, on capture, on revient
+	function goAway(){
+		cm.away = true; play("pop"); setCred(-2);
+		const b = document.createElement("button"); b.className = "dc-back"; b.textContent = "↩ Retour au comité · Marc attend";
+		b.addEventListener("click", () => { b.remove(); cm.away = false; play("pop"); go("comite"); react("Inès : « Le voilà ! Vas-y. »", ""); openSheet(); });
+		scrEl.appendChild(b); go("search"); renderResults();
+		hint("Trouve le document, 📸 capture le bon passage, puis reviens avec le bouton vert", 6000);
 	}
 	function endComite(){
 		const won = cm.res.filter(r => r.r === "won").length, errs = cm.res.filter(r => ["wrong", "trap"].includes(r.r)).length;
@@ -813,7 +912,7 @@ export function openDossier(opts = {}){
 			${jpoCard()}${openLead ? `<button class="tp-alt" data-a="lead">📄 Recevoir la plaquette du master</button>` : ""}
 			${formation && formation.url ? `<a class="tp-alt" href="${formation.url}" target="_blank" rel="noopener">Découvrir le Master E-Business & Marketing Digital ↗</a>` : ""}
 			${toggleFav ? `<button class="tp-alt" data-a="fav">${isFav() ? "♥ Dans mon carnet" : "♡ Ajouter à mon carnet"}</button>` : ""}
-			<button class="tp-alt" data-a="quit">Reposer le téléphone sur le banc</button></div>`;
+			<button class="tp-alt" data-a="quit">Reposer le téléphone sur la table</button></div>`;
 	}
 	V("end").addEventListener("click", e => {
 		const a = e.target.closest("[data-a]"); if(!a) return; const k = a.dataset.a;
@@ -832,7 +931,11 @@ export function openDossier(opts = {}){
 		if(e.target.closest(".tp-homebar")){ g = { kind:"home", x:e.clientX, y:e.clientY }; return; }
 		const ban = e.target.closest(".tp-ban[data-keep]"); if(ban){ g = { kind:"notif", x:e.clientX, y:e.clientY, n:ban }; return; }
 		if(view === "call"){ const k = e.target.closest(".tp-knob"); if(k){ e.preventDefault(); g = { kind:"knob", x:e.clientX, n:k, d:0 }; } return; }
-		if(view === "doc" && cropOn){ const c = e.target.closest(".dc-frame i"), f = e.target.closest(".dc-frame"); if(c || f){ e.preventDefault(); const [lx, ly] = local(e); g = { kind:"crop", c:c ? c.dataset.c : "move", lx, ly, o:{ ...crop } }; } return; }
+		if(view === "doc" && cropOn){ const c = e.target.closest(".dc-frame i"), f = e.target.closest(".dc-frame"); const [lx, ly] = local(e);
+			if(c){ e.preventDefault(); g = { kind:"crop", c:c.dataset.c, lx, ly, o:{ ...crop } }; return; }
+			if(e.target.closest(".dc-cbar")) return;
+			if(snapAt(lx, ly)){ e.preventDefault(); return; }
+			if(f){ e.preventDefault(); g = { kind:"crop", c:"move", lx, ly, o:{ ...crop } }; } return; }
 		if(view === "doc" && curDoc === "chart" && e.target.closest(".dc-chart svg")){ e.preventDefault(); g = { kind:"axis", y:e.clientY, m:axisMin }; return; }
 		if(view === "comite" && cm && !cm.sheet && !cm.pause){ const t = e.target.closest(".dc-tile"); if(t){ e.preventDefault(); const who = t.dataset.p; t.classList.add("hold"); g = { kind:"hold", who, n:t, id:later(450, () => holdDone(who, t)) }; } }
 	});
@@ -884,7 +987,7 @@ export function openDossier(opts = {}){
 		if(app && view === "home"){
 			const a = app.dataset.app; play("pop");
 			if(a === "messages") return go("messages");
-			if(!investigating && !comiteOn) return hint("Lis d'abord les messages d'Inès");
+			if(!investigating && !comiteOn) return hint("Déverrouille d'abord le téléphone avec le code de Camille");
 			if(a === "dossier" || a === "assistant" || a === "web") return go(a);
 			if(a === "mail" || a === "agenda" || a === "photos") return hint("Tout est mélangé ici… utilise plutôt la recherche en haut 🔎");
 			return hint("Pas le moment : le comité est à 18 h !");
@@ -915,12 +1018,12 @@ export function openDossier(opts = {}){
 	}
 	// accroches de test
 	root._dc = {
-		unlock:() => { if(!unlocked) unlock(); }, go, investigate:() => { said.add("met"); startInvestigation(); }, search:q => search(q), open:id => openDoc(id),
+		unlock:() => { if(!unlocked) unlock(); }, go, investigate:() => { if(!said.has("brief")) brief(); startInvestigation(); }, search:q => search(q), open:id => openDoc(id),
 		shot:facts => addCapture(curDoc || "note", facts, false), axis:() => { axisDone = true; axisMin = 0; drawChart(); }, call:() => incomingCall(), comite:() => startComite(),
 		object:i => { const cp = captures.find(x => x.id === i); cm.sheet = false; cm.done = true; resolve(cp || null); },
 		state:() => ({ view, clockMin, battery, invT, captures:captures.map(c => ({ doc:c.doc, facts:c.facts, blur:c.blur })), cm:cm && { i:cm.i, cred:cm.cred, res:cm.res.map(r => r.r) } }), skip:s => { invT += s; }
 	};
 	layout(); setClock(); raf = requestAnimationFrame(loop);
-	onEvent && onEvent("start");      // le jeu s'ouvre déjà à chaud : un téléphone qui vibre sur un banc
+	onEvent && onEvent("start");      // le jeu s'ouvre déjà à chaud : le téléphone de Camille vibre sur la table, Camille écrit sur Teams
 	return root;
 }

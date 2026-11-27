@@ -295,7 +295,7 @@ $("form").addEventListener("submit", async e => {
 		status("ok", "Merci ! Votre relecture est enregistrée. Vous pouvez la modifier et la renvoyer depuis cet appareil : elle remplacera la précédente.");
 		$("fallback").hidden = true;
 	} catch(x){
-		status("ko", API ? "Votre relecture n'a pas pu être envoyée (connexion ?). Réessayez dans un instant, ou copiez le récapitulatif ci-dessous." : "L'envoi en ligne n'est pas encore activé. Rien n'est perdu : copiez le récapitulatif ci-dessous.");
+		status("ko", API ? (x.message === "donnees" ? "Le serveur n'a pas accepté cette relecture (jeu pas encore ouvert à l'envoi). Rien n'est perdu : copiez le récapitulatif ci-dessous et envoyez-le par e-mail." : "Votre relecture n'a pas pu être envoyée (connexion ?). Réessayez dans un instant, ou copiez le récapitulatif ci-dessous.") : "L'envoi en ligne n'est pas encore activé. Rien n'est perdu : copiez le récapitulatif ci-dessous.");
 		$("recap").textContent = recapText(d); $("fallback").hidden = false;
 	} finally { $("submit").disabled = false; $("submit").textContent = "Envoyer ma relecture"; }
 });

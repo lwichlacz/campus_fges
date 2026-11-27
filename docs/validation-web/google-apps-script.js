@@ -15,7 +15,8 @@
    Les captures d'écran vont dans le dossier Drive « Relecture campus FGES · captures », lisibles par lien. */
 
 const COLS = ["Envoyé le", "Jeu", "Nom", "Fonction", "Appareil", "Avis", "Niveau", "Durée", "À corriger", "Bugs", "Idées", "Journal de partie", "Captures", "Relecteur", "Données"];
-const JEUX = ["dmb", "sv", "spi", "gestion", "cfa", "info"];
+const JEUX = ["dmb", "sv", "spi", "gestion", "cfa", "info", "ebmd"];   // les jeux comptés dans « Réglages »
+const JEU_OK = /^[a-z0-9-]{2,16}$/;                                   // tout identifiant de jeu de la page est accepté
 const DOSSIER = "Relecture campus FGES · captures";
 
 function feuille_(nom, entete){
@@ -73,7 +74,7 @@ function doPost(e){
 		return json_({ ok:true, reglages:reglages_() });
 	}
 	if(d.website) return json_({ ok:true });                                  // champ piège : un robot
-	if(JEUX.indexOf(d.jeu) < 0 || !d.relecteur || !d.retour) return json_({ ok:false, error:"donnees" });
+	if(!JEU_OK.test(String(d.jeu || "")) || !d.relecteur || !d.retour) return json_({ ok:false, error:"donnees" });
 	const lock = LockService.getScriptLock(); lock.waitLock(20000);
 	try {
 		const r = d.retour;
