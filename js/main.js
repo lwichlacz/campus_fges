@@ -3661,6 +3661,7 @@ function qualityInterior(I){
 }
 function setQuality(level){
 	quality = level;
+	document.documentElement.dataset.qualite = level;      // les mini-jeux suivent le même niveau (qualiteJeu, js/games/rendu.js)
 	const Q = QUALITY[level];
 	renderer.setPixelRatio(Math.min(devicePixelRatio, Q.ratio)*perf.dyn);
 	renderer.setSize(innerWidth, innerHeight);

@@ -9,8 +9,113 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const PHONE = () => innerWidth < 760 || matchMedia("(pointer:coarse)").matches;
+
+/* --- la qualité graphique, la même que celle du campus ---
+   Le campus écrit son niveau dans <html data-qualite> (setQuality, js/main.js). Un jeu ouvert seul (?jeu=…) lit le
+   réglage gardé (campusfges:quality, ou la baisse automatique campusfges:qualityAuto), sinon devine comme le campus.
+   haute : tout (ombres 2048, post-traitement) ; moyenne : ombres 1024, sans post-traitement ; basse : ombres 1024,
+   résolution 1, sans post-traitement. On ne retire jamais l'ombre : les jeux en ont besoin pour lire les gestes. */
+export function qualiteJeu(){
+	const d = document.documentElement.dataset.qualite;
+	if(d === "haute" || d === "moyenne" || d === "basse") return d;
+	const get = k => { try { const v = localStorage.getItem("campusfges:" + k); return v ? JSON.parse(v) : null; } catch(e){ return null; } };
+	const mode = get("quality");
+	if(mode === "haute" || mode === "moyenne" || mode === "basse") return mode;
+	const auto = get("qualityAuto");
+	if(auto && auto.until > Date.now() && ["haute", "moyenne", "basse"].includes(auto.q)) return auto.q;
+	const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
+	return PHONE() || cores <= 4 || mem <= 4 ? "moyenne" : "haute";
+}
+export const QUALITE_JEU = {
+	haute:   { ratio:2,    ombre:2048, post:true },
+	moyenne: { ratio:1.25, ombre:1024, post:false },
+	basse:   { ratio:1,    ombre:1024, post:false }
+};
+/* la taille de carte d'ombre d'une lumière, selon la qualité (sans jamais dépasser ce que le jeu avait demandé) */
+export function ombreSelonQualite(light, voulu = 2048){
+	if(!light || !light.shadow) return;
+	const s = Math.min(voulu, QUALITE_JEU[qualiteJeu()].ombre, PHONE() ? 1024 : 4096);
+	if(light.shadow.mapSize.x !== s){ light.shadow.mapSize.set(s, s); if(light.shadow.map){ light.shadow.map.dispose(); light.shadow.map = null; } }
+}
+
+/* --- le rendu d'un mini-jeu : une seule fabrique, pour que les réglages ne divergent plus d'un jeu à l'autre ---
+   - stencil:true : sans lui, Safari sur iPhone peut ne donner que 16 bits de profondeur, et tout ce qui est posé à
+     quelques millimètres d'une surface (feuilles, affiches, étiquettes) scintille (docs/audit-qualite-3d.md) ;
+   - le ton neutre (Khronos PBR Neutral) et l'espace sRGB, comme le campus et la charte ;
+   - la densité de pixels plafonnée selon la qualité. */
+export function rendreJeu(canvas, o = {}){
+	const r = new THREE.WebGLRenderer({ canvas, antialias:true, stencil:true, alpha:!!o.alpha, preserveDrawingBuffer:!!o.preserve });
+	r.outputColorSpace = THREE.SRGBColorSpace;
+	r.toneMapping = THREE.NeutralToneMapping;
+	r.toneMappingExposure = o.exposure ?? 1;
+	r.setPixelRatio(Math.min(devicePixelRatio, o.ratio ?? QUALITE_JEU[qualiteJeu()].ratio));
+	if(o.shadows !== false){ r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; }
+	return r;
+}
+
+/* --- contre le scintillement (z-fighting) ---
+   Ordre de rendu commun : décals (feuilles, affiches, marquages) = 1 ; étiquettes posées en plan = 2 ; sprites = 3.
+   Les étiquettes flottantes du socle (label de stage3d / bureau) restent à 20, sans test de profondeur : elles passent
+   devant tout, exprès. */
+export const ORDRE = { decal:1, etiquette:2, sprite:3 };
+/* un objet mince collé à une surface : on le décolle de delta le long de la normale de pose ("y" : posé sur une table,
+   "z" : contre un mur de face, "x" : contre un mur de côté ; un signe moins pour l'autre sens, ex. "-z") */
+export function eviterChevauchement(mesh, axe = "y", delta = .004){
+	const neg = axe[0] === "-", k = neg ? axe.slice(1) : axe;
+	mesh.position[k] += neg ? -delta : delta;
+	return mesh;
+}
+/* une face posée exactement sur une autre (face de document, affiche, étiquette en plan) : le décalage de profondeur
+   ne dépend pas de la distance, contrairement à un écart en millimètres, qui finit toujours par scintiller de loin */
+export function decalSurSurface(mesh, ordre = ORDRE.decal){
+	const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+	for(const m of mats){ if(!m) continue; m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -1; if(m.transparent) m.depthWrite = false; m.needsUpdate = true; }
+	mesh.renderOrder = ordre;
+	return mesh;
+}
+
+/* --- une boîte aux arêtes adoucies : un meuble, un bloc, une plaque construits en code ---
+   Sans biseau, l'arête ne prend pas la lumière et l'objet paraît faux. Rayon par défaut 1,5 cm, borné à 18 % du plus
+   petit côté (une feuille reste une feuille). Les géométries sont partagées : une seule par taille. */
+const BISEAUX = new Map();
+export function geoBiseau(l, h, p, r = .015){
+	const rr = Math.min(r, Math.min(l, h, p)*.18);
+	if(rr < .003) return new THREE.BoxGeometry(l, h, p);
+	const k = [l, h, p, rr].map(v => v.toFixed(4)).join("|");
+	if(!BISEAUX.has(k)) BISEAUX.set(k, new RoundedBoxGeometry(l, h, p, 2, rr));
+	return BISEAUX.get(k);
+}
+export function boisBiseaute(l, h, p, materiau, r){
+	const m = new THREE.Mesh(geoBiseau(l, h, p, r), materiau);
+	m.castShadow = !materiau.transparent; m.receiveShadow = true;
+	return m;
+}
+/* les matières de base, cohérentes d'un jeu à l'autre */
+export const MATIERE = {
+	bois:      { roughness:.7, metalness:0 },
+	metal:     { roughness:.3, metalness:.9 },
+	plastique: { roughness:.5, metalness:0 },
+	verre:     { roughness:.05, metalness:0, transparent:true, opacity:.35 }
+};
+
+/* --- ombre de contact (qualité haute seulement) : un disque sombre et flou sous un objet que l'on manipule.
+   Très bon marché (un plan, une texture partagée), il pose l'objet sur la table là où la carte d'ombre est trop
+   grossière. Renvoie null hors qualité haute : l'appelant n'a rien à prévoir. */
+let contactTex = null;
+export function ombreContact(rayon = 1, opacite = .35){
+	if(qualiteJeu() !== "haute") return null;
+	if(!contactTex){
+		const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+		const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(.5, "rgba(0,0,0,.45)"); g.addColorStop(1, "rgba(0,0,0,0)");
+		x.fillStyle = g; x.fillRect(0, 0, 128, 128); contactTex = new THREE.CanvasTexture(c);
+	}
+	const m = new THREE.Mesh(new THREE.PlaneGeometry(rayon*2, rayon*2), new THREE.MeshBasicMaterial({ map:contactTex, transparent:true, opacity:opacite, depthWrite:false, toneMapped:false }));
+	m.rotation.x = -Math.PI/2; m.position.y = .002; decalSurSurface(m);
+	return m;
+}
 
 /* --- l'éclairage d'ensemble --- */
 export function soigner(renderer, scene, o = {}){
@@ -35,7 +140,7 @@ export function soleil(renderer, scene, controls, o = {}){
 	if(o.shadows !== false){
 		renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 		sun.castShadow = true;
-		const s = phone ? 1024 : 2048; sun.shadow.mapSize.set(s, s);
+		const s = Math.min(phone ? 1024 : 2048, QUALITE_JEU[qualiteJeu()].ombre); sun.shadow.mapSize.set(s, s);
 		const c = sun.shadow.camera; c.left = c.bottom = -R; c.right = c.top = R; c.near = 1; c.far = R*5;
 		sun.shadow.bias = -.0004; sun.shadow.normalBias = .03; sun.shadow.radius = 4;
 	}

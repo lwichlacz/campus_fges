@@ -7,17 +7,16 @@
    - les étiquettes gardent une taille constante à l'écran, réduite sur téléphone. */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { studio } from "./studio.js?v=8ee610d7d8";
+import { studio } from "./studio.js?v=ffe6375fd0";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { soigner } from "./rendu.js?v=8ee610d7d8";
+import { soigner, rendreJeu } from "./rendu.js?v=ffe6375fd0";
 
 export { THREE };
 
 export function stage3d(canvas, o = {}){
 	const panel = o.panel, side = o.side || "right", PW = o.panelW || 400, MOBILE = 760;
-	const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
-	renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-	if(o.shadows !== false){ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+	// rendu commun (rendu.js) : stencil pour les 24 bits de profondeur sur iPhone, ton neutre, densité selon la qualité
+	const renderer = rendreJeu(canvas, { shadows:o.shadows });
 	canvas.style.width = "100%"; canvas.style.height = "100%";
 	const scene = new THREE.Scene(); scene.background = new THREE.Color(o.bg || "#dfe6ee");
 	// o.soin : le rendu soigné (ton neutre, lumière d'ambiance, arêtes arrondies), voir rendu.js

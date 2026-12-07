@@ -9,6 +9,7 @@
    Usage, une fois le rendu et la scène créés :  studio(renderer, scene, { dof:true, warm:.5, env:.6 })
    Tout est libéré avec renderer.dispose(). */
 import * as THREE from "three";
+import { qualiteJeu } from "./rendu.js?v=ffe6375fd0";
 
 function roomScene(warm){
 	const s = new THREE.Scene();
@@ -79,32 +80,48 @@ export function studio(renderer, scene, o = {}){
 	}
 	// les jeux qui remettent une couleur de fond (changement d'heure, d'étape) : on la reprend à la prochaine image
 	const orig = renderer.render.bind(renderer);
+	// Post-traitement : qualité haute seulement (réglage du campus, qualiteJeu). En moyenne et en basse, rendu direct,
+	// sans composeur ni cible intermédiaire. L'anticrénelage du composeur est un MSAA ×4 sur sa cible (samples:4) :
+	// un SMAA en plus n'apporterait rien (docs/audit-qualite-3d.md).
+	const haute = qualiteJeu() === "haute";
 	const wide = innerWidth >= 900 && !renderer.getContextAttributes().alpha;
-	const dofOn = o.dof !== false && wide;
-	let composer = null, tiltH = null, tiltV = null, inside = false, rp = null;
+	const dofOn = haute && o.dof !== false && wide;
+	// halo léger (bloom) : sur demande du jeu (néons, écrans, voyants en toneMapped:false), jamais par défaut, car le
+	// papier blanc des documents est presque aussi clair qu'un écran et se mettrait à baver
+	const bloomOn = haute && !!o.bloom && !renderer.getContextAttributes().alpha;
+	let composer = null, tiltH = null, tiltV = null, inside = false, rp = null, bloom = null;
 	const size = new THREE.Vector2();
 	async function makeComposer(){
-		const [{ EffectComposer }, { RenderPass }, { ShaderPass }, { OutputPass }] = await Promise.all([
+		const [{ EffectComposer }, { RenderPass }, { ShaderPass }, { OutputPass }, B] = await Promise.all([
 			import("three/addons/postprocessing/EffectComposer.js"), import("three/addons/postprocessing/RenderPass.js"),
-			import("three/addons/postprocessing/ShaderPass.js"), import("three/addons/postprocessing/OutputPass.js")]);
+			import("three/addons/postprocessing/ShaderPass.js"), import("three/addons/postprocessing/OutputPass.js"),
+			bloomOn ? import("three/addons/postprocessing/UnrealBloomPass.js") : null]);
 		renderer.getDrawingBufferSize(size);
 		const rt = new THREE.WebGLRenderTarget(size.x, size.y, { type:THREE.HalfFloatType, samples:4 });
 		const c = new EffectComposer(renderer, rt);
-		rp = new RenderPass(scene, null);
-		tiltH = new ShaderPass(TILT); tiltV = new ShaderPass(TILT);
-		for(const p of [tiltH, tiltV]){ p.uniforms.amount.value = o.dofAmount ?? 5; p.uniforms.focus.value = o.focus ?? .5; }
-		c.addPass(rp); c.addPass(tiltH); c.addPass(tiltV); c.addPass(new OutputPass());
+		rp = new RenderPass(scene, null); c.addPass(rp);
+		if(bloomOn){
+			const b = typeof o.bloom === "object" ? o.bloom : {};
+			bloom = new B.UnrealBloomPass(new THREE.Vector2(size.x/2, size.y/2), Math.min(.25, b.strength ?? .2), b.radius ?? .35, b.threshold ?? .92);
+			c.addPass(bloom);
+		}
+		if(dofOn){
+			tiltH = new ShaderPass(TILT); tiltV = new ShaderPass(TILT);
+			for(const p of [tiltH, tiltV]){ p.uniforms.amount.value = o.dofAmount ?? 5; p.uniforms.focus.value = o.focus ?? .5; }
+			c.addPass(tiltH); c.addPass(tiltV);
+		}
+		c.addPass(new OutputPass());
 		own.push(c, rt);
 		composer = c;
 	}
-	if(dofOn) makeComposer().catch(() => {});
+	if(dofOn || bloomOn) makeComposer().catch(() => {});
 	renderer.render = (s, cam) => {
 		if(s === scene && !inside) prep();
 		if(s !== scene || inside || !composer) return orig(s, cam);
 		inside = true;
 		renderer.getDrawingBufferSize(size);
 		if(composer.renderTarget1.width !== size.x || composer.renderTarget1.height !== size.y){ composer.setPixelRatio(1); composer.setSize(size.x, size.y); }
-		tiltH.uniforms.dir.value.set(1/size.x, 0); tiltV.uniforms.dir.value.set(0, 1/size.y);
+		if(tiltH){ tiltH.uniforms.dir.value.set(1/size.x, 0); tiltV.uniforms.dir.value.set(0, 1/size.y); }
 		rp.camera = cam;
 		try { composer.render(); } finally { inside = false; }
 	};
