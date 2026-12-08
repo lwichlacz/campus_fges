@@ -70,7 +70,7 @@ export const RENDEZ_VOUS = [
 ];
 
 /* Mini-jeux disponibles : id de formation → id du jeu */
-export const GAMES = { gestion: "comptoir", sv: "jardin", cfa: "audit", spi: "robot", dmb: "biodata", info: "gaming", dgp: "patrimoine", mbif: "affaires", ebmd: "telephone", mh: "crise", lpabf: "guichet", ecofi: "ruee", lieg: "cargo", aese: "marquelle", apes: "tp", veto: "clinique", cupge: "jourj", d2: "moniac" };
+export const GAMES = { gestion: "comptoir", sv: "jardin", cfa: "audit", spi: "robot", dmb: "biodata", info: "gaming", dgp: "patrimoine", mbif: "affaires", ebmd: "telephone", mh: "crise", lpabf: "guichet", ecofi: "ruee", lieg: "cargo", aese: "marquelle", apes: "tp", veto: "clinique", cupge: "jourj", d2: "moniac", cyber: "rancon", cca: "signature", cgao: "comite" };
 /* Catalogue des mini-jeux : où ils se trouvent sur le campus, et comment les présenter. */
 export const GAME_INFO = {
 	clinique:{ fid:"veto", title:"Le troupeau du Riez", icon:"🐄", where:"falise", whereLabel:"Bâtiment Michel Falise", dur:"7 min, essai en une minute",
@@ -97,6 +97,10 @@ export const GAME_INFO = {
 		pitch:"Les abeilles désertent le jardin botanique Nicolas Boulay. Identifie les suspects à la loupe, prédis l'effet de l'insecticide du voisin, lance des quadrats, compte les fleurs blanches d'un semis… puis remets ton diagnostic au jardinier, preuves agrafées." },
 	audit:{ fid:"cfa", title:"L'Enquête de l'auditeur", icon:"🕵️", where:"falise", whereLabel:"Bâtiment Michel Falise (ISEA)", dur:"8 min, essai en une minute",
 		pitch:"Dans un bureau d'audit en 3D, la trésorerie d'une PME fond sans raison : glisse les pièces dans les bannettes, pointe le relevé au crayon, frappe les factures du bon tampon, lis le Kbis… et tends le fil rouge jusqu'au fraudeur." },
+	signature:{ fid:"cca", title:"La dernière signature", icon:"🖋️", where:"falise", whereLabel:"Bâtiment Michel Falise (ISEA)", dur:"9 min, essai en une minute",
+		pitch:"Commissaire aux comptes junior : les Brasseries Hennart sont à vendre, et l'acheteur ne signera que sur des comptes certifiés. Toque les fûts du chai, entoure au lasso l'écriture qui maquille la clôture, ouvre le courrier des clients, tourne les vannes des cuves du groupe… puis charge la balance et signe ton opinion. Et le procureur ?" },
+	comite:{ fid:"cgao", title:"Le comité de 10 h", icon:"📊", where:"falise", whereLabel:"Bâtiment Michel Falise (ISEA)", dur:"9 min, essai en une minute",
+		pitch:"Contrôleur de gestion en alternance : le tableau de bord condamne la gamme Sur-mesure de l'Atelier Delvaux, et la PDG a la main sur le bouton. Éclate la barre en blocs de coûts, corrige la requête SQL, rebranche l'usine en méthode ABC, coupe les droits d'un robot, réentraîne la prévision… puis défends ton plan au comité." },
 	patrimoine:{ fid:"dgp", title:"Le Dossier Deslaurier", icon:"📜", where:"falise", whereLabel:"Bâtiment Michel Falise (ISEA)", dur:"10 min, essai en une minute",
 		pitch:"Un jeu de cartes chez le notaire : conseille la famille Deslaurier de 1959 à aujourd'hui. Contrat de mariage, donation, assurance-vie, SCI… chaque carte jouée envoie l'argent à la famille, au fisc, ou finit en dispute. Et gare aux coups du sort !" },
 	affaires:{ fid:"mbif", title:"Le dossier Duval Textiles", icon:"🤝", where:"wenov", whereLabel:"Wenov · École du Numérique", dur:"9 min, essai en une minute",
@@ -109,6 +113,8 @@ export const GAME_INFO = {
 		pitch:"Vendredi 15 h : la cellule robotique rejette une pièce sur cinq et le client attend sa livraison lundi. Rejoue les cycles ratés, mesure le jeu du coude au comparateur, lis le chronogramme du capteur, règle l'asservissement sur sa courbe et réapprends la caméra… puis écris au client." },
 	gaming:{ fid:"info", title:"Game Jam 48 h", icon:"🎮", where:"wenov", whereLabel:"Wenov · École du Numérique", dur:"8-10 min, essai en une minute",
 		pitch:"Un week-end de game jam avec ton équipe de L1 : dessine un niveau faisable, programme le héros en Python et échappe au bug rouge, mets les scores en ligne en SQL, tiens le choc quand 5 000 joueurs débarquent et démasque le tricheur, puis passe devant le jury. Bonus : l’ambiance en réalité virtuelle, et ton propre niveau à partager." },
+	rancon:{ fid:"cyber", title:"Lundi, 6 h 12", icon:"🛡️", where:"wenov", whereLabel:"Wenov · Campus Cyber", dur:"9 min, essai en une minute",
+		pitch:"6 h 12 : un rançongiciel chiffre les postes d'un transporteur de Tourcoing, et le patron veut payer 180 000 €. Arrache les bons câbles avant qu'il n'atteigne le serveur, copie le disque sans le toucher, remonte les journaux jusqu'au mail piégé, tranche les flux de l'attaquant, corrige le code de l'extranet… puis convaincs la cellule de crise de 9 h." },
 	biodata:{ fid:"dmb", title:"From Blood to Decision", icon:"🧬", where:"wenov", whereLabel:"Wenov · École du Numérique", dur:"8-10 min, essai en une minute",
 		pitch:"En anglais, comme le master : dans une biobanque à −80 °C, décolle de l'étiquette du tube d'Alex tout ce qui l'identifie avant de le congeler. Puis interprète son ADN, étudie une cohorte et garde un modèle de machine learning honnête." }
 };

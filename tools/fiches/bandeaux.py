@@ -37,6 +37,7 @@ ACCROCHE = {
     "d2": "Économiste en banque centrale : l'inflation bondit à 4,2 %. Décompose l'indice, fais tourner la machine de Phillips, puis défends ta recommandation au Conseil.",
     "lieg": "En anglais, comme la licence : analyste export, fais payer ta première commande américaine. Lettre de crédit, Incoterm, dollar, prix… et le document qui bloque 282 000 $.",
     "aese": "Chargé·e de mission à la mairie : interroge les habitants, démasque le devis gonflé, boucle budget et financeurs, puis défends le dossier de la friche devant le conseil.",
+    "cyber": "Lundi, 6 h 12 : un rançongiciel chiffre un transporteur de Tourcoing et le patron veut payer 180 000 €. Arrache les bons câbles, remonte la piste et convaincs la cellule de crise.",
     "ebmd": "Camille a oublié son téléphone en réunion et te confie son code : fouille ses données, démasque le graphique trompeur et contredis le comité Black Friday, preuves à l'appui.",
 }
 

@@ -19,10 +19,10 @@
    L'interface est le dossier de visite de la clinique ; la Dre Vasseur, vétérinaire associée, y colle ses mots.
    Ferme, personnes, animaux, produit et valeurs sont fictifs ou simplifiés ; écoles réelles citées comme débouchés.
    Contenu à relire par l'équipe de la prépa (docs/validation-veto.md). */
-import { stage3d, THREE } from "./stage3d.js?v=8ee610d7d8";
-import { jpoCard } from "./jpo.js?v=8ee610d7d8";
-import { palier } from "./palier.js?v=8ee610d7d8";
-import { soleil, modele, copie, recolorer, grain, guideGeste } from "./rendu.js?v=8ee610d7d8";
+import { stage3d, THREE } from "./stage3d.js?v=4177f1f2af";
+import { jpoCard } from "./jpo.js?v=4177f1f2af";
+import { palier } from "./palier.js?v=4177f1f2af";
+import { soleil, modele, copie, recolorer, grain, guideGeste } from "./rendu.js?v=4177f1f2af";
 
 const SPEED = /[?&]vite/.test(location.search) ? 5 : 1;      // ?vite : attentes et animations 5 fois plus rapides (tests)
 

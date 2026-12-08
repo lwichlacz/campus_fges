@@ -7,9 +7,9 @@
    - les étiquettes gardent une taille constante à l'écran, réduite sur téléphone. */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { studio } from "./studio.js?v=ffe6375fd0";
+import { studio } from "./studio.js?v=4177f1f2af";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { soigner, rendreJeu } from "./rendu.js?v=ffe6375fd0";
+import { soigner, rendreJeu } from "./rendu.js?v=4177f1f2af";
 
 export { THREE };
 

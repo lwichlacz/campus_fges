@@ -3,7 +3,7 @@
    l'espace du Campus Cyber Hauts-de-France, le coworking et son café, le hall et la passerelle de l'étage.
    Les murs côté caméra s'effacent tout seuls. */
 import * as THREE from "three";
-import { std, box, cyl, mesh, beam, makeStudent, makePerson, mulberry32 } from "./kit.js?v=8ee610d7d8";
+import { std, box, cyl, mesh, beam, makeStudent, makePerson, mulberry32 } from "./kit.js?v=4177f1f2af";
 
 const W = 44, D = 34, FL = 4.2, WING = 8;
 const HX = W/2, HZ = D/2, PX = HX - WING, PZ = HZ - WING;      // patio : 28 × 18
@@ -261,6 +261,7 @@ export function createWenovIn({ background }){
 			{ id:"salle", icon:"💻", name:"Salles de l'École du Numérique", pos:[-11, 5.6, zN] },
 			{ id:"gaming", icon:"🎮", name:"Game Jam 48 h · mini-jeu (Licence Informatique)", pos:[-5, 4.6, zN] },
 			{ id:"cyber", icon:"🛡️", name:"Campus Cyber Hauts-de-France", pos:[11, 5.6, zN] },
+			{ id:"rancon", icon:"🚨", name:"Lundi, 6 h 12 · mini-jeu (Master Cyber)", pos:[15, 4.6, zN + 3] },
 			{ id:"hiptown", icon:"☕", name:"Coworking et café", pos:[-HX + 4, 5, 3] },
 			{ id:"robot", icon:"🦾", name:"Plateau robotique · mini-jeu", pos:[HX - 4, 4.6, -4] },
 			{ id:"boutique", icon:"🛍️", name:"Studio e-commerce · autre version du jeu (Master E-Business)", pos:[6, 4.6, PZ + 4] },

@@ -24,6 +24,7 @@ export const VUES = {
 	boutique:   { lieu:"eura",    cam:[105, 95, -55],   cible:[1, 6, 7],      fov:20 },
 	telephone:  { lieu:"eura",    cam:[40, 70, 120],    cible:[1, 4, 7],      fov:20 },
 	biodata:    { lieu:"eura",    cam:[-85, 100, -65],  cible:[1, 6, 7],      fov:20 },
+	rancon:     { lieu:"eura",    cam:[-15, 105, -125], cible:[1, 6, 7],      fov:18 },
 	affaires:   { lieu:"eura",    cam:[60, 150, 185],   cible:[-12, 0, 18],   fov:26 },
 	crise:      { lieu:"ext",     cam:[78, 92, 88],     cible:[0, 8, -6],     fov:20 },
 	guichet:    { lieu:"ext",     cam:[10, 80, 45],     cible:[9, 4, -37],    fov:21 },
@@ -33,7 +34,9 @@ export const VUES = {
 	clinique:   { lieu:"ext",     cam:[-100, 70, 20],   cible:[9, 4, -37],    fov:20 },
 	jourj:      { lieu:"ext",     cam:[-70, 110, -120], cible:[9, 4, -37],    fov:19 },
 	moniac:     { lieu:"ext",     cam:[110, 100, 10],   cible:[9, 4, -37],    fov:20 },
-	marquelle:  { lieu:"ext",     cam:[95, 70, -100],   cible:[9, 4, -37],    fov:21 }
+	marquelle:  { lieu:"ext",     cam:[95, 70, -100],   cible:[9, 4, -37],    fov:21 },
+	signature:  { lieu:"ext",     cam:[-95, 105, -85],  cible:[9, 4, -37],    fov:19 },
+	comite:     { lieu:"ext",     cam:[70, 120, 30],    cible:[9, 4, -37],    fov:19 }
 };
 
 const C = () => { if(!window.campus) throw new Error("ouvrir le campus avec ?debug"); return window.campus; };

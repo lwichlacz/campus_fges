@@ -2,20 +2,20 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { rng, R, pick, BOX, BOXC, cached, std, mesh, box, cyl, cone, gable, mansard, windowBatch, makeStudent, makePerson, beam } from "./kit.js?v=8ee610d7d8";
-import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook } from "./render.js?v=8ee610d7d8";
-import { FORMATIONS as F, GAMES, GAME_INFO, PROFILES, PLACES, LIFE, DAYS, SEASONS, NIGHT, GOLDEN, SEASON_ORDER, PLAQUETTES, CATALOGUE_PLAQUETTES, LEAD_ENDPOINT, RENDEZ_VOUS } from "./data.js?v=8ee610d7d8";
-import { MAP } from "./vauban.js?v=8ee610d7d8";
-import { buildLandmarks } from "./landmarks.js?v=8ee610d7d8";
-import { buildMonuments } from "./monuments.js?v=8ee610d7d8";
-import { buildCity, pointInPoly, polyDist, FACADE } from "./city.js?v=8ee610d7d8";
-import { CIT } from "./citadelle_osm.js?v=8ee610d7d8";
-import { createTraffic } from "./traffic.js?v=8ee610d7d8";
-import { buildCitadel, porteDauphine, handExclude, champDeMars } from "./citadelle.js?v=8ee610d7d8";
-import { buildStation } from "./station.js?v=8ee610d7d8";
-import { createRame } from "./rame.js?v=8ee610d7d8";
-import { Audio } from "./audio.js?v=8ee610d7d8";
-import { DETAILS } from "./details.js?v=8ee610d7d8";
+import { rng, R, pick, BOX, BOXC, cached, std, mesh, box, cyl, cone, gable, mansard, windowBatch, makeStudent, makePerson, beam } from "./kit.js?v=4177f1f2af";
+import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook } from "./render.js?v=4177f1f2af";
+import { FORMATIONS as F, GAMES, GAME_INFO, PROFILES, PLACES, LIFE, DAYS, SEASONS, NIGHT, GOLDEN, SEASON_ORDER, PLAQUETTES, CATALOGUE_PLAQUETTES, LEAD_ENDPOINT, RENDEZ_VOUS } from "./data.js?v=4177f1f2af";
+import { MAP } from "./vauban.js?v=4177f1f2af";
+import { buildLandmarks } from "./landmarks.js?v=4177f1f2af";
+import { buildMonuments } from "./monuments.js?v=4177f1f2af";
+import { buildCity, pointInPoly, polyDist, FACADE } from "./city.js?v=4177f1f2af";
+import { CIT } from "./citadelle_osm.js?v=4177f1f2af";
+import { createTraffic } from "./traffic.js?v=4177f1f2af";
+import { buildCitadel, porteDauphine, handExclude, champDeMars } from "./citadelle.js?v=4177f1f2af";
+import { buildStation } from "./station.js?v=4177f1f2af";
+import { createRame } from "./rame.js?v=4177f1f2af";
+import { Audio } from "./audio.js?v=4177f1f2af";
+import { DETAILS } from "./details.js?v=4177f1f2af";
 
 window.campusProgress?.(78, "Construction du quartier");          // tous les modules sont là : main.js s'exécute
 
@@ -1500,7 +1500,7 @@ function paintFar(S){
 let farLoading = false;
 function loadFar(){
 	if(farLoading) return; farLoading = true;
-	import("./vauban_far.js?v=8ee610d7d8").then(({ FAR }) => {
+	import("./vauban_far.js?v=4177f1f2af").then(({ FAR }) => {
 		horizon = buildHorizon(FAR.far);
 		farWood = buildFarWood(FAR.ftrees);
 		paintFar(season);
@@ -2042,27 +2042,30 @@ setInterval(() => { if(!dayTime && timeMode === "auto" && (realNight() !== night
    ===================================================================== */
 const interiors = { atrium:null, chapelle:null, eura:null, wenovin:null, bibli:null };
 /* Les intérieurs et le mini-jeu ne sont chargés qu'au besoin (et préchargés quand le navigateur est libre). */
-const MAKERS = { atrium:() => import("./atrium.js?v=8ee610d7d8").then(m => m.createAtrium), chapelle:() => import("./chapelle.js?v=8ee610d7d8").then(m => m.createChapelle), eura:() => import("./eura.js?v=8ee610d7d8").then(m => m.createEura), wenovin:() => import("./wenovin.js?v=8ee610d7d8").then(m => m.createWenovIn), bibli:() => import("./bu.js?v=8ee610d7d8").then(m => m.createBU) };
+const MAKERS = { atrium:() => import("./atrium.js?v=4177f1f2af").then(m => m.createAtrium), chapelle:() => import("./chapelle.js?v=4177f1f2af").then(m => m.createChapelle), eura:() => import("./eura.js?v=4177f1f2af").then(m => m.createEura), wenovin:() => import("./wenovin.js?v=4177f1f2af").then(m => m.createWenovIn), bibli:() => import("./bu.js?v=4177f1f2af").then(m => m.createBU) };
 const GAME_LOADERS = {
-	comptoir:() => import("./games/comptoir.js?v=8ee610d7d8").then(m => m.openComptoir),
-	jardin:() => import("./games/jardin.js?v=8ee610d7d8").then(m => m.openJardin),
-	audit:() => import("./games/audit.js?v=8ee610d7d8").then(m => m.openAudit),
-	robot:() => import("./games/robot.js?v=8ee610d7d8").then(m => m.openRobot),
-	gaming:() => import("./games/gaming.js?v=8ee610d7d8").then(m => m.openGaming),
-	biodata:() => import("./games/biodata.js?v=8ee610d7d8").then(m => m.openBiodata),
-	crise:() => import("./games/crise.js?v=8ee610d7d8").then(m => m.openCrise),
-	patrimoine:() => import("./games/patrimoine.js?v=8ee610d7d8").then(m => m.openPatrimoine),
-	affaires:() => import("./games/affaires.js?v=8ee610d7d8").then(m => m.openAffaires),
-	boutique:() => import("./games/boutique.js?v=8ee610d7d8").then(m => m.openBoutique),
-	ruee:() => import("./games/ruee.js?v=8ee610d7d8").then(m => m.openRuee),
-	tp:() => import("./games/tp.js?v=8ee610d7d8").then(m => m.openTP),
-	clinique:() => import("./games/clinique.js?v=8ee610d7d8").then(m => m.openClinique),
-	jourj:() => import("./games/jourj.js?v=8ee610d7d8").then(m => m.openJourJ),
-	moniac:() => import("./games/moniac.js?v=8ee610d7d8").then(m => m.openMoniac),
-	cargo:() => import("./games/cargo.js?v=8ee610d7d8").then(m => m.openCargo),
-	marquelle:() => import("./games/marquelle.js?v=8ee610d7d8").then(m => m.openMarquelle),
-	guichet:() => import("./games/guichet.js?v=8ee610d7d8").then(m => m.openGuichet),
-	telephone:() => import("./games/dossier.js?v=8ee610d7d8").then(m => m.openDossier)
+	comptoir:() => import("./games/comptoir.js?v=4177f1f2af").then(m => m.openComptoir),
+	jardin:() => import("./games/jardin.js?v=4177f1f2af").then(m => m.openJardin),
+	audit:() => import("./games/audit.js?v=4177f1f2af").then(m => m.openAudit),
+	robot:() => import("./games/robot.js?v=4177f1f2af").then(m => m.openRobot),
+	gaming:() => import("./games/gaming.js?v=4177f1f2af").then(m => m.openGaming),
+	biodata:() => import("./games/biodata.js?v=4177f1f2af").then(m => m.openBiodata),
+	crise:() => import("./games/crise.js?v=4177f1f2af").then(m => m.openCrise),
+	patrimoine:() => import("./games/patrimoine.js?v=4177f1f2af").then(m => m.openPatrimoine),
+	affaires:() => import("./games/affaires.js?v=4177f1f2af").then(m => m.openAffaires),
+	boutique:() => import("./games/boutique.js?v=4177f1f2af").then(m => m.openBoutique),
+	ruee:() => import("./games/ruee.js?v=4177f1f2af").then(m => m.openRuee),
+	tp:() => import("./games/tp.js?v=4177f1f2af").then(m => m.openTP),
+	clinique:() => import("./games/clinique.js?v=4177f1f2af").then(m => m.openClinique),
+	jourj:() => import("./games/jourj.js?v=4177f1f2af").then(m => m.openJourJ),
+	moniac:() => import("./games/moniac.js?v=4177f1f2af").then(m => m.openMoniac),
+	cargo:() => import("./games/cargo.js?v=4177f1f2af").then(m => m.openCargo),
+	marquelle:() => import("./games/marquelle.js?v=4177f1f2af").then(m => m.openMarquelle),
+	guichet:() => import("./games/guichet.js?v=4177f1f2af").then(m => m.openGuichet),
+	telephone:() => import("./games/dossier.js?v=4177f1f2af").then(m => m.openDossier),
+	rancon:() => import("./games/rancon.js?v=4177f1f2af").then(m => m.openRancon),
+	signature:() => import("./games/signature.js?v=4177f1f2af").then(m => m.openSignature),
+	comite:() => import("./games/comite.js?v=4177f1f2af").then(m => m.openComite)
 };
 const loadGame = () => Object.values(GAME_LOADERS).forEach(l => l());
 function prefetchLater(){
@@ -2624,6 +2627,7 @@ function interiorAction(id){
 		if(id === "sortir") exitInterior();
 		else if(id === "robot") openGame("spi");
 		else if(id === "biolab") openGame("dmb");
+		else if(id === "rancon") openGame("cyber");
 		else if(id === "gaming") openGame("info");
 		else if(id === "boutique") openGame("ebmd", "boutique");      // Courée : l'autre version du jeu du master
 		else if(id === "telephone") openGame("ebmd");

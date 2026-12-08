@@ -253,7 +253,13 @@
    "level": "M",
    "levelLabel": "Masters",
    "url": "https://www.fges.fr/formations/master-comptabilite-controle-audit/",
-   "game": null
+   "game": {
+    "id": "signature",
+    "title": "La dernière signature",
+    "icon": "🖋️",
+    "dur": "9 min, essai en une minute",
+    "pitch": "Commissaire aux comptes junior : les Brasseries Hennart sont à vendre, et l'acheteur ne signera que sur des comptes certifiés. Toque les fûts du chai, entoure au lasso l'écriture qui maquille la clôture, ouvre le courrier des clients, tourne les vannes des cuves du groupe… puis charge la balance et signe ton opinion. Et le procureur ?"
+   }
   },
   {
    "id": "dgp",
@@ -277,7 +283,13 @@
    "level": "M",
    "levelLabel": "Masters",
    "url": "https://www.fges.fr/formations/master-controle-de-gestion-et-audit-organisationnel/",
-   "game": null
+   "game": {
+    "id": "comite",
+    "title": "Le comité de 10 h",
+    "icon": "📊",
+    "dur": "9 min, essai en une minute",
+    "pitch": "Contrôleur de gestion en alternance : le tableau de bord condamne la gamme Sur-mesure de l'Atelier Delvaux, et la PDG a la main sur le bouton. Éclate la barre en blocs de coûts, corrige la requête SQL, rebranche l'usine en méthode ABC, coupe les droits d'un robot, réentraîne la prévision… puis défends ton plan au comité."
+   }
   },
   {
    "id": "mre",
@@ -346,7 +358,13 @@
    "level": "M",
    "levelLabel": "Masters",
    "url": "https://www.fges.fr/formations/master-cyber/",
-   "game": null
+   "game": {
+    "id": "rancon",
+    "title": "Lundi, 6 h 12",
+    "icon": "🛡️",
+    "dur": "9 min, essai en une minute",
+    "pitch": "6 h 12 : un rançongiciel chiffre les postes d'un transporteur de Tourcoing, et le patron veut payer 180 000 €. Arrache les bons câbles avant qu'il n'atteigne le serveur, copie le disque sans le toucher, remonte les journaux jusqu'au mail piégé, tranche les flux de l'attaquant, corrige le code de l'extranet… puis convaincs la cellule de crise de 9 h."
+   }
   },
   {
    "id": "jn",

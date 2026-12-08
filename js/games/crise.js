@@ -11,10 +11,10 @@
      4. parler au public : doser l'émotion, citer ses faits, s'engager et signer, pendant que les commentaires réagissent.
    Entreprise, personnes et chiffres fictifs. Contenu à relire par l'équipe pédagogique (docs/validation-licence-mh.md). */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=8ee610d7d8";
+import { studio } from "./studio.js?v=4177f1f2af";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { jpoCard } from "./jpo.js?v=8ee610d7d8";
-import { palier } from "./palier.js?v=8ee610d7d8";
+import { jpoCard } from "./jpo.js?v=4177f1f2af";
+import { palier } from "./palier.js?v=4177f1f2af";
 
 const SPEED = /[?&]vite/.test(location.search) ? 6 : 1;      // ?vite : tout va 6 fois plus vite (tests automatiques)
 const MOBILE = 760;

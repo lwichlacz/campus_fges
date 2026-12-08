@@ -2,7 +2,7 @@
    et les lieux réels (boulangeries, cafés, pharmacies…) en petites étiquettes qui apparaissent de près.
    Chaque famille est dessinée en un seul maillage (atlas de textes) pour rester légère. */
 import * as THREE from "three";
-import { std } from "./kit.js?v=8ee610d7d8";
+import { std } from "./kit.js?v=4177f1f2af";
 
 const FONT = `"Inter", "Helvetica Neue", Arial, sans-serif`;
 

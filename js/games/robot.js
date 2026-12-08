@@ -11,11 +11,11 @@
    Tableau de bord : cadrans d'articulations, capteur d'effort de la pince, caméra de la pince, journal.
    Mise en scène illustrative (cellule, client et chiffres fictifs) ; contenu à relire par un enseignant de la licence. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=8ee610d7d8";
+import { studio } from "./studio.js?v=4177f1f2af";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { makePerson } from "../kit.js?v=8ee610d7d8";
-import { jpoCard } from "./jpo.js?v=8ee610d7d8";
-import { palier } from "./palier.js?v=8ee610d7d8";
+import { makePerson } from "../kit.js?v=4177f1f2af";
+import { jpoCard } from "./jpo.js?v=4177f1f2af";
+import { palier } from "./palier.js?v=4177f1f2af";
 
 const SPEED = /[?&]vite/.test(location.search) ? 6 : 1;      // ?vite : tout va 6 fois plus vite (pour tester)
 const MENTIONS = ["De justesse", "Assez bien", "Bien", "Très bien"];
