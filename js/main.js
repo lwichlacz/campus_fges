@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { rng, R, pick, BOX, BOXC, cached, std, mesh, box, cyl, cone, gable, mansard, windowBatch, makeStudent, makePerson, beam } from "./kit.js?v=4177f1f2af";
-import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook, sunAt, sunVector } from "./render.js?v=4177f1f2af";
+import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook, sunAt, sunVector, orthoLook, ORTHO_U } from "./render.js?v=4177f1f2af";
 import { FORMATIONS as F, GAMES, GAME_INFO, PROFILES, PLACES, LIFE, DAYS, SEASONS, NIGHT, GOLDEN, SEASON_ORDER, PLAQUETTES, CATALOGUE_PLAQUETTES, LEAD_ENDPOINT, RENDEZ_VOUS } from "./data.js?v=4177f1f2af";
 import { MAP } from "./vauban.js?v=4177f1f2af";
 import { buildLandmarks } from "./landmarks.js?v=4177f1f2af";
@@ -16,6 +16,7 @@ import { buildStation } from "./station.js?v=4177f1f2af";
 import { createRame } from "./rame.js?v=4177f1f2af";
 import { Audio } from "./audio.js?v=4177f1f2af";
 import { DETAILS } from "./details.js?v=4177f1f2af";
+import { ORTHO } from "./ortho.js?v=4177f1f2af";
 
 window.campusProgress?.(78, "Construction du quartier");          // tous les modules sont là : main.js s'exécute
 
@@ -200,6 +201,33 @@ const city = buildCity(scene, MAP, { exclude:handExclude(CIT) });          // ch
 const lawnMat = city.ground.lawn, waterMat = city.ground.water;
 // ombres de nuages sur le sol, les rues, les toits et les façades
 for(const m of [groundMat, lawnMat, city.ground.road, city.ground.ped, city.ground.walk, ...city.roofs, ...city.flats, ...city.walls]) if(m) cloudShade(m);
+/* Photo aérienne de la MEL sur les toits et le sol (js/render.js, orthoLook) : chargée une fois le campus affiché
+   (rien de plus au démarrage), toute la zone en qualité moyenne, plus le cœur du campus en qualité haute, rien en
+   qualité basse (le dessin d'origine reste). Elle apparaît en fondu ; sous la neige, elle s'efface presque. */
+for(const m of [groundMat, lawnMat, city.ground.road, city.ground.ped, city.ground.walk, ...city.roofs, ...city.flats]) if(m) orthoLook(m);
+const ortho = { zone:null, coeur:null, k:0 };
+function orthoTex(name, box, then){
+	new THREE.TextureLoader().load(`img/ortho/${name}.webp`, t => {
+		t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+		then(t);
+	}, undefined, () => console.warn("photo aérienne indisponible :", name));
+	return box;
+}
+function updateOrtho(){
+	// toits des bâtiments faits main (ardoises, zincs, toits plats de la BU, du Rizomm…) : construits après le quartier
+	if(!ortho.started) for(const m of new Set([...slateMats, ...zincMats, ...snowRoofs])) orthoLook(m, .9);
+	ortho.started = true;
+	const rank = QUALITY[quality].rank;
+	if(rank >= 1 && !ortho.zone && ORTHO.zone) ortho.zone = orthoTex("zone", ORTHO.zone, t => { ORTHO_U.uOZ.value = t; ORTHO_U.uOZBox.value.set(...ORTHO.zone); ortho.zoneOk = true; });
+	if(rank >= 2 && !ortho.coeur && ORTHO.coeur) ortho.coeur = orthoTex("coeur", ORTHO.coeur, t => { ORTHO_U.uOC.value = t; ORTHO_U.uOCBox.value.set(...ORTHO.coeur); ortho.coeurOk = true; });
+	ortho.want = rank >= 1 ? (season.snowy ? .2 : 1) : 0;
+}
+function stepOrtho(dt){          // fondu d'apparition (et de disparition en qualité basse)
+	const want = ortho.zoneOk ? ortho.want : 0, wantC = ortho.coeurOk && QUALITY[quality].rank >= 2 ? 1 : 0;
+	const v = ORTHO_U.uOK, c = ORTHO_U.uOCK;
+	if(v.value !== want) v.value = want > v.value ? Math.min(want, v.value + dt*.8) : Math.max(want, v.value - dt*.8);
+	if(c.value !== wantC) c.value = wantC > c.value ? Math.min(1, c.value + dt*.8) : Math.max(0, c.value - dt*.8);
+}
 const rain = createRain(scene);
 const traffic = createTraffic(scene, MAP);          // voitures et cyclistes (js/traffic.js)
 // rues mouillées : chaussée et trottoirs plus sombres et brillants sous la pluie
@@ -207,6 +235,7 @@ const wetBase = [city.ground.road, city.ground.ped].map(m => ({ m, c:m.color.clo
 function setWet(on){
 	try { if(poolWet !== on){ poolWet = on; placePools(); } } catch(e){}          // flaques de lumière (déclarées plus bas : ignoré pendant le démarrage)
 	for(const { m, c, r } of wetBase){ m.color.copy(c).multiplyScalar(on ? .7 : 1); m.roughness = on ? .26 : r; m.metalness = on ? .15 : 0; }
+	ORTHO_U.uOWet.value = on ? .74 : 1;          // la photo aussi fonce sous la pluie
 	const w = city.ground.walk; w.color.multiplyScalar(on ? .74 : 1); w.roughness = on ? .32 : .92; w.metalness = on ? .1 : 0;
 	if(on) solU.uPaved.value.multiplyScalar(.74);
 }
@@ -2003,6 +2032,7 @@ function applyAmbiance(instant, dur = 1.8){
 		m.color.copy(S.snowy ? new THREE.Color("#e4eaf1") : m.userData.base.c); m.map = S.snowy ? null : m.userData.base.map; m.needsUpdate = true;
 	}
 	city.setSeason(S);
+	if(ortho.started) updateOrtho();          // neige : la photo d'été s'efface presque
 	const c = new THREE.Color();
 	decid.forEach((t,i) => {
 		c.set(S.trees[Math.floor(t.c*S.trees.length)]); canopyIM.setColorAt(i*2, c);
@@ -3705,6 +3735,7 @@ function setQuality(level){
 	if(post) post.setSize(innerWidth, innerHeight, renderer.getPixelRatio());
 	shadowsOn(sun, Q.shadows, Q.map);
 	smallCasters(scene);
+	if(ortho.started) updateOrtho();
 	shadowDirty = true;
 	setFarLevel(Q.horizon);
 	canopyIM.geometry = [simpleCrown, midCrown, fullCrown][Q.rank]; traffic.setLevel(Q.rank === 2 ? 1 : Q.rank === 1 ? .6 : .3); trunkIM.geometry = Q.rank === 0 ? simpleTrunk : trunkGeo;
@@ -3783,7 +3814,7 @@ function frame(){
 	watchPerf(rawDt);
 	if(perfHud) perfHud.begin();
 	TIME.value = t;
-	stepLight(dt);
+	stepLight(dt); stepOrtho(dt);
 
 	if(cine){
 		cine.A.tick(dt);
@@ -3875,7 +3906,7 @@ function frame(){
 	}
 	if(entered){ syncCarousel(); updatePins(); }
 	if(perfHud) perfHud.end(rawDt);
-	if(first){ first = false; performance.mark("campus-ready"); window.campusProgress?.(100, "Bienvenue"); setTimeout(() => $("loader").classList.add("gone"), 150); prefetchLater(); setTimeout(loadFar, 400); setTimeout(() => { smallCasters(scene); shadowDirty = true; }, 3000); }
+	if(first){ first = false; performance.mark("campus-ready"); window.campusProgress?.(100, "Bienvenue"); setTimeout(() => $("loader").classList.add("gone"), 150); prefetchLater(); setTimeout(loadFar, 400); setTimeout(updateOrtho, 700); setTimeout(() => { smallCasters(scene); shadowDirty = true; }, 3000); }
 	requestAnimationFrame(frame);
 }
 addEventListener("resize", () => {

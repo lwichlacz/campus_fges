@@ -21,7 +21,8 @@ const VIEWS = [
 	["ext", "accueil", null],
 	["ext", "pieton", [10, 1.7, 40, 0, 4, -14]],
 	["ext", "rasant", [-120, 20, 120, 0, 0, -14]],
-	["ext", "ciel", [60, 12, 60, -40, 22, 100]],          // vers le sud-ouest, caméra relevée : le ciel et le soleil
+	["ext", "ciel", [60, 12, 60, -40, 22, 100]],
+	["ext", "dessus", [0, 260, -13.5, 0, 0, -14]],          // à la verticale du campus : à comparer à la photo aérienne          // vers le sud-ouest, caméra relevée : le ciel et le soleil
 	["eura", "eura", null]
 ];
 (async () => {
@@ -53,7 +54,7 @@ const VIEWS = [
 					if(C.heure) C.heure(`${date}T${String(hr).padStart(2, "0")}:00`);
 					else C.set("time", hr >= 19 ? "nuit" : "jour");
 					if(scene === "eura" && C.interiors.eura.setAmbiance) C.syncEura && C.syncEura();
-					C.controls.autoRotate = false; C.controls.maxPolarAngle = 1.62; C.controls.minDistance = 1;
+					C.controls.autoRotate = false; C.controls.maxPolarAngle = 1.62; C.controls.minPolarAngle = 0; C.controls.minDistance = 1; C.controls.maxDistance = 400;
 					if(v) C.view(...v);
 					else if(scene === "ext"){ const a = innerWidth/innerHeight, d = a < 1 ? 230 : 165, n = Math.hypot(.18, .55, .82); C.view(.18/n*d, .55/n*d, -14 + .82/n*d, 0, 0, -14); }
 					else { const I = C.interiors.eura; C.view(...I.home.pos.toArray(), ...I.home.target.toArray()); }

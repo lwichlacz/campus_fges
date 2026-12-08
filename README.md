@@ -68,7 +68,8 @@ Sans interaction pendant 60 s, la visite guidée se lance seule (écran de veill
 | `tools/wordpress/` | Relais du formulaire pour la production (extension WordPress) |
 | `js/audio.js` | Musique lofi, ambiances et effets sonores générés |
 | `js/kit.js` | Outils 3D partagés (formes, fenêtres, étudiants) |
-| `tools/build_map.py` | Régénère `js/vauban.js` depuis les extraits de `tools/osm/` |
+| `tools/build_map.py` | Régénère `js/vauban.js` depuis les extraits de `tools/osm/` (et le repère du jeu, `tools/osm/repere.json`) |
+| `tools/build_ortho.py` | Photo aérienne de la MEL (sans dévers, 2016) rééchantillonnée sur la carte du jeu : `img/ortho/zone.webp` (qualité moyenne et haute), `img/ortho/coeur.webp` (haute), emprises dans `js/ortho.js`. Plaquée sur les toits et le sol par `orthoLook` (`js/render.js`) |
 | `tools/captures_rendu.cjs` | Captures avant/après du rendu (mêmes vues, 9 h, 15 h et 19 h, ordinateur et téléphone) dans `docs/captures/rendu/` |
 | `tools/mel3d/test.html` · `docs/notes_phase4.md` | Essai de la maquette 3D 2020 de la MEL (3D Tiles) et notes : poids, rendu, conditions d'un mode « jumeau réel » |
 | `tools/mesure_rendu.cjs` | Mesure triangles et appels de dessin par qualité et point de vue (Chrome sans écran), vérifie les shaders |

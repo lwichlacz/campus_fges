@@ -523,6 +523,44 @@ export async function createPost(renderer, scene, camera){
    ===================================================================== */
 // CLOUDS.value : force des ombres de nuages (0 : ciel dégagé ou couvert, 1 : beaux cumulus)
 export const CLOUDS = { value:0 };
+/* =====================================================================
+   Photo aérienne plaquée (phase 2 du réalisme) : sur les faces tournées vers le ciel (toits, sol, rues, pelouses),
+   la couleur devient celle de l'orthophotographie de la MEL, rééchantillonnée sur la grille du jeu par
+   tools/build_ortho.py (img/ortho/*.webp, emprises dans js/ortho.js). Projection plane, sans couture ; deux
+   niveaux (toute la zone, puis le cœur du campus plus fin) ; hors de la photo (alpha nul), le dessin d'origine reste.
+   ORTHO_U.k : 0 tant que la photo n'est pas chargée, ou en qualité basse.
+   ===================================================================== */
+export const ORTHO_U = {
+	uOZ:{ value:null }, uOZBox:{ value:new THREE.Vector4(0, 0, 1, 1) }, uOC:{ value:null }, uOCBox:{ value:new THREE.Vector4(0, 0, 1, 1) },
+	uOK:{ value:0 }, uOCK:{ value:0 }, uOGain:{ value:1.2 }, uOWet:{ value:1 }
+};
+export function orthoLook(mat, k = 1){
+	chain(mat, "ortho" + k, sh => {
+		Object.assign(sh.uniforms, ORTHO_U);
+		sh.vertexShader = sh.vertexShader
+			.replace("#include <common>", "#include <common>\nvarying vec2 vOXZ; varying float vOUp;")
+			.replace("#include <project_vertex>", `#include <project_vertex>
+	{ ${WORLD_VS}
+	vOXZ = fxW.xz; vOUp = normalize( mat3( modelMatrix ) * objectNormal ).y; }`);
+		sh.fragmentShader = sh.fragmentShader
+			.replace("#include <common>", `#include <common>
+uniform sampler2D uOZ, uOC; uniform vec4 uOZBox, uOCBox; uniform float uOK, uOCK, uOGain, uOWet; varying vec2 vOXZ; varying float vOUp;`)
+			.replace("#include <roughnessmap_fragment>", `{
+	vec2 sz = ( vOXZ - uOZBox.xy )/uOZBox.zw;
+	float up = smoothstep( 0.35, 0.65, vOUp );
+	if( uOK > 0.0 && up > 0.0 && sz.x > 0.0 && sz.y > 0.0 && sz.x < 1.0 && sz.y < 1.0 ){
+		vec4 o = texture2D( uOZ, sz );
+		vec2 sc = ( vOXZ - uOCBox.xy )/uOCBox.zw;
+		if( uOCK > 0.0 && sc.x > 0.0 && sc.y > 0.0 && sc.x < 1.0 && sc.y < 1.0 ){
+			// fondu de 4 % au bord du cœur : pas de marche visible entre les deux finesses
+			float e = min( min( sc.x, 1.0 - sc.x ), min( sc.y, 1.0 - sc.y ) );
+			o.rgb = mix( o.rgb, texture2D( uOC, sc ).rgb, uOCK*smoothstep( 0.0, 0.04, e ) );
+		}
+		diffuseColor.rgb = mix( diffuseColor.rgb, o.rgb*uOGain*uOWet, uOK*${k.toFixed(2)}*up*o.a );
+	} }
+#include <roughnessmap_fragment>`);
+	});
+}
 export function cloudShade(mat){
 	chain(mat, "clouds", sh => {
 		sh.uniforms.uCloudT = TIME;          // nom propre : uTime est déjà déclaré par d'autres effets (fenêtres, vent)

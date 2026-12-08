@@ -837,6 +837,10 @@ far_i = [[round(v*10) if k in (0, 1, 3, 4, 6) else (round(v*100) if k == 2 else 
 jsf = HEAD + "/* [x, z, angle, largeur, profondeur] ×10 (angle ×100), étages, hauteur du toit ×10, teinte, toit ; arbres ×10 */\n" \
       + "export const FAR = " + json.dumps({ "far":far_i, "ftrees":[round(v*10) for v in ftrees] }, separators=(",", ":")) + ";\n"
 (ROOT / "js" / "vauban_far.js").write_text(jsf, encoding="utf-8")
+# le repère du jeu (passage mètres <-> unités du jeu, compression du lointain), pour les outils qui
+# rééchantillonnent une image sur la carte du jeu (tools/build_ortho.py : photo aérienne des toits et du sol)
+(OSM / "repere.json").write_text(json.dumps({ "LAT0":LAT0, "LON0":LON0, "K":K, "S":S, "FAR":FAR, "OZ":OZ, "CORE":CORE, "R0":R0,
+    "HAC":HAC, "ux":ux, "uz":uz, "vx":vx, "vz":vz, "ZR":_ZR, "sol":sol }), encoding="utf-8")
 print("lointain :", round(len(jsf)/1024), "Ko")
 print(f"bâtiments {len(buildings)}  rues {len(roads)}  verts {len(greens)}  arbres {len(trees)//2}  marche {len(walk['n'])//2} nœuds")
 print("HA", HA, "cour", out["court"]); print("Falise", FAL)

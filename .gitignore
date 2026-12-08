@@ -26,3 +26,6 @@ tools/film/_plans.json
 
 # Tiempos Headline : licence web Klim limitée au domaine univ-catholille.fr, à ne pas publier dans ce dépôt public
 fonts/tiempos/
+
+# photos aériennes de la MEL téléchargées par tools/build_ortho.py (re-téléchargeables, plusieurs Mo)
+tools/osm/mel_*.jpg
