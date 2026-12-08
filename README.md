@@ -21,6 +21,7 @@ Puis ouvrir http://localhost:8765. Le serveur désactive le cache pour toujours 
 | `index.html?borne` | Mode stand (JPO, salons) : pas d'écran d'accueil, visite guidée en boucle, retour à la visite après 30 s sans interaction |
 | `liste.html` | Version sans 3D, accessible (clavier, lecteurs d'écran), proposée depuis l'accueil et si le navigateur ne gère pas la 3D |
 | `?debug` | Expose `window.campus` dans la console (caméra, lieux, intérieurs, qualité…) |
+| `?heure=15` · `?heure=2026-06-21T09:00` | Fige l'horloge solaire (le soleil se place comme à cette heure-là au-dessus de Lille), pour les essais et les captures |
 | `?perf` | Affiche un relevé (images/s, triangles, appels de dessin, qualité, résolution, processeur graphique) pour les essais sur téléphone |
 
 La qualité graphique (haute, moyenne, basse) est choisie automatiquement selon l'appareil, puis abaissée si
@@ -37,7 +38,7 @@ Sans interaction pendant 60 s, la visite guidée se lance seule (écran de veill
 | `js/city.js` | Construction du quartier à partir des données OpenStreetMap |
 | `js/vauban.js` | Données de la carte, **générées** par `tools/build_map.py` (ne pas modifier à la main) |
 | `js/vauban_far.js` | Le lointain (bâtiments en miniature, bois), **généré** par `tools/build_map.py`, chargé après le campus |
-| `js/render.js` | Rendu : regroupement des objets, ciel, post-traitement, vent, eau, fenêtres, météo |
+| `js/render.js` | Rendu : regroupement des objets, position du soleil à Lille, ciel physique, post-traitement, vent, eau, fenêtres, météo |
 | `js/landmarks.js` | Plaques de rue, panneaux « M » vers les stations, lieux réels |
 | `js/monuments.js` | Églises, cathédrale, beffroi et tours sur l'horizon |
 | `js/data.js` | Formations, lieux, liens, ambiances, journées types « Vis ma vie d'étudiant » (`DAYS`, à faire valider avec `docs/validation-journees.md`) |
@@ -68,6 +69,8 @@ Sans interaction pendant 60 s, la visite guidée se lance seule (écran de veill
 | `js/audio.js` | Musique lofi, ambiances et effets sonores générés |
 | `js/kit.js` | Outils 3D partagés (formes, fenêtres, étudiants) |
 | `tools/build_map.py` | Régénère `js/vauban.js` depuis les extraits de `tools/osm/` |
+| `tools/captures_rendu.cjs` | Captures avant/après du rendu (mêmes vues, 9 h, 15 h et 19 h, ordinateur et téléphone) dans `docs/captures/rendu/` |
+| `tools/mel3d/test.html` · `docs/notes_phase4.md` | Essai de la maquette 3D 2020 de la MEL (3D Tiles) et notes : poids, rendu, conditions d'un mode « jumeau réel » |
 | `tools/mesure_rendu.cjs` | Mesure triangles et appels de dessin par qualité et point de vue (Chrome sans écran), vérifie les shaders |
 | `js/traffic.js` | Circulation : voitures et cyclistes sur les rues carrossables, phares la nuit, nombre selon la qualité |
 | `js/citadelle.js` | La Citadelle : profil des remparts, guérites, fossés, forêt, place d'armes, bâtiments nommés, Porte Dauphine, Champ de Mars (données `js/citadelle_osm.js`, **générées** par `tools/build_citadelle.py`) |

@@ -314,7 +314,8 @@ export function createEura({ background }){
 		const lat = latticeBrick(); lat.repeat.set(1/1.6, 1/1.6);
 		ringSlab(F, null, FH2*2.5, new THREE.MeshStandardMaterial({ map:lat, roughness:.9 }), 0, scene);
 		const off = darkOffices(); off.repeat.set(1/1.8, 1/FH2);
-		const offM = new THREE.MeshStandardMaterial({ map:off, roughness:.4, metalness:.3, emissive:"#ffffff", emissiveIntensity:0, emissiveMap:officeLit() }); softenFar(offM);
+		// verre sombre et menuiseries d'acier : lisse et un peu métallique, il reflète le ciel (environnement partagé)
+		const offM = new THREE.MeshStandardMaterial({ map:off, roughness:.24, metalness:.5, envMapIntensity:1.4, emissive:"#ffffff", emissiveIntensity:0, emissiveMap:officeLit() }); softenFar(offM);
 		ringSlab(F, null, FH2*2.5, offM, FH2*2.5, scene);
 		// toit-terrasse : membrane grise, acrotère de métal noir, édicules techniques (plus d'aplat noir vu d'en haut)
 		ringSlab(F, null, .12, std("#6b6e72", { roughness:.95 }), FH2*5, scene);
@@ -352,7 +353,7 @@ export function createEura({ background }){
 	if(footprint("frenchtech") && pois.frenchtech){
 		pois.frenchtech.group.visible = false;
 		const F = footprint("frenchtech"), H3 = 1.64*5;
-		const glass = new THREE.MeshStandardMaterial({ color:"#9fc3c9", roughness:.12, metalness:.35, transparent:true, opacity:.9, emissive:"#ffe2a8", emissiveIntensity:0 });
+		const glass = new THREE.MeshStandardMaterial({ color:"#9fc3c9", roughness:.08, metalness:.35, envMapIntensity:1.5, transparent:true, opacity:.9, emissive:"#ffe2a8", emissiveIntensity:0 });
 		ringSlab(F, null, H3, glass, 0, scene);
 		for(const y of [0, H3]) ringSlab(F, null, .22, std("#e7e8e6"), y - (y ? .1 : 0), scene);
 		const fins = [];
@@ -549,7 +550,8 @@ export function createEura({ background }){
 		// W : la lumière déjà ajustée à la météo (ciel gris sous la pluie, laiteux dans le brouillard) et la météo elle-même
 		if(W && W.light) L = W.light;
 		scene.fog.color.set(L.fog);
-		hemi.color.set(L.hemiSky); hemi.groundColor.set(L.hemiGround); hemi.intensity = L.hemiI;
+		// hemiK : la part de lumière qui vient désormais des reflets du ciel (environnement partagé avec Vauban)
+		hemi.color.set(L.hemiSky); hemi.groundColor.set(L.hemiGround); hemi.intensity = L.hemiI*(W && W.hemiK ? W.hemiK : 1);
 		sun.color.set(L.sun); sun.intensity = L.sunI; sun.position.set(...L.sunPos);
 		ground.material.color.set(S.grass);
 		city.setSeason(S); city.setNight(night);

@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { rng, R, pick, BOX, BOXC, cached, std, mesh, box, cyl, cone, gable, mansard, windowBatch, makeStudent, makePerson, beam } from "./kit.js?v=4177f1f2af";
-import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook } from "./render.js?v=4177f1f2af";
+import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook, sunAt, sunVector } from "./render.js?v=4177f1f2af";
 import { FORMATIONS as F, GAMES, GAME_INFO, PROFILES, PLACES, LIFE, DAYS, SEASONS, NIGHT, GOLDEN, SEASON_ORDER, PLAQUETTES, CATALOGUE_PLAQUETTES, LEAD_ENDPOINT, RENDEZ_VOUS } from "./data.js?v=4177f1f2af";
 import { MAP } from "./vauban.js?v=4177f1f2af";
 import { buildLandmarks } from "./landmarks.js?v=4177f1f2af";
@@ -1703,7 +1703,7 @@ function updateBoats(dt, t){
 	}
 }
 // nuages doux (sphères lissées) et éclairés par le ciel en dessous : plus de gros galets sombres au-dessus du quartier
-const cloudMat = new THREE.MeshLambertMaterial({ color:"#ffffff", emissive:"#ffffff", emissiveIntensity:.42 });
+const cloudMat = new THREE.MeshStandardMaterial({ color:"#ffffff", emissive:"#ffffff", emissiveIntensity:.42, roughness:1, metalness:0, envMapIntensity:.6 });
 const clouds = [];
 for(let i=0;i<12;i++){
 	const g = new THREE.Group(), n = 3 + Math.floor(rng()*3);
@@ -1820,7 +1820,7 @@ function updateParts(dt, t){
 const smoke = [];
 const smokeSpots = [[-16,15.7,-18.4],[10.5,15.7,-18.4],[16,15.7,-18.4]];
 for(let i=0;i<36;i++){
-	const m = new THREE.Mesh(cached("sm", () => new THREE.IcosahedronGeometry(.6,0)), new THREE.MeshLambertMaterial({ color:"#d9d4e6", transparent:true, opacity:0, depthWrite:false }));
+	const m = new THREE.Mesh(cached("sm", () => new THREE.IcosahedronGeometry(.6,0)), new THREE.MeshStandardMaterial({ color:"#d9d4e6", roughness:1, metalness:0, transparent:true, opacity:0, depthWrite:false }));
 	m.visible = false; m.userData.dynamic = true; HAG.add(m); smoke.push({ m, life:1 + i/36*6, src:i%3 });
 }
 function updateSmoke(dt){
@@ -1881,8 +1881,16 @@ let seasonKey = store.get("season", "automne"); if(!SEASONS[seasonKey]) seasonKe
 let timeMode = store.get("time", "auto"); if(!["auto","jour","doree","nuit"].includes(timeMode)) timeMode = "auto";
 let dayTime = null;      // l'ambiance imposée par une journée type en cours (le réglage du visiteur reste intact)
 let season = SEASONS[seasonKey], night = false;
-const realNight = () => { const h = new Date().getHours(); return h < 7 || h >= 19; };
-const realGolden = () => new Date().getHours() === 18;          // la dernière heure avant la nuit
+/* Heure réelle : la vraie position du soleil au-dessus de Lille (js/render.js, sunAt). La nuit tombe quand le soleil passe
+   4° sous l'horizon ; l'heure dorée, c'est le soleil à moins de 7° au-dessus. Pour les essais et les captures,
+   ?heure=15 (aujourd'hui à 15 h) ou ?heure=2026-06-21T09:00 fige l'horloge. */
+const HEURE = new URLSearchParams(location.search).get("heure");
+let clockFixed = HEURE ? new Date(/^\d{1,2}(\.\d+)?$/.test(HEURE) ? new Date().setHours(Math.floor(+HEURE), Math.round((+HEURE % 1)*60), 0, 0) : HEURE) : null;
+if(clockFixed && isNaN(clockFixed)) clockFixed = null;
+const nowSun = () => sunAt(clockFixed || new Date());
+const realNight = () => nowSun().el < -4;
+const realGolden = () => { const e = nowSun().el; return e >= -4 && e < 7; };
+const SUN_MIN = 9;          // les ombres portées ne descendent pas sous 9° de soleil : plus bas, elles traversent tout le quartier et « grouillent »
 let golden = false;
 /* Météo : réelle (Open-Meteo, coordonnées du campus, sans donnée personnelle) ou choisie dans le menu */
 const WEATHERS = [["auto","🛰️ Réelle"],["soleil","☀️ Soleil"],["nuageux","⛅ Nuageux"],["pluie","🌧️ Pluie"],["brouillard","🌫️ Brouillard"]];
@@ -1915,20 +1923,23 @@ function weatherize(o){
 		for(const c of ["skyTop","skyBot","fog","cloud"]) o[c].lerp(grey, W === "pluie" ? .78 : .72);
 		o.hemiSky.lerp(grey, .5); o.sun.lerp(grey, .4);
 		o.sunI *= W === "pluie" ? .22 : .42; o.hemiI *= 1.12;
+		o.physK *= W === "pluie" ? .2 : .15; o.turb = 10;          // sous un ciel couvert, le dégradé gris de l'ambiance domine
 		o.gSat *= W === "pluie" ? .8 : .84; o.gCon *= W === "pluie" ? .97 : .92;
 		if(W === "pluie") o.exposure *= .92;
 		else { o.skyBot.copy(o.fog); o.skyTop.lerp(o.fog, .6); }          // dans le brouillard, le ciel se fond dans la brume
 	} else if(W === "nuageux"){
-		o.sunI *= .82; o.gSat *= .94;
+		o.sunI *= .82; o.gSat *= .94; o.physK *= .6; o.turb = 5;
 		for(const c of ["skyTop","skyBot"]) o[c].lerp(new THREE.Color(night ? "#262a38" : "#c2c8d0"), .38);
 	}
 	return o;
 }
-const LCOL = ["skyTop","skyBot","fog","hemiSky","hemiGround","sun","cloud","gLift","gGain"], LNUM = ["hemiI","sunI","exposure","nightK","gSat","gCon"];
-const GRADE_DEF = { gLift:"#000000", gGain:"#ffffff", gSat:1, gCon:1 };
-const lightOf = (L, k) => { const o = { sunPos:V(...L.sunPos), nightK:L.nightK ?? k }; for(const c of LCOL) o[c] = new THREE.Color(L[c] ?? GRADE_DEF[c]); for(const n of LNUM) if(n !== "nightK") o[n] = L[n] ?? GRADE_DEF[n]; return o; };
-const copyLight = l => { const o = { ...l, sunPos:l.sunPos.clone() }; for(const c of LCOL) o[c] = l[c].clone(); return o; };
-let light = null, lightTween = null;
+const LCOL = ["skyTop","skyBot","fog","hemiSky","hemiGround","sun","cloud","gLift","gGain"], LNUM = ["hemiI","sunI","exposure","nightK","gSat","gCon","physK","turb","ray","skyGain"];
+// physK : part du ciel physique (Preetham) dans le ciel ; turb : trouble de l'air ; ray : bleu du ciel ; skyGain : sa luminosité
+const GRADE_DEF = { gLift:"#000000", gGain:"#ffffff", gSat:1, gCon:1, physK:.8, turb:2.6, ray:1.25, skyGain:.86 };
+// skySun : la vraie direction du soleil (pour le ciel) ; sunPos : celle des ombres (jamais sous SUN_MIN)
+const lightOf = (L, k) => { const o = { sunPos:V(...L.sunPos), nightK:L.nightK ?? k }; o.skySun = o.sunPos.clone(); for(const c of LCOL) o[c] = new THREE.Color(L[c] ?? GRADE_DEF[c]); for(const n of LNUM) if(n !== "nightK") o[n] = L[n] ?? GRADE_DEF[n]; return o; };
+const copyLight = l => { const o = { ...l, sunPos:l.sunPos.clone(), skySun:l.skySun.clone() }; for(const c of LCOL) o[c] = l[c].clone(); return o; };
+let light = null, lightTween = null, sunShown = null;          // sunShown : la position du soleil affichée en heure réelle
 function showLight(){
 	const st = light, k = st.nightK;
 	scene.fog.color.copy(st.fog);
@@ -1958,13 +1969,17 @@ function showLight(){
 	blobMaterial().opacity = .34 - .18*k;
 	if(post) post.setNight(k);
 }
+function mixLight(o, a, b, e){
+	for(const c of LCOL) o[c].lerpColors(a[c], b[c], e);
+	for(const n of LNUM) o[n] = a[n] + (b[n] - a[n])*e;
+	o.sunPos.lerpVectors(a.sunPos, b.sunPos, e); o.skySun.lerpVectors(a.skySun, b.skySun, e);
+	return o;
+}
 function stepLight(dt){
 	if(!lightTween) return;
 	const T = lightTween; T.k = Math.min(1, T.k + dt/T.dur);
 	const e = ease(T.k);
-	for(const c of LCOL) light[c].lerpColors(T.a[c], T.b[c], e);
-	for(const n of LNUM) light[n] = T.a[n] + (T.b[n] - T.a[n])*e;
-	light.sunPos.lerpVectors(T.a.sunPos, T.b.sunPos, e);
+	mixLight(light, T.a, T.b, e);
 	showLight(); shadowDirty = true;
 	if(T.k >= 1) lightTween = null;
 }
@@ -2001,7 +2016,16 @@ function applyAmbiance(instant, dur = 1.8){
 	paintFar(S);
 	// lumière : tout de suite au chargement, en fondu ensuite
 	weather = weatherNow();
-	const target = weatherize(lightOf(L, night ? 1 : 0));
+	let target = weatherize(lightOf(L, night ? 1 : 0));
+	// heure réelle, soleil bas : l'heure dorée se dose selon sa hauteur (pleine à l'horizon, nulle à 7°), matin comme soir
+	if(golden && tm === "auto"){ const k = THREE.MathUtils.clamp((7 - nowSun().el)/9, 0, 1); target = mixLight(weatherize(lightOf(S.day, 0)), weatherize(lightOf(S.day, 0)), target, k); }
+	// heure réelle : le soleil est à sa vraie place (azimut et hauteur), le ciel suit ; les ombres gardent au moins SUN_MIN
+	if(!night && tm === "auto"){
+		const s = nowSun();
+		sunVector(s.el, s.az, 105, target.skySun);
+		sunVector(Math.max(s.el, SUN_MIN), s.az, 105, target.sunPos);
+		sunShown = s;
+	} else sunShown = null;
 	CLOUDS.value = night ? 0 : weather === "soleil" ? .3 : weather === "nuageux" ? .6 : 0;
 	rain.set(weather === "pluie" ? (night ? .7 : 1) : 0);
 	setWet(weather === "pluie");
@@ -2013,7 +2037,8 @@ function applyAmbiance(instant, dur = 1.8){
 	partIM.count = reduceMotion ? 0 : Math.round(S.parts.n*QUALITY[quality].parts);
 	for(let i=0;i<PMAX;i++){ c.set(S.parts.colors[i % S.parts.colors.length]); partIM.setColorAt(i, c); respawn(parts[i], false); }
 	partIM.instanceColor.needsUpdate = true;
-	for(const k in interiors) if(interiors[k]) interiors[k].setAmbiance ? interiors[k].setAmbiance(S, L, night, { light:target, weather }) : interiors[k].setNight(night);
+	for(const k in interiors) if(interiors[k]) interiors[k].setAmbiance ? interiors[k].setAmbiance(S, L, night, { light:target, weather, hemiK:HEMI_K }) : interiors[k].setNight(night);
+	skyEnv();
 	Audio.setAmbience({ night, snowy:!!S.snowy, outside: mode === "ext" });
 	soundWeather();
 	$("btnTheme").innerHTML = `${S.icon}${night ? "🌙" : golden ? "🌇" : "☀️"} <span class="lbl">${S.label}</span>`;
@@ -2035,7 +2060,11 @@ $("ambiance").addEventListener("click", e => {
 	if(q){ Audio.play("pop"); qualityMode = q.dataset.quality; store.set("quality", qualityMode); setQuality(qualityMode === "auto" ? guessQuality() : qualityMode); }
 	if(e.target.closest("[data-replay]")){ $("ambiance").hidden = true; closePanel(); if(mode !== "ext") exitInterior(true); else playIntro(); }
 });
-setInterval(() => { if(!dayTime && timeMode === "auto" && (realNight() !== night || (!night && realGolden() !== golden))) applyAmbiance(false, 8); }, 60000);     // crépuscule lent
+setInterval(() => {
+	if(dayTime || timeMode !== "auto") return;
+	if(realNight() !== night || (!night && realGolden() !== golden)) applyAmbiance(false, 8);          // crépuscule lent
+	else if(sunShown){ const s = nowSun(); if(Math.abs(s.az - sunShown.az) + Math.abs(s.el - sunShown.el) > 2) applyAmbiance(false, 20); }      // le soleil tourne : les ombres le suivent
+}, 60000);
 
 /* =====================================================================
    Intérieurs : atrium (Falise) et chapelle (Hôtel Académique)
@@ -2087,11 +2116,14 @@ function fade(mid){
 	const f = $("fade"); f.classList.add("on");
 	setTimeout(() => { mid(); setTimeout(() => f.classList.remove("on"), 80); }, 420);
 }
+// Euratechnologies est sous le même ciel : mêmes reflets (vitres du Diamant, de la French Tech, la Deûle)
+function skyEnv(){ const E = interiors.eura; if(E){ E.scene.environment = scene.environment; E.scene.environmentIntensity = ENV_I; } }
 function loadInterior(id){
 	return interiors[id] ? Promise.resolve() : MAKERS[id]().then(make => {
 		// Euratechnologies est un quartier en plein air : le même ciel que Vauban (brume d'horizon de la couleur du brouillard), pas le dégradé plaqué sur l'écran des intérieurs
 		interiors[id] = make({ background:id === "eura" ? sky.background : skyTex }); qualityInterior(interiors[id]); gradeAll(interiors[id].scene);
-		if(interiors[id].setAmbiance) interiors[id].setAmbiance(season, night ? NIGHT : season.day, night); else interiors[id].setNight(night);
+		if(interiors[id].setAmbiance) interiors[id].setAmbiance(season, night ? NIGHT : season.day, night, light ? { light:copyLight(light), weather, hemiK:HEMI_K } : undefined); else interiors[id].setNight(night);
+		skyEnv();
 		// shaders préparés à l'avance (en parallèle si le navigateur le permet) : pas d'à-coup à l'entrée
 		return renderer.compileAsync(interiors[id].scene, camera).catch(() => {});
 	});
@@ -4008,5 +4040,7 @@ if(/[?&]debug/.test(location.search)) window.campus = { THREE, scene, camera, co
 	// tournage du film de présentation (tools/film/film.js) : changer de lieu sans cinématique, figer la résolution
 	loadInterior, placeIn, placeExt, perf, set fly(v){ fly = v; }, set intro(v){ intro = v; },
 	view(px,py,pz,tx,ty,tz){ fly = null; intro = null; camera.position.set(px,py,pz); controls.target.set(tx,ty,tz); controls.update(); if(entered) updatePins(); },
-	set(k,v){ if(k === "season") seasonKey = v; if(k === "time") timeMode = v; applyAmbiance(true); }, setQuality, get post(){ return post; }, crowd, get quality(){ return quality; }, get far(){ return { horizon, farWood }; } };
+	set(k,v){ if(k === "season") seasonKey = v; if(k === "time") timeMode = v; applyAmbiance(true); },
+	// heure solaire figée (captures avant/après : tools/captures_rendu.cjs) ; heure() sans argument rend l'horloge réelle
+	heure(iso){ clockFixed = iso ? new Date(iso) : null; timeMode = "auto"; dayTime = null; applyAmbiance(true); return { ...nowSun(), night, golden }; }, setQuality, get post(){ return post; }, crowd, get quality(){ return quality; }, get far(){ return { horizon, farWood }; } };
 requestAnimationFrame(frame);

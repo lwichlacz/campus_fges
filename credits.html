@@ -49,6 +49,14 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 		<dd>Données météo par <a href="https://open-meteo.com/">Open-Meteo.com</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>.</dd>
 	</dl>
 	<p class="note">Les données ont été transformées pour la 3D : formes simplifiées, hauteurs arrondies à l'étage, couleurs harmonisées.</p>
+
+	<h2>Lumière et ciel</h2>
+	<section><dl>
+		<dt>Position du soleil</dt>
+		<dd>En « Heure réelle », le soleil est à sa vraie place au-dessus de Lille (hauteur et direction), calculée dans le navigateur avec les formules approchées de l'<a href="https://aa.usno.navy.mil/faq/sun_approx">U.S. Naval Observatory</a> (précision de l'ordre du dixième de degré). Approximations assumées : les ombres portées ne descendent jamais sous 9° de hauteur de soleil (plus bas, elles traverseraient tout le quartier) ; les ambiances « Jour », « Heure dorée » et « Nuit » du menu restent des mises en scène.</dd>
+		<dt>Ciel <span class="lic">MIT</span></dt>
+		<dd>Diffusion de la lumière dans l'atmosphère selon le modèle de Preetham, repris de l'exemple <a href="https://threejs.org/examples/#webgl_shaders_sky">Sky</a> de three.js, mêlé aux couleurs de l'ambiance et de la météo. Les vitres et l'eau reflètent ce ciel calculé : aucune photographie de ciel (HDRi) n'est utilisée.</dd>
+	</dl></section>
 	</section>
 
 	<h2>Bâtiments modélisés à la main</h2>
@@ -63,7 +71,11 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 		<dt>Moteur 3D <span class="lic">MIT</span></dt>
 		<dd><a href="https://threejs.org/">three.js</a> 0.165, © les auteurs de three.js.</dd>
 		<dt>Polices <span class="lic">SIL OFL 1.1</span></dt>
-		<dd><a href="https://fonts.google.com/specimen/Fraunces">Fraunces</a> (Undercase Type) et <a href="https://fonts.google.com/specimen/Nunito">Nunito</a> (Vernon Adams), servies par Google Fonts.</dd>
+		<dd><a href="https://rsms.me/inter/">Inter</a> (Rasmus Andersson), servie par le site ; sur cette page, <a href="https://fonts.google.com/specimen/Fraunces">Fraunces</a> (Undercase Type) et <a href="https://fonts.google.com/specimen/Nunito">Nunito</a> (Vernon Adams), servies par Google Fonts.</dd>
+		<dt>Police des titres</dt>
+		<dd>Tiempos Headline (Klim Type Foundry), sous la licence web de l'Université Catholique de Lille ; elle n'est pas publiée avec le site et, en son absence, les titres s'affichent en Georgia.</dd>
+		<dt>Modèles 3D des mini-jeux <span class="lic">CC0</span></dt>
+		<dd>Furniture Kit de <a href="https://kenney.nl">Kenney</a>, Stylized Nature MegaKit et Farm Animals Pack de <a href="https://quaternius.com">Quaternius</a>, versés au domaine public (CC0 1.0).</dd>
 		<dt>Sons et voix</dt>
 		<dd>Effets sonores et musique d'ambiance générés dans le navigateur ; annonces du métro lues par la synthèse vocale de l'appareil.</dd>
 	</dl></section>

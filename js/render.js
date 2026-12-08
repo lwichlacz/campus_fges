@@ -134,21 +134,69 @@ export function blobShadow(){
 export const blobMaterial = () => blobMat;
 
 /* =====================================================================
-   Ciel : dégradé, brume à l'horizon, soleil (ou lune). Rendu dans un cube (fond de scène),
-   puis filtré (PMREM) pour éclairer la scène : les vitres et l'eau reflètent le vrai ciel.
+   Position du soleil à Lille (formules approchées de l'almanach astronomique, précises au dixième de degré) :
+   élévation et azimut (depuis le nord, dans le sens des aiguilles d'une montre), en degrés.
    ===================================================================== */
+export const LILLE = { lat:50.6327, lon:3.0464 };
+export function sunAt(date, lat = LILLE.lat, lon = LILLE.lon){
+	const rad = Math.PI/180, d = date.getTime()/86400000 - 10957.5;          // jours depuis J2000,0
+	const g = (357.529 + .98560028*d)*rad, q = 280.459 + .98564736*d;
+	const L = (q + 1.915*Math.sin(g) + .02*Math.sin(2*g))*rad, e = (23.439 - .00000036*d)*rad;
+	const ra = Math.atan2(Math.cos(e)*Math.sin(L), Math.cos(L)), dec = Math.asin(Math.sin(e)*Math.sin(L));
+	const H = ((280.46061837 + 360.98564736629*d + lon)*rad - ra), phi = lat*rad;
+	const el = Math.asin(Math.sin(phi)*Math.sin(dec) + Math.cos(phi)*Math.cos(dec)*Math.cos(H));
+	const az = Math.atan2(-Math.sin(H), Math.tan(dec)*Math.cos(phi) - Math.sin(phi)*Math.cos(H));
+	return { el:el/rad, az:((az/rad) + 360) % 360 };
+}
+// direction dans le repère du campus : x vers l'est, y vers le haut, z vers le sud
+export function sunVector(el, az, len = 105, v = new THREE.Vector3()){
+	const r = Math.PI/180, c = Math.cos(el*r);
+	return v.set(c*Math.sin(az*r), Math.sin(el*r), -c*Math.cos(az*r)).multiplyScalar(len);
+}
+
+/* =====================================================================
+   Ciel : diffusion de la lumière par l'atmosphère (modèle de Preetham, repris du Sky.js de three.js, licence MIT),
+   mêlé au dégradé de l'ambiance (part « phys » : forte par beau temps, nulle la nuit), brume à l'horizon de la couleur
+   du brouillard, soleil (ou lune). Rendu dans un cube (fond de scène), puis filtré (PMREM) pour éclairer la scène :
+   les vitres et l'eau reflètent le vrai ciel.
+   ===================================================================== */
+const SKY_PHYS = `
+	const float PI = 3.141592653589793;
+	const vec3 totalRayleigh = vec3( 5.804542996261093E-6, 1.3562911419845635E-5, 3.0265902468824876E-5 );
+	const vec3 MieConst = vec3( 1.8399918514433978E14, 2.7798023919660528E14, 4.0790479543861094E14 );
+	float sunIntensity( float zc ){ return 1000.0 * max( 0.0, 1.0 - exp( -( ( 1.6110731556870734 - acos( clamp( zc, -1.0, 1.0 ) ) ) / 1.5 ) ) ); }
+	vec3 preetham( vec3 dir, vec3 sunD, float turbidity, float rayleigh ){
+		const vec3 up = vec3( 0.0, 1.0, 0.0 );
+		float sunE = sunIntensity( dot( sunD, up ) );
+		vec3 betaR = totalRayleigh * max( rayleigh, 0.0 );
+		vec3 betaM = 0.434 * ( 0.2 * turbidity * 10E-18 ) * MieConst * 0.005;
+		float zen = acos( max( 0.0, dot( up, dir ) ) );
+		float inv = 1.0 / ( cos( zen ) + 0.15 * pow( 93.885 - zen * 180.0 / PI, -1.253 ) );
+		vec3 Fex = exp( -( betaR * 8.4E3 * inv + betaM * 1.25E3 * inv ) );
+		float cosT = dot( dir, sunD );
+		float rPhase = 0.05968310365946075 * ( 1.0 + pow( cosT * 0.5 + 0.5, 2.0 ) );
+		float g = 0.8, g2 = g * g, mPhase = 0.07957747154594767 * ( 1.0 - g2 ) / pow( 1.0 - 2.0 * g * cosT + g2, 1.5 );
+		vec3 bt = ( betaR * rPhase + betaM * mPhase ) / ( betaR + betaM );
+		vec3 Lin = pow( sunE * bt * ( 1.0 - Fex ), vec3( 1.5 ) );
+		Lin *= mix( vec3( 1.0 ), pow( sunE * bt * Fex, vec3( 0.5 ) ), clamp( pow( 1.0 - dot( up, sunD ), 5.0 ), 0.0, 1.0 ) );
+		vec3 c = ( Lin + vec3( 0.1 ) * Fex ) * 0.04 + vec3( 0.0, 0.0003, 0.00075 );
+		return pow( c, vec3( 1.0 / 2.4 ) );
+	}`;
 export function createSky(renderer){
 	const U = {
 		top:{ value:new THREE.Color() }, bot:{ value:new THREE.Color() }, fogC:{ value:new THREE.Color() }, ground:{ value:new THREE.Color() },
-		sunDir:{ value:new THREE.Vector3(0, 1, 0) }, sunC:{ value:new THREE.Color() }, sunK:{ value:1 }, disc:{ value:1 }
+		sunDir:{ value:new THREE.Vector3(0, 1, 0) }, sunC:{ value:new THREE.Color() }, sunK:{ value:1 }, disc:{ value:1 },
+		phys:{ value:0 }, turb:{ value:2.5 }, ray:{ value:1.2 }, gain:{ value:1 }
 	};
 	const mat = new THREE.ShaderMaterial({
 		uniforms:U, side:THREE.BackSide, depthWrite:false, depthTest:false, fog:false,
 		vertexShader:`varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }`,
-		fragmentShader:`uniform vec3 top, bot, fogC, ground, sunC, sunDir; uniform float sunK, disc; varying vec3 vDir;
+		fragmentShader:`uniform vec3 top, bot, fogC, ground, sunC, sunDir; uniform float sunK, disc, phys, turb, ray, gain; varying vec3 vDir;
+			${SKY_PHYS}
 			void main(){
 				vec3 d = normalize( vDir ); float h = d.y;
 				vec3 c = mix( bot, top, smoothstep( 0.0, 0.62, h ) );
+				if( phys > 0.001 ) c = mix( c, preetham( vec3( d.x, max( h, 0.0 ), d.z ), normalize( sunDir ), turb, ray ) * gain, phys );
 				c = mix( c, fogC, smoothstep( 0.16, -0.02, h ) );                  // brume à l'horizon (= couleur du brouillard)
 				c = mix( c, ground, smoothstep( -0.02, -0.35, h ) );               // sous l'horizon : le sol (pour les reflets)
 				float s = max( dot( d, normalize( sunDir ) ), 0.0 );
@@ -167,8 +215,11 @@ export function createSky(renderer){
 		get environment(){ return envRT ? envRT.texture : null; },
 		set(st){
 			U.top.value.copy(st.skyTop); U.bot.value.copy(st.skyBot); U.fogC.value.copy(st.fog); U.ground.value.copy(st.hemiGround).lerp(st.fog, .35);
-			U.sunDir.value.copy(st.sunPos).normalize(); U.sunC.value.copy(st.sun);
+			U.sunDir.value.copy(st.skySun || st.sunPos).normalize(); U.sunC.value.copy(st.sun);
 			U.sunK.value = 1 - st.nightK*.55; U.disc.value = 1 - st.nightK*.45;
+			// ciel physique : seulement quand le soleil est levé ; trouble (turbidité) et part du dégradé selon la météo
+			const up = THREE.MathUtils.smoothstep(U.sunDir.value.y, -.05, .06);
+			U.phys.value = (st.physK ?? 0)*(1 - st.nightK)*up; U.turb.value = st.turb ?? 2.5; U.ray.value = st.ray ?? 1.2; U.gain.value = st.skyGain ?? 1;
 		},
 		renderBackground(){ cubeCam.update(renderer, skyScene); },
 		renderEnvironment(){
