@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Essai maquette 3D MEL 2020 (3D Tiles)</title>
+<style>
+html,body{margin:0;height:100%;background:#cfd8e3;font:14px/1.4 system-ui,sans-serif}
+#hud{position:fixed;left:8px;top:8px;background:rgba(255,255,255,.9);padding:8px 10px;border-radius:8px;max-width:360px;white-space:pre-line}
+#hud a{margin-right:6px}
+</style>
+<script type="importmap">
+{"imports":{"three":"../../vendor/three-0.165.0/build/three.module.min.js","three/addons/":"../../vendor/three-0.165.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="hud">chargement…</div>
+<script type="module">
+/* Essai de la phase 4 (voir notes_phase4.md) : charge la « Maquette 3D - 2020 » de la MEL
+   (Licence Ouverte 2.0, 3D Tiles 1.0, tuiles b3dm = glTF + en-tête) avec le seul GLTFLoader,
+   pour une vue fixe, et mesure octets, triangles, temps et images/s.
+   Paramètres : ?vue=aerien|rue|eura  ?sse=16 (erreur d'écran tolérée, en pixels) */
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const BASE = "https://webimaging.lillemetropole.fr/externe/maillage/2020_mel_5cm/";
+const q = new URLSearchParams(location.search);
+const SSE = +(q.get("sse") || 16);
+// même origine que tools/build_map.py : x vers l'est, z vers le sud, en mètres
+const LAT0 = 50.63266, LON0 = 3.04639, K = Math.cos(LAT0*Math.PI/180)*111320;
+const local = (lat, lon) => [(lon - LON0)*K, -(lat - LAT0)*110540];
+const VUES = {
+	aerien:{ cam:[260, 160, -60], cible:[0, 0, -40] },                                 // l'angle d'arrivée du campus
+	rue:{ cam:[...(([x, z]) => [x, 1.7, z])(local(50.6327, 3.0450))], cible:[...(([x, z]) => [x, 6, z])(local(50.6332, 3.0458))] },
+	eura:{ cam:[...(([x, z]) => [x + 180, 140, z + 160])(local(50.6337, 3.0207))], cible:[...(([x, z]) => [x, 0, z])(local(50.6337, 3.0207))] }
+};
+const vue = VUES[q.get("vue")] || VUES.aerien;
+
+// ECEF -> repère local (est, haut, sud) à l'origine du campus
+function ecef(lat, lon, h){
+	const a = 6378137, e2 = 6.69437999014e-3, la = lat*Math.PI/180, lo = lon*Math.PI/180;
+	const N = a/Math.sqrt(1 - e2*Math.sin(la)**2);
+	return new THREE.Vector3((N + h)*Math.cos(la)*Math.cos(lo), (N + h)*Math.cos(la)*Math.sin(lo), (N*(1 - e2) + h)*Math.sin(la));
+}
+const H0 = 67;          // ≈ altitude du sol au-dessus de l'ellipsoïde à Vauban (20 m + 47 m de géoïde), recalé plus bas
+const o = ecef(LAT0, LON0, H0), la = LAT0*Math.PI/180, lo = LON0*Math.PI/180;
+const E = new THREE.Vector3(-Math.sin(lo), Math.cos(lo), 0);
+const Nn = new THREE.Vector3(-Math.sin(la)*Math.cos(lo), -Math.sin(la)*Math.sin(lo), Math.cos(la));
+const U = new THREE.Vector3(Math.cos(la)*Math.cos(lo), Math.cos(la)*Math.sin(lo), Math.sin(la));
+// three : x = est, y = haut, z = sud
+const ECEF2L = new THREE.Matrix4().set(
+	E.x, E.y, E.z, 0,
+	U.x, U.y, U.z, 0,
+	-Nn.x, -Nn.y, -Nn.z, 0,
+	0, 0, 0, 1).multiply(new THREE.Matrix4().makeTranslation(-o.x, -o.y, -o.z));
+const YUP2ZUP = new THREE.Matrix4().makeRotationX(Math.PI/2);          // glTF (y en haut) -> 3D Tiles (z en haut)
+
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#cfd8e3");
+const camera = new THREE.PerspectiveCamera(32, innerWidth/innerHeight, 1, 6000);
+camera.position.set(...vue.cam);
+const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(...vue.cible); controls.update();
+
+const hud = document.getElementById("hud");
+const st = { json:0, tuiles:0, octets:0, tris:0, texPx:0, t0:performance.now(), tFin:0 };
+const loader = new GLTFLoader();
+
+async function getJSON(url){ st.json++; const r = await fetch(url); return r.json(); }
+function sphereLocal(bv){
+	const s = bv.sphere; if(!s) return null;
+	return { c:new THREE.Vector3(s[0], s[1], s[2]).applyMatrix4(ECEF2L), r:s[3] };
+}
+const kPix = innerHeight/(2*Math.tan(camera.fov*Math.PI/360));
+function besoin(node){          // erreur d'écran du nœud vu de la caméra fixe
+	const s = sphereLocal(node.boundingVolume); if(!s) return Infinity;
+	const d = Math.max(1, camera.position.distanceTo(s.c) - s.r);
+	return node.geometricError*kPix/d;
+}
+const frustum = new THREE.Frustum();
+camera.updateMatrixWorld(); frustum.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+// les nœuds de rayon nul sont vides (aucune tuile dessous)
+function visible(node){ const s = sphereLocal(node.boundingVolume); return !!s && s.r > 0 && frustum.intersectsSphere(new THREE.Sphere(s.c, s.r)); }
+
+// sélection : on descend tant que l'erreur d'écran dépasse SSE (raffinement REPLACE) ; on garde les feuilles choisies
+const choisis = [];
+async function parcourir(node, base){
+	if(!visible(node)) return;
+	let enfants = node.children || [];
+	const c = node.content && node.content.uri;
+	if(c && c.endsWith(".json")){          // sous-tileset
+		const sub = await getJSON(BASE + base + c);
+		return parcourir(sub.root, base + c.replace(/[^/]*$/, ""));
+	}
+	const raffiner = besoin(node) > SSE && enfants.some(e => e.content || e.children);
+	if(raffiner){ await Promise.all(enfants.map(e => parcourir(e, base))); return; }
+	if(c) choisis.push(base + c);
+}
+
+async function b3dm(rel){
+	const buf = await (await fetch(BASE + rel)).arrayBuffer();
+	st.octets += buf.byteLength;
+	const dv = new DataView(buf), ftj = dv.getUint32(12, true), ftb = dv.getUint32(16, true), btj = dv.getUint32(20, true), btb = dv.getUint32(24, true);
+	const ft = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 28, ftj)));
+	const glb = buf.slice(28 + ftj + ftb + btj + btb);
+	const g = await loader.parseAsync(glb, "");
+	const rtc = ft.RTC_CENTER || [0, 0, 0];
+	const M = ECEF2L.clone().multiply(new THREE.Matrix4().makeTranslation(...rtc)).multiply(YUP2ZUP);
+	g.scene.traverse(m => {
+		if(!m.isMesh) return;
+		const map = m.material.map;          // photogrammétrie : la lumière est déjà dans la photo -> sans éclairage
+		m.material = new THREE.MeshBasicMaterial({ map });
+		if(map && map.image) st.texPx += map.image.width*map.image.height;
+		st.tris += m.geometry.index ? m.geometry.index.count/3 : m.geometry.attributes.position.count/3;
+	});
+	g.scene.matrixAutoUpdate = false; g.scene.matrix.copy(M);
+	scene.add(g.scene); st.tuiles++;
+	return g.scene;
+}
+
+let fps = 0, frames = 0, tF = performance.now();
+function hudTxt(etat){
+	hud.innerHTML = `<a href="?vue=aerien">aérien</a><a href="?vue=rue">rue</a><a href="?vue=eura">Eura</a> · sse ${SSE}
+${etat}
+tuiles ${st.tuiles}/${choisis.length} · json ${st.json}
+${(st.octets/1048576).toFixed(1)} Mo · ${(st.tris/1e3).toFixed(0)} k triangles
+textures ${(st.texPx/1e6).toFixed(1)} Mpx (≈ ${(st.texPx*4*1.33/1048576).toFixed(0)} Mo en mémoire GPU)
+${st.tFin ? "chargé en " + (st.tFin/1000).toFixed(1) + " s" : ""} · ${fps} img/s · ${innerWidth}×${innerHeight}`;
+}
+(async () => {
+	const ts = await getJSON(BASE + "tileset.json");
+	await parcourir(ts.root, "");
+	hudTxt("sélection faite");
+	// six téléchargements à la fois, comme un navigateur en HTTP/1.1
+	let i = 0; const go = async () => { while(i < choisis.length){ const r = choisis[i++]; try { await b3dm(r); } catch(e){ console.warn(r, e); } } };
+	await Promise.all(Array.from({ length:6 }, go));
+	st.tFin = performance.now() - st.t0;
+	// contrôle du calage vertical : hauteur du maillage sous quelques points du quartier (sol attendu ≈ 0)
+	scene.updateMatrixWorld(true);
+	const ray = new THREE.Raycaster(), sol = {};
+	for(const [nom, lat, lon] of [["cour HA", 50.6327, 3.0450], ["Vauban", 50.6340, 3.0440], ["Eura", 50.6337, 3.0207]]){
+		const [x, z] = local(lat, lon); ray.set(new THREE.Vector3(x, 500, z), new THREE.Vector3(0, -1, 0));
+		const h = ray.intersectObjects(scene.children, true); sol[nom] = h.length ? +(500 - h[h.length - 1].distance).toFixed(1) : null;
+	}
+	window.melEssai = { st, choisis, sol };
+})();
+(function boucle(){
+	requestAnimationFrame(boucle); controls.update(); renderer.render(scene, camera);
+	frames++; const t = performance.now(); if(t - tF > 1000){ fps = Math.round(frames*1000/(t - tF)); frames = 0; tF = t; hudTxt(st.tFin ? "prêt" : "chargement des tuiles…"); }
+})();
+addEventListener("resize", () => { camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+</script>
+</body>
+</html>
