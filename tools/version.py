@@ -61,7 +61,6 @@ pre = ["./", "index.html", "liste.html", "credits.html", "formations.json"]
 pre += [f"{rel(p)}?v={v}" for p in sorted((ROOT / "js").rglob("*.js"))]
 pre += [rel(p) for p in sorted((ROOT / "vendor").rglob("*.js"))]
 pre += [rel(p) for p in sorted((ROOT / "img").glob("*")) if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".svg", ".webp")]
-pre += [rel(p) for p in sorted((ROOT / "img" / "ortho").glob("*.webp"))]          # photo aérienne des toits (borne hors ligne)
 sw = ROOT / "sw.js"
 s = sw.read_text(encoding="utf-8")
 s2 = re.sub(r'const VERSION = "[^"]*";', f'const VERSION = "{v}";', s)

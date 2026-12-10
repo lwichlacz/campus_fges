@@ -69,7 +69,7 @@ Sans interaction pendant 60 s, la visite guidée se lance seule (écran de veill
 | `js/audio.js` | Musique lofi, ambiances et effets sonores générés |
 | `js/kit.js` | Outils 3D partagés (formes, fenêtres, étudiants) |
 | `tools/build_map.py` | Régénère `js/vauban.js` depuis les extraits de `tools/osm/` (et le repère du jeu, `tools/osm/repere.json`) |
-| `tools/build_ortho.py` | Photo aérienne de la MEL (sans dévers, 2016) rééchantillonnée sur la carte du jeu : `img/ortho/zone.webp` (qualité moyenne et haute), emprise dans `js/ortho.js`. Seulement une teinte floutée du sol nu et des pelouses (`orthoLook`, `js/render.js`) : plaquée nette sur les toits et les rues, elle salissait le dessin |
+| `tools/build_ortho.py` | Photo aérienne de la MEL (sans dévers, 2016) rééchantillonnée sur la carte du jeu (`img/ortho/`, `js/ortho.js`). **Plus utilisée dans le rendu** : plaquée, elle salissait le dessin ; gardée pour en tirer des couleurs si besoin |
 | `tools/build_mobilier.py` | Mobilier urbain réel d'OpenStreetMap (bancs, poubelles, conteneurs de tri, arceaux, lampadaires, feux, arrêts de bus, murs, clôtures, haies) passé dans le repère du jeu (`tools/osm/repere.json`) : `js/mobilier.js`. La requête Overpass est en tête du script (`overpass-api.de` peut refuser certains réseaux : un miroir public convient). Lu par `osmFurniture` (`js/city.js`), fusionné en trois maillages |
 | `tools/captures_rendu.cjs` | Captures avant/après du rendu (mêmes vues, 9 h, 15 h et 19 h, ordinateur et téléphone) dans `docs/captures/rendu/` |
 | `tools/mel3d/test.html` · `docs/notes_phase4.md` | Essai de la maquette 3D 2020 de la MEL (3D Tiles) et notes : poids, rendu, conditions d'un mode « jumeau réel » |

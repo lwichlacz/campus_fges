@@ -88,7 +88,7 @@ function litMap(style, seed){
 /* De loin, une fenêtre ne fait que 2 ou 3 pixels : on lit la texture un peu plus floue
    (biais de mipmap) pour qu'elle ne « fourmille » pas quand la caméra bouge.
    Le flou est progressif : nul de près (façades nettes), maximal au loin. */
-const MIP_BIAS = .8, BIAS_NEAR = 40, BIAS_FAR = 140;
+const MIP_BIAS = 1.4, BIAS_NEAR = 30, BIAS_FAR = 120;          // flou de loin plus marqué : les grilles de fenêtres ne scintillent plus
 export function softenFar(mat, nightU){
 	mat.onBeforeCompile = sh => {
 		if(nightU){ sh.uniforms.uNight = nightU; sh.uniforms.uTime = TIME; sh.fragmentShader = "uniform float uNight; uniform float uTime;\n" + sh.fragmentShader; }
@@ -368,8 +368,8 @@ function flatRoofLook(mat){
 	  vec3 c = diffuseColor.rgb;
 	  float n = sNoise( vRW*3.0 )*0.6 + sNoise( vRW*9.0 )*0.4;
 	  if( h < 0.42 ) c *= 0.9 + 0.2*mix( 0.5, n, fade );                                            // gravier
-	  else if( h < 0.75 ){ c *= 0.72; c *= 1.0 - 0.12*fade*step( 0.93, fract( vRW.x*0.9 + vRW.y*0.1 ) ); }      // membrane bitumée, lés
-	  else if( h < 0.9 ){ c = mix( c, vec3( 0.78, 0.78, 0.76 ), 0.45 ); c *= 1.0 - 0.08*fade*step( 0.95, fract( vRW.y*0.9 ) ); }   // membrane claire
+	  else if( h < 0.75 ){ c *= 0.86; c *= 1.0 - 0.12*fade*step( 0.93, fract( vRW.x*0.9 + vRW.y*0.1 ) ); }      // membrane bitumée, lés
+	  else if( h < 0.95 ){ c = mix( c, vec3( 0.78, 0.78, 0.76 ), 0.45 ); c *= 1.0 - 0.08*fade*step( 0.95, fract( vRW.y*0.9 ) ); }   // membrane claire
 	  else { vec3 sed = mix( vec3( 0.42, 0.47, 0.3 ), vec3( 0.58, 0.52, 0.34 ), sNoise( vRW*1.7 ) ); c = mix( c, sed, 0.6 ); }  // sédum
 	  diffuseColor.rgb = c; }
 	#endif`);
@@ -813,10 +813,10 @@ export function buildCity(scene, MAP, opts={}){
 		x.fillStyle = "rgba(0,0,0,.05)"; for(let i=0;i<64;i+=32) x.fillRect(0,i,64,2);
 		const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 	})();
-	const flatMat = new THREE.MeshStandardMaterial({ color:"#8a857f", map:roofTex, roughness:.95, vertexColors:true }); flatMat.userData.base = "#8a857f"; out.flats.push(flatMat);
+	const flatMat = new THREE.MeshStandardMaterial({ color:"#a3a19c", map:roofTex, roughness:.95, vertexColors:true }); flatMat.userData.base = "#a3a19c";          // gris clair neutre (plus de kaki) out.flats.push(flatMat);
 	// toits plats vus d'avion : gravier clair, gris, bitume sombre, végétalisé
 	const flatMats = { 11:flatMat };
-	for(const [k, c] of [[10, "#a8a39a"], [12, "#626369"], [13, "#7f8c5c"]]){ const m = flatMat.clone(); m.color.set(c); m.userData.base = c; out.flats.push(m); flatMats[k] = m; }
+	for(const [k, c] of [[10, "#b8b6b1"], [12, "#85868a"], [13, "#9d9f95"]]){ const m = flatMat.clone(); m.color.set(c); m.userData.base = c; out.flats.push(m); flatMats[k] = m; }
 	for(const m of out.flats) flatRoofLook(m);
 	const extras = [];
 	const glassRoof = new THREE.MeshStandardMaterial({ color:"#d9eef0", transparent:true, opacity:.55, roughness:.1, metalness:.2, emissive:"#ffd08a", emissiveIntensity:0 });

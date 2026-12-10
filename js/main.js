@@ -202,11 +202,9 @@ const city = buildCity(scene, MAP, { exclude:handExclude(CIT), mobilier:MOBILIER
 const lawnMat = city.ground.lawn, waterMat = city.ground.water;
 // ombres de nuages sur le sol, les rues, les toits et les façades
 for(const m of [groundMat, lawnMat, city.ground.road, city.ground.ped, city.ground.walk, ...city.roofs, ...city.flats, ...city.walls]) if(m) cloudShade(m);
-/* Photo aérienne de la MEL, seulement en teinte légère et floutée sur le sol nu et les pelouses (js/render.js, orthoLook) :
-   elle varie la couleur des cours, parkings et jardins d'après le vrai terrain. Plus sur les toits ni sur les rues : plaquée
-   nette, la photo (ombres d'été, voitures, arbres vus d'en haut) jurait avec le dessin et salissait les bâtiments.
-   Chargée une fois le campus affichée (rien de plus au démarrage), en qualité moyenne et haute ; sous la neige, elle s'efface presque. */
-for(const m of [groundMat, lawnMat]) if(m) orthoLook(m, .4);
+/* Photo aérienne de la MEL : plus appliquée (ni toits, ni rues, ni sol). Plaquée, elle salissait le dessin (ombres d'été,
+   voitures, houppiers vus d'en haut qui faisaient des halos verts au sol) ; le sol garde sa couleur dessinée, unie.
+   Le mécanisme (orthoLook, js/render.js ; tools/build_ortho.py) reste disponible si on veut en tirer des couleurs. */
 const ortho = { zone:null, coeur:null, k:0 };
 function orthoTex(name, box, then){
 	new THREE.TextureLoader().load(`img/ortho/${name}.webp`, t => {
@@ -218,7 +216,6 @@ function orthoTex(name, box, then){
 function updateOrtho(){
 	ortho.started = true;
 	const rank = QUALITY[quality].rank;
-	if(rank >= 1 && !ortho.zone && ORTHO.zone) ortho.zone = orthoTex("zone", ORTHO.zone, t => { ORTHO_U.uOZ.value = t; ORTHO_U.uOZBox.value.set(...ORTHO.zone); ortho.zoneOk = true; });
 	ortho.want = rank >= 1 ? (season.snowy ? .2 : 1) : 0;
 }
 function stepOrtho(dt){          // fondu d'apparition (et de disparition en qualité basse)
@@ -1248,14 +1245,15 @@ function buildRizomm(){
 
 	// lames horizontales : deux étages de haut, huit modules de large ; fenêtres sombres, quelques cadres jaune d'or
 	// teintes tirées au sort, les claires (argent, gris perle, beige) bien plus fréquentes que les foncées
-	const LAMES = [["#e4e2dd", 5], ["#cfcdc8", 5], ["#b9b8b5", 4], ["#a19f9b", 3], ["#c8bba8", 3], ["#9c8f80", 2], ["#7a7d82", 2], ["#5a5d63", 2], ["#3e4146", 1], ["#f2f1ee", 2]];
+	// palette resserrée (plus de lames presque noires) : de près, l'écart clair-sombre faisait vibrer la façade
+	const LAMES = [["#e4e2dd", 5], ["#d6d4cf", 5], ["#c7c5c1", 4], ["#b7b5b0", 3], ["#cdc3b4", 3], ["#b3a899", 2], ["#a2a4a7", 2], ["#eeede9", 2]];
 	const tot = LAMES.reduce((s, [, w]) => s + w, 0), lame = () => { let r = rnd()*tot; for(const [c, w] of LAMES){ r -= w; if(r < 0) return c; } return LAMES[0][0]; };
 	const slats = tex(512, 256, (x, w, h) => {
-		x.fillStyle = "#3a3c41"; x.fillRect(0, 0, w, h);
+		x.fillStyle = "#8d8c89"; x.fillRect(0, 0, w, h);          // joints gris moyen, plus noirs
 		const row = 10;
-		for(let y = 0; y < h; y += row){ let px = -rnd()*60; while(px < w){ const L = 40 + rnd()*130; x.fillStyle = lame(); x.fillRect(Math.max(0, px), y + 2, Math.min(L, w - px) - 3, row - 4); px += L; } }
+		for(let y = 0; y < h; y += row){ let px = -rnd()*60; while(px < w){ const L = 40 + rnd()*130; x.fillStyle = lame(); x.fillRect(Math.max(0, px), y + 1, Math.min(L, w - px) - 2, row - 2); px += L; } }
 		// montants verticaux fins
-		x.fillStyle = "rgba(30,32,36,.55)"; for(let px = 0; px < w; px += 64) x.fillRect(px, 0, 2, h);
+		x.fillStyle = "rgba(30,32,36,.25)"; for(let px = 0; px < w; px += 64) x.fillRect(px, 0, 2, h);
 		// fenêtres : une par module et par étage, pas partout
 		for(let fl = 0; fl < 2; fl++) for(let m = 0; m < 8; m++){
 			if(rnd() < .42) continue;
@@ -1277,10 +1275,11 @@ function buildRizomm(){
 	});
 	// toit : panneaux solaires noirs (comme en vrai) en rangées, cadres anthracite, cellules à peine visibles ; quelques fenêtres de toit
 	const pv = (x, px, py, pw, ph) => {
-		x.fillStyle = "#3a3e45"; x.fillRect(px, py, pw, ph);
-		const g = x.createLinearGradient(px, py, px + pw, py + ph); g.addColorStop(0, "#262a31"); g.addColorStop(.55, "#15181d"); g.addColorStop(1, "#0f1115");
+		// bleu ardoise mat plutôt que noir : vu du ciel, le champ de panneaux faisait une tache noire quadrillée
+		x.fillStyle = "#6c7480"; x.fillRect(px, py, pw, ph);
+		const g = x.createLinearGradient(px, py, px + pw, py + ph); g.addColorStop(0, "#56647a"); g.addColorStop(.55, "#4a576c"); g.addColorStop(1, "#435064");
 		x.fillStyle = g; x.fillRect(px + 2, py + 2, pw - 4, ph - 4);
-		x.fillStyle = "rgba(200,210,225,.08)";
+		x.fillStyle = "rgba(200,210,225,.06)";
 		for(let k = 1; k < 4; k++) x.fillRect(px + 2 + k*(pw - 4)/4, py + 2, 1, ph - 4);
 		for(let k = 1; k < 6; k++) x.fillRect(px + 2, py + 2 + k*(ph - 4)/6, pw - 4, 1);
 		x.fillStyle = "rgba(255,255,255,.07)"; x.beginPath(); x.moveTo(px + 2, py + 2); x.lineTo(px + pw*.6, py + 2); x.lineTo(px + 2, py + ph*.5); x.fill();
@@ -1426,7 +1425,7 @@ const decid = trees.filter(t => t.k === "d"), conif = trees.filter(t => t.k === 
 trees.forEach(t => { t.c = rng(); });
 /* Houppiers en grappes (crownGeo, js/render.js) ; le lointain et la qualité basse gardent une seule boule.
    Tronc avec deux maîtresses branches. */
-const simpleCrown = (() => { const g = new THREE.IcosahedronGeometry(1, 0); g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count*3).fill(.9), 3)); return g; })();
+const simpleCrown = (() => { const g = new THREE.IcosahedronGeometry(1, 0); const N = g.attributes.normal, A = g.attributes.position; for(let i=0;i<A.count;i++){ const l = Math.hypot(A.getX(i), A.getY(i), A.getZ(i)); N.setXYZ(i, A.getX(i)/l, A.getY(i)/l, A.getZ(i)/l); } g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(A.count*3).fill(.9), 3)); return g; })();
 const fullCrown = crownGeo(4), midCrown = crownGeo(2);          // qualité haute, moyenne (la basse : simpleCrown)
 const trunkGeo = (() => {
 	const main = new THREE.CylinderGeometry(.2, .34, 2.6, 6, 1, true).translate(0, 1.3, 0);
@@ -1436,7 +1435,7 @@ const trunkGeo = (() => {
 })();
 const simpleTrunk = new THREE.CylinderGeometry(.22, .34, 2.4, 6, 1, true).translate(0, 1.2, 0);
 const trunkIM = new THREE.InstancedMesh(trunkGeo, std("#5f4636"), trees.length);
-const canopyIM = new THREE.InstancedMesh(fullCrown, std("#ffffff", { vertexColors:true }), decid.length*2);
+const canopyIM = new THREE.InstancedMesh(fullCrown, std("#ffffff", { vertexColors:true, flatShading:false }), decid.length*2);
 const conifIM = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7).translate(0,.5,0), std("#ffffff"), Math.max(1, conif.length*2));
 [trunkIM, canopyIM, conifIM].forEach(m => { m.castShadow = true; m.receiveShadow = true; scene.add(m); });
 {
@@ -1846,7 +1845,10 @@ function updateParts(dt, t){
 		p.z += Math.cos(t*.7 + p.ph)*P.sway*.5*dt;
 		p.ry += p.vr*.5*dt;
 		if(p.y < .05 || P.near && (p.y < camera.position.y - 16 || Math.abs(p.x - camera.position.x) > NEAR_R*1.3 || Math.abs(p.z - camera.position.z) > NEAR_R*1.3)) respawn(p, true);
-		dummy.position.set(p.x, p.y, p.z); dummy.rotation.set(-1.1 + Math.sin(t*1.3 + p.ph)*.35, p.ry, Math.cos(t*1.1 + p.ph)*.3); dummy.scale.set(P.w, P.h, 1); dummy.updateMatrix();
+		// feuilles et pétales : seulement quand la caméra est basse (vue de haut, elles passaient devant l'objectif en grands aplats),
+		// et jamais à moins de 4 unités de l'objectif
+		const hide = P.near && (camera.position.y > 28 || Math.hypot(p.x - camera.position.x, p.y - camera.position.y, p.z - camera.position.z) < 4);
+		dummy.position.set(p.x, p.y, p.z); dummy.rotation.set(-1.1 + Math.sin(t*1.3 + p.ph)*.35, p.ry, Math.cos(t*1.1 + p.ph)*.3); dummy.scale.set(hide ? 0 : P.w, hide ? 0 : P.h, 1); dummy.updateMatrix();
 		partIM.setMatrixAt(i, dummy.matrix);
 	}
 	partIM.instanceMatrix.needsUpdate = true;
@@ -2041,7 +2043,7 @@ function applyAmbiance(instant, dur = 1.8){
 	const c = new THREE.Color();
 	decid.forEach((t,i) => {
 		c.set(S.trees[Math.floor(t.c*S.trees.length)]); canopyIM.setColorAt(i*2, c);
-		c.set(S.trees[Math.floor(((t.c*7.3)%1)*S.trees.length)]); canopyIM.setColorAt(i*2+1, c);
+		c.offsetHSL(0, 0, .035); canopyIM.setColorAt(i*2+1, c);          // une seule teinte par arbre (le haut un peu plus clair)
 	});
 	conif.forEach((t,i) => { c.set(S.conifer); conifIM.setColorAt(i*2, c); c.set(S.snowy ? "#e8eef6" : S.conifer).offsetHSL(0,0,.03); conifIM.setColorAt(i*2+1, c); });
 	if(canopyIM.instanceColor) canopyIM.instanceColor.needsUpdate = true;

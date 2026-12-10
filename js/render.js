@@ -361,21 +361,29 @@ export function windowsGate(mat, U){
    plus claires au sommet (couleur par sommet, multipliée par la teinte de saison de chaque arbre). n : 4 ou 2 boules. */
 export function crownGeo(n){
 	const blobs = n === 4 ? [[0, 0, 0, .86], [.48, .2, .12, .6], [-.4, .3, -.22, .58], [.05, .55, .4, .5]] : [[-.12, 0, 0, .86], [.42, .3, .1, .62]];
-	const parts = blobs.map(([x, y, z, r]) => new THREE.IcosahedronGeometry(r, 0).translate(x, y, z));
-	const g = mergeGeometries(parts.map(p => { p.deleteAttribute("uv"); return p; }));
-	const P = g.attributes.position, col = new Float32Array(P.count*3);
+	/* Ombrage doux : chaque boule garde ses normales arrondies (depuis son centre), au lieu des grandes facettes plates
+	   qui faisaient des « blocs » de près ; bosses plus légères. La silhouette reste celle d'une maquette. */
 	const hsh = (x, y, z) => { const v = Math.sin(x*12.9898 + y*78.233 + z*37.719)*43758.5453; return v - Math.floor(v); };
+	const parts = blobs.map(([cx, cy, cz, r]) => {
+		const p = new THREE.IcosahedronGeometry(r, 0); p.deleteAttribute("uv");          // même nombre de triangles qu'avant (4 300 houppiers)
+		const A = p.attributes.position, N = p.attributes.normal;
+		for(let i=0; i<A.count; i++){
+			const x = A.getX(i), y = A.getY(i), z = A.getZ(i);
+			const k = .94 + .12*hsh(Math.round(x*100), Math.round(y*100), Math.round(z*100));          // bosses (même sommet, même décalage)
+			A.setXYZ(i, x*k + cx, y*k + cy, z*k + cz);
+			const l = Math.hypot(x, y, z) || 1; N.setXYZ(i, x/l, y/l, z/l);
+		}
+		return p;
+	});
+	const g = mergeGeometries(parts);
+	const P = g.attributes.position, col = new Float32Array(P.count*3);
 	for(let i=0; i<P.count; i++){
-		let x = P.getX(i), y = P.getY(i), z = P.getZ(i);
-		const k = .88 + .24*hsh(Math.round(x*100), Math.round(y*100), Math.round(z*100));          // bosses (même sommet, même décalage)
-		x *= k; z *= k; y *= .94 + .12*hsh(Math.round(z*100), Math.round(x*100), 3);
-		P.setXYZ(i, x, y, z);
+		const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
 		const up = THREE.MathUtils.smoothstep(y, -.8, .9), out = Math.min(1, Math.hypot(x, y*.6, z)/1.05);
 		const v = (.58 + .5*up)*(.82 + .22*out);
 		col[i*3] = v*1.0; col[i*3+1] = v*1.01; col[i*3+2] = v*.97;
 	}
 	g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-	g.computeVertexNormals();
 	return g;
 }
 
