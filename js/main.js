@@ -202,10 +202,11 @@ const city = buildCity(scene, MAP, { exclude:handExclude(CIT), mobilier:MOBILIER
 const lawnMat = city.ground.lawn, waterMat = city.ground.water;
 // ombres de nuages sur le sol, les rues, les toits et les façades
 for(const m of [groundMat, lawnMat, city.ground.road, city.ground.ped, city.ground.walk, ...city.roofs, ...city.flats, ...city.walls]) if(m) cloudShade(m);
-/* Photo aérienne de la MEL sur les toits et le sol (js/render.js, orthoLook) : chargée une fois le campus affiché
-   (rien de plus au démarrage), toute la zone en qualité moyenne, plus le cœur du campus en qualité haute, rien en
-   qualité basse (le dessin d'origine reste). Elle apparaît en fondu ; sous la neige, elle s'efface presque. */
-for(const m of [groundMat, lawnMat, city.ground.road, city.ground.ped, city.ground.walk, ...city.roofs, ...city.flats]) if(m) orthoLook(m);
+/* Photo aérienne de la MEL, seulement en teinte légère et floutée sur le sol nu et les pelouses (js/render.js, orthoLook) :
+   elle varie la couleur des cours, parkings et jardins d'après le vrai terrain. Plus sur les toits ni sur les rues : plaquée
+   nette, la photo (ombres d'été, voitures, arbres vus d'en haut) jurait avec le dessin et salissait les bâtiments.
+   Chargée une fois le campus affichée (rien de plus au démarrage), en qualité moyenne et haute ; sous la neige, elle s'efface presque. */
+for(const m of [groundMat, lawnMat]) if(m) orthoLook(m, .4);
 const ortho = { zone:null, coeur:null, k:0 };
 function orthoTex(name, box, then){
 	new THREE.TextureLoader().load(`img/ortho/${name}.webp`, t => {
@@ -215,12 +216,9 @@ function orthoTex(name, box, then){
 	return box;
 }
 function updateOrtho(){
-	// toits des bâtiments faits main (ardoises, zincs, toits plats de la BU, du Rizomm…) : construits après le quartier
-	if(!ortho.started) for(const m of new Set([...slateMats, ...zincMats, ...snowRoofs])) orthoLook(m, .9);
 	ortho.started = true;
 	const rank = QUALITY[quality].rank;
 	if(rank >= 1 && !ortho.zone && ORTHO.zone) ortho.zone = orthoTex("zone", ORTHO.zone, t => { ORTHO_U.uOZ.value = t; ORTHO_U.uOZBox.value.set(...ORTHO.zone); ortho.zoneOk = true; });
-	if(rank >= 2 && !ortho.coeur && ORTHO.coeur) ortho.coeur = orthoTex("coeur", ORTHO.coeur, t => { ORTHO_U.uOC.value = t; ORTHO_U.uOCBox.value.set(...ORTHO.coeur); ortho.coeurOk = true; });
 	ortho.want = rank >= 1 ? (season.snowy ? .2 : 1) : 0;
 }
 function stepOrtho(dt){          // fondu d'apparition (et de disparition en qualité basse)

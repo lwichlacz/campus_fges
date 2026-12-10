@@ -549,12 +549,12 @@ uniform sampler2D uOZ, uOC; uniform vec4 uOZBox, uOCBox; uniform float uOK, uOCK
 	vec2 sz = ( vOXZ - uOZBox.xy )/uOZBox.zw;
 	float up = smoothstep( 0.35, 0.65, vOUp );
 	if( uOK > 0.0 && up > 0.0 && sz.x > 0.0 && sz.y > 0.0 && sz.x < 1.0 && sz.y < 1.0 ){
-		vec4 o = texture2D( uOZ, sz );
+		vec4 o = texture2D( uOZ, sz, 2.5 );          // flou voulu : une teinte du terrain, pas le détail de la photo
 		vec2 sc = ( vOXZ - uOCBox.xy )/uOCBox.zw;
 		if( uOCK > 0.0 && sc.x > 0.0 && sc.y > 0.0 && sc.x < 1.0 && sc.y < 1.0 ){
 			// fondu de 4 % au bord du cœur : pas de marche visible entre les deux finesses
 			float e = min( min( sc.x, 1.0 - sc.x ), min( sc.y, 1.0 - sc.y ) );
-			o.rgb = mix( o.rgb, texture2D( uOC, sc ).rgb, uOCK*smoothstep( 0.0, 0.04, e ) );
+			o.rgb = mix( o.rgb, texture2D( uOC, sc, 2.5 ).rgb, uOCK*smoothstep( 0.0, 0.04, e ) );
 		}
 		diffuseColor.rgb = mix( diffuseColor.rgb, o.rgb*uOGain*uOWet, uOK*${k.toFixed(2)}*up*o.a );
 	} }
