@@ -18,6 +18,9 @@ import { Audio } from "./audio.js?v=4177f1f2af";
 import { DETAILS } from "./details.js?v=4177f1f2af";
 import { ORTHO } from "./ortho.js?v=4177f1f2af";
 import { MOBILIER } from "./mobilier.js?v=4177f1f2af";
+import { watchIcons } from "./icons.js?v=4177f1f2af";
+watchIcons();          // emojis de l'interface → icônes au trait (js/icons.js)
+document.querySelector(".osm")?.addEventListener("click", e => { const o = e.currentTarget; if(innerWidth <= 720 && !o.classList.contains("open")){ e.preventDefault(); o.classList.add("open"); setTimeout(() => o.classList.remove("open"), 6000); } });          // téléphone : le « i » se déplie
 
 window.campusProgress?.(78, "Construction du quartier");          // tous les modules sont là : main.js s'exécute
 
@@ -2321,9 +2324,17 @@ const INSIDE = [["atrium", "✨", "L'atrium de Michel Falise"], ["chapelle", "�
 let entered = false, current = null;
 let musicWanted = store.get("music", true);
 
+// téléphone, fiche ouverte : le message se pose juste au-dessus de la fiche, jamais sur l'épingle du lieu (en haut)
+function placeToastPhone(){
+	const t = $("toast"), low = isPhone() && $("panel").classList.contains("on");
+	t.classList.toggle("low", low);
+	const put = () => { t.style.bottom = t.classList.contains("low") ? Math.max(0, innerHeight - $("panel").getBoundingClientRect().top) + 12 + "px" : ""; };
+	put(); if(low){ clearTimeout(placeToastPhone.h); placeToastPhone.h = setTimeout(put, 420); }          // la fiche finit de s'ouvrir
+}
 function toast(msg, ms=3200){
 	const t = $("toast"); t.textContent = msg; t.classList.add("on");
 	t.classList.toggle("side", innerWidth > 720 && $("panel").classList.contains("on"));     // centré dans la partie libre, pas sur la fiche
+	placeToastPhone();
 	clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), ms);
 }
 const buzz = ms => { try { if(touch && !reduceMotion && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(ms); } catch(e){} };
@@ -3056,6 +3067,7 @@ function openPanel(id){
 	$("panel").classList.add("on");
 	panelShift = true;
 	$("toast").classList.toggle("side", innerWidth > 720);          // un message déjà affiché se range à côté de la fiche
+	placeToastPhone();
 	if(id === "nav:formations"){
 		const inp = $("fsearch");
 		inp.addEventListener("input", () => { fq = inp.value; renderFList(); });

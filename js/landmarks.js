@@ -3,6 +3,7 @@
    Chaque famille est dessinée en un seul maillage (atlas de textes) pour rester légère. */
 import * as THREE from "three";
 import { std } from "./kit.js?v=4177f1f2af";
+import { drawIcon, iconOf } from "./icons.js?v=4177f1f2af";
 
 const FONT = `"Inter", "Helvetica Neue", Arial, sans-serif`;
 
@@ -199,12 +200,12 @@ export function buildLandmarks(scene, MAP, { inBuilding = () => false, inHand = 
 			x.textBaseline = "middle"; x.textAlign = "left";
 			if(L.draw === "group"){
 				const icons = [...new Set(L.g.map(j => P[j][2]))].slice(0, 4);
-				x.font = `38px ${FONT}`; icons.forEach((ic, n) => x.fillText(ic, a + 20 + n*44, b + h/2 + 2));
+				icons.forEach((ic, n) => drawIcon(x, iconOf(ic) || "dot", a + 40 + n*44, b + h/2, 34, "#fff8ec", 2.2));
 				x.fillStyle = "#fff8ec"; x.font = `800 34px ${FONT}`;
 				x.fillText(`${L.g.length} commerces`, a + 32 + icons.length*44, b + h/2 + 2);
 			} else {
 				const [, , icon, name] = P[L.i];
-				x.font = `44px ${FONT}`; x.fillText(icon, a + 22, b + h/2 + 2);
+				drawIcon(x, iconOf(icon) || "dot", a + 48, b + h/2, 38, "#0f3168", 2.2);
 				x.fillStyle = "#1e2430";
 				const t = fit(x, name, w - 110, 34, 700); x.fillText(t, a + 84, b + h/2 + 2);
 			}

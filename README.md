@@ -38,6 +38,7 @@ Sans interaction pendant 60 s, la visite guidée se lance seule (écran de veill
 | `js/city.js` | Construction du quartier à partir des données OpenStreetMap |
 | `js/vauban.js` | Données de la carte, **générées** par `tools/build_map.py` (ne pas modifier à la main) |
 | `js/vauban_far.js` | Le lointain (bâtiments en miniature, bois), **généré** par `tools/build_map.py`, chargé après le campus |
+| `js/icons.js` | Icônes au trait du site (dessinées pour lui) : remplacent les emojis de l'interface au vol (`watchIcons`) et dans les étiquettes 3D (`drawIcon`). Un emoji absent de la table reste tel quel |
 | `js/render.js` | Rendu : regroupement des objets, position du soleil à Lille, ciel physique, post-traitement, vent, eau, fenêtres, météo |
 | `js/landmarks.js` | Plaques de rue, panneaux « M » vers les stations, lieux réels |
 | `js/monuments.js` | Églises, cathédrale, beffroi et tours sur l'horizon |
