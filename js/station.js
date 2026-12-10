@@ -8,8 +8,10 @@ import { std, box, beam, makePerson } from "./kit.js?v=4177f1f2af";
 
 function stationWall(name){
 	const c = document.createElement("canvas"); c.width = 512; c.height = 128; const x = c.getContext("2d");
-	x.fillStyle = "#eef0ee"; x.fillRect(0, 0, 512, 128);
-	x.fillStyle = "rgba(0,0,0,.06)"; for(let i=0;i<512;i+=16) x.fillRect(i, 0, 1, 128); for(let j=0;j<128;j+=16) x.fillRect(0, j, 512, 1);
+	// carreaux clairs, plus lumineux en haut (la lumière tombe des rampes du plafond) : plus un aplat uniforme
+	const gr = x.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "#f6f5f0"); gr.addColorStop(.6, "#e8e9e5"); gr.addColorStop(1, "#d3d5d2");
+	x.fillStyle = gr; x.fillRect(0, 0, 512, 128);
+	x.fillStyle = "rgba(0,0,0,.05)"; for(let i=0;i<512;i+=16) x.fillRect(i, 0, 1, 128); for(let j=0;j<128;j+=16) x.fillRect(0, j, 512, 1);
 	x.fillStyle = "#d6213a"; x.fillRect(0, 84, 512, 10);
 	x.fillStyle = "#2b3442"; x.fillRect(118, 26, 290, 40);
 	x.fillStyle = "#ffffff"; x.font = `bold ${name.length > 20 ? 17 : 22}px Arial`; x.textAlign = "center"; x.fillText(name, 263, 53);
@@ -28,14 +30,20 @@ export function buildStation(scene, { exit, face, name }){
 	const mat = (c, o = {}) => std(c, { flatShading:false, ...o });
 	const wallTex = stationWall(name); wallTex.repeat.set(4, 1);
 	const wallM = new THREE.MeshStandardMaterial({ map:wallTex, roughness:.6 });
-	box(g, 60, .4, 8.4, mat("#b9b4ac"), 0, -.4, 4.2, 0, false);                          // quai
+	// quai : dalles de granito en quinconce, joints doux (pas de trait noir qui grésille)
+	const dal = document.createElement("canvas"); dal.width = dal.height = 128; { const x = dal.getContext("2d");
+		x.fillStyle = "#c4bfb6"; x.fillRect(0, 0, 128, 128);
+		for(let j=0;j<4;j++) for(let i=0;i<4;i++){ const v = 190 + ((i*7 + j*13) % 4)*2; x.fillStyle = `rgb(${v},${v - 4},${v - 11})`; x.fillRect(i*32 + 1 + (j % 2)*16, j*32 + 1, 30, 30); x.fillRect(i*32 + 1 + (j % 2)*16 - 128, j*32 + 1, 30, 30); }
+		for(let k=0;k<500;k++){ x.fillStyle = `rgba(${k % 3 ? 90 : 240},${k % 3 ? 86 : 238},${k % 3 ? 80 : 230},.25)`; x.fillRect((k*53) % 128, (k*97) % 128, 1, 1); } }
+	const dalT = new THREE.CanvasTexture(dal); dalT.wrapS = dalT.wrapT = THREE.RepeatWrapping; dalT.repeat.set(30, 4); dalT.colorSpace = THREE.SRGBColorSpace; dalT.anisotropy = 4;
+	box(g, 60, .4, 8.4, new THREE.MeshStandardMaterial({ map:dalT, roughness:.45 }), 0, -.4, 4.2, 0, false);   // quai
 	box(g, 60, .3, 8.2, mat("#3a3a3f"), 0, -1.5, -4.1, 0, false);                         // fond de voie
 	for(const z of [-5.4, -2.8]) box(g, 60, .3, .6, mat("#8e8b86"), 0, -1.2, z, 0, false); // pistes de roulement (pneus)
 	box(g, 60, .25, .3, mat("#6b6f76"), 0, -.9, -4.1, 0, false);                          // rail de guidage
 	box(g, 60, .06, .35, mat("#f2c63c"), 0, 0, .3, 0, false);                             // bande d'éveil
 	const back = new THREE.Mesh(new THREE.PlaneGeometry(60, 7.4), wallM); back.position.set(0, 2.3, 8.4); back.rotation.y = Math.PI; g.add(back);
 	const far = new THREE.Mesh(new THREE.PlaneGeometry(60, 8.6), wallM); far.position.set(0, 2.1, -8.2); g.add(far);
-	const ceil = mat("#e6e2da", { emissive:"#a39d92", emissiveIntensity:.45 });
+	const ceil = mat("#f1eee8", { emissive:"#c9c3b8", emissiveIntensity:.5 });          // plafond clair : la station ne fait plus « cave »
 	box(g, 48, .3, 16.6, ceil, -6, 6, 0, 0, false); box(g, 12, .3, 10.2, ceil, 24, 6, -3.2, 0, false);      // trémie ouverte au-dessus de l'escalier
 	for(let x=-26; x<=26; x+=6.5) box(g, 4, .1, .5, std("#fff6e2", { emissive:"#fff1d0", emissiveIntensity:1.4, flatShading:false }), x, 5.8, 3.2, 0, false);
 	for(const sx of [-1, 1]){

@@ -45,8 +45,8 @@ export function createRame(){
 	const panel = std("#dfe2e6", { flatShading:false }), dark = std("#2b2f36", { flatShading:false }), steel = std("#b9bec6", { metalness:.6, roughness:.3, flatShading:false });
 	const seatM = std("#2f5d8a", { flatShading:false }), seatM2 = std("#d6213a", { flatShading:false });
 	const glass = new THREE.MeshStandardMaterial({ color:"#a9c2d0", transparent:true, opacity:.14, roughness:.05, metalness:.2, depthWrite:false });
-	box(car, LEN, .12, HW*2, std("#5a5e66", { flatShading:false }), 0, -.12, 0, 0, false);              // plancher
-	box(car, LEN, .12, HW*2, panel, 0, H, 0, 0, false);                                                // plafond
+	box(car, LEN, .12, HW*2, std("#77736d", { roughness:.8, flatShading:false }), 0, -.12, 0, 0, false);   // plancher, gris chaud
+	box(car, LEN, .12, HW*2, std("#e8eaec", { emissive:"#b8bcc2", emissiveIntensity:.55, flatShading:false }), 0, H, 0, 0, false);   // plafond : éclairé par les rampes (sinon noir)
 	for(const sx of [-.7, .7]) box(car, LEN - 1, .05, .35, std("#fff6e2", { emissive:"#fff1d0", emissiveIntensity:1.5, flatShading:false }), 0, H - .06, sx, 0, false);
 	const DOORS = [-3.2, 3.2];
 	for(const sz of [-1, 1]){

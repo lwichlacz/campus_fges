@@ -188,7 +188,7 @@ export function makePerson(parent, seated=false, kind=null){
 	g.add(body, head, hat);
 	if(!seated){
 		if(kind === "student" && !ucl && rng() < .7){ const bag = new THREE.Mesh(BOXC, pick(bodyMats)); bag.scale.set(.5,.55,.25); bag.position.set(0,.85,-.38); bag.castShadow = true; g.add(bag); }
-		if(kind === "pro" && rng() < .7){ const brief = new THREE.Mesh(BOXC, std("#3a2a20")); brief.scale.set(.42,.32,.1); brief.position.set(.48,.42,0); g.add(brief); }
+		if(kind === "pro" && rng() < .7){ const brief = new THREE.Mesh(BOXC, std("#4a3a30")); brief.scale.set(.36,.28,.09); brief.position.set(.42,.36,.02); brief.rotation.y = Math.PI/2; g.add(brief); }          // tenue à la main, à plat le long de la jambe (elle dépassait du corps) }
 	}
 	if(seated){ body.scale.y = .75; body.position.y = .95; head.position.y = 1.62; hat.position.y = 1.82; }
 	g.scale.setScalar(1.25*(kind === "senior" ? .95 : .92 + rng()*.14));
