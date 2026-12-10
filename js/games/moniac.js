@@ -12,11 +12,11 @@
      5 · le Conseil (le verdict) : à chaque objection, poser la bonne pièce sur le rétroprojecteur, avant la fin du sablier.
    Chaque pièce remplit la note au Conseil, dans le panneau. Banque, personnes et chiffres sont fictifs et simplifiés ;
    contenu à relire par l'équipe de la prépa (docs/validation-prepa-d2.md). */
-import { guideGeste, modele, meuble, grain } from "./rendu.js?v=4177f1f2af";
-import { stage3d, THREE } from "./stage3d.js?v=4177f1f2af";
-import { makePerson } from "../kit.js?v=4177f1f2af";
-import { jpoCard } from "./jpo.js?v=4177f1f2af";
-import { palier } from "./palier.js?v=4177f1f2af";
+import { guideGeste, modele, meuble, grain } from "./rendu.js?v=bb1d9ed70c";
+import { stage3d, THREE } from "./stage3d.js?v=bb1d9ed70c";
+import { makePerson } from "../kit.js?v=bb1d9ed70c";
+import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
+import { palier } from "./palier.js?v=bb1d9ed70c";
 
 const COURSES = {
 	stats: ["Statistique", "Indices et pondérations", "Un indice des prix est une moyenne pondérée : avant de réagir, on regarde d'où vient la hausse."],

@@ -3,10 +3,10 @@
    maillages pour rester léger, sauf les bâtiments « à visiter » (POI) qui
    restent séparés pour être cliquables. */
 import * as THREE from "three";
-import { std, mulberry32 } from "./kit.js?v=4177f1f2af";
-import { TIME } from "./render.js?v=4177f1f2af";
+import { std, mulberry32 } from "./kit.js?v=bb1d9ed70c";
+import { TIME } from "./render.js?v=bb1d9ed70c";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { HAUTEURS } from "./hauteurs.js?v=4177f1f2af";
+import { HAUTEURS } from "./hauteurs.js?v=bb1d9ed70c";
 
 const FH = 2.3, BAY = 1.4;
 let FHc = FH;          // hauteur d'un étage pour la carte en cours (MAP.fh : à l'échelle de l'Hôtel Académique)

@@ -14,10 +14,10 @@
    Entreprises, banques, personnes, navire et chiffres sont fictifs et simplifiés. Contenus à relire par l'équipe pédagogique
    (docs/validation-licence-lieg.md). */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=4177f1f2af";
+import { studio } from "./studio.js?v=bb1d9ed70c";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { jpoCard } from "./jpo.js?v=4177f1f2af";
-import { palier } from "./palier.js?v=4177f1f2af";
+import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
+import { palier } from "./palier.js?v=bb1d9ed70c";
 
 /* ---------- les cours (intitulés et années à faire valider) ---------- */
 const COURSES = {

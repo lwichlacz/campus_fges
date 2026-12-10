@@ -16,11 +16,11 @@
      G · la salle du conseil : charger la balance des anomalies que la direction refuse de corriger, signer sous
          l'opinion qui en découle, puis classer ou révéler au procureur.
    Sociétés, personnes et chiffres sont fictifs ; contenu à relire par l'équipe du master (docs/validation-master-cca.md). */
-import { createBureau, THREE, PX } from "./bureau.js?v=4177f1f2af";
-import { mountTable, MOBILE } from "./table.js?v=4177f1f2af";
-import { modele, meuble, grain, guideGeste } from "./rendu.js?v=4177f1f2af";
-import { jpoCard } from "./jpo.js?v=4177f1f2af";
-import { palier } from "./palier.js?v=4177f1f2af";
+import { createBureau, THREE, PX } from "./bureau.js?v=bb1d9ed70c";
+import { mountTable, MOBILE } from "./table.js?v=bb1d9ed70c";
+import { modele, meuble, grain, guideGeste } from "./rendu.js?v=bb1d9ed70c";
+import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
+import { palier } from "./palier.js?v=bb1d9ed70c";
 
 const COURSES = {
 	method:  ["M1", "Commissariat et méthodologie de l'audit", "Assister à l'inventaire, sonder, circulariser : réunir des preuves suffisantes et appropriées, sans tout vérifier."],

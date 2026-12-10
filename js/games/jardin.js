@@ -9,11 +9,11 @@
    on agrafe une page du carnet à chaque cause retenue et à chacune des deux actions choisies.
    Personnage, rucher et chiffres sont fictifs. Contenus à relire par un enseignant de la licence. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=4177f1f2af";
+import { studio } from "./studio.js?v=bb1d9ed70c";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { std, mesh, box, cyl, mulberry32 } from "../kit.js?v=4177f1f2af";
-import { jpoCard } from "./jpo.js?v=4177f1f2af";
-import { palier } from "./palier.js?v=4177f1f2af";
+import { std, mesh, box, cyl, mulberry32 } from "../kit.js?v=bb1d9ed70c";
+import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
+import { palier } from "./palier.js?v=bb1d9ed70c";
 
 const SPEED = /[?&]vite/.test(location.search) ? 6 : 1;      // ?vite : animations 6 fois plus rapides (tests)
 

@@ -16,11 +16,11 @@
      F · la salle du comité : régler le prix, les interrupteurs de la console, et présenter au comité (PDG, élu du CSE,
          actionnaire néerlandais en anglais, responsable RSE).
    Sociétés, personnes et chiffres sont fictifs ; contenu à relire par l'équipe du master (docs/validation-master-cgao.md). */
-import { createBureau, THREE } from "./bureau.js?v=4177f1f2af";
-import { mountTable, MOBILE } from "./table.js?v=4177f1f2af";
-import { modele, meuble, grain, guideGeste } from "./rendu.js?v=4177f1f2af";
-import { jpoCard } from "./jpo.js?v=4177f1f2af";
-import { palier } from "./palier.js?v=4177f1f2af";
+import { createBureau, THREE } from "./bureau.js?v=bb1d9ed70c";
+import { mountTable, MOBILE } from "./table.js?v=bb1d9ed70c";
+import { modele, meuble, grain, guideGeste } from "./rendu.js?v=bb1d9ed70c";
+import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
+import { palier } from "./palier.js?v=bb1d9ed70c";
 
 const COURSES = {
 	cg:     ["M1", "Contrôle de gestion · Comptabilité de gestion", "Coûts complets, clés de répartition : le coût d'un produit dépend de la façon dont on répartit les charges indirectes."],

@@ -2,23 +2,23 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { rng, R, pick, BOX, BOXC, cached, std, mesh, box, cyl, cone, gable, mansard, windowBatch, makeStudent, makePerson, beam } from "./kit.js?v=4177f1f2af";
-import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook, sunAt, sunVector, orthoLook, ORTHO_U } from "./render.js?v=4177f1f2af";
-import { FORMATIONS as F, GAMES, GAME_INFO, PROFILES, PLACES, LIFE, DAYS, SEASONS, NIGHT, GOLDEN, SEASON_ORDER, PLAQUETTES, CATALOGUE_PLAQUETTES, LEAD_ENDPOINT, RENDEZ_VOUS } from "./data.js?v=4177f1f2af";
-import { MAP } from "./vauban.js?v=4177f1f2af";
-import { buildLandmarks } from "./landmarks.js?v=4177f1f2af";
-import { buildMonuments } from "./monuments.js?v=4177f1f2af";
-import { buildCity, pointInPoly, polyDist, FACADE } from "./city.js?v=4177f1f2af";
-import { CIT } from "./citadelle_osm.js?v=4177f1f2af";
-import { createTraffic } from "./traffic.js?v=4177f1f2af";
-import { buildCitadel, porteDauphine, handExclude, champDeMars } from "./citadelle.js?v=4177f1f2af";
-import { buildStation } from "./station.js?v=4177f1f2af";
-import { createRame } from "./rame.js?v=4177f1f2af";
-import { Audio } from "./audio.js?v=4177f1f2af";
-import { DETAILS } from "./details.js?v=4177f1f2af";
-import { ORTHO } from "./ortho.js?v=4177f1f2af";
-import { MOBILIER } from "./mobilier.js?v=4177f1f2af";
-import { watchIcons } from "./icons.js?v=4177f1f2af";
+import { rng, R, pick, BOX, BOXC, cached, std, mesh, box, cyl, cone, gable, mansard, windowBatch, makeStudent, makePerson, beam } from "./kit.js?v=bb1d9ed70c";
+import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook, sunAt, sunVector, orthoLook, ORTHO_U } from "./render.js?v=bb1d9ed70c";
+import { FORMATIONS as F, GAMES, GAME_INFO, PROFILES, PLACES, LIFE, DAYS, SEASONS, NIGHT, GOLDEN, SEASON_ORDER, PLAQUETTES, CATALOGUE_PLAQUETTES, LEAD_ENDPOINT, RENDEZ_VOUS } from "./data.js?v=bb1d9ed70c";
+import { MAP } from "./vauban.js?v=bb1d9ed70c";
+import { buildLandmarks } from "./landmarks.js?v=bb1d9ed70c";
+import { buildMonuments } from "./monuments.js?v=bb1d9ed70c";
+import { buildCity, pointInPoly, polyDist, FACADE } from "./city.js?v=bb1d9ed70c";
+import { CIT } from "./citadelle_osm.js?v=bb1d9ed70c";
+import { createTraffic } from "./traffic.js?v=bb1d9ed70c";
+import { buildCitadel, porteDauphine, handExclude, champDeMars } from "./citadelle.js?v=bb1d9ed70c";
+import { buildStation } from "./station.js?v=bb1d9ed70c";
+import { createRame } from "./rame.js?v=bb1d9ed70c";
+import { Audio } from "./audio.js?v=bb1d9ed70c";
+import { DETAILS } from "./details.js?v=bb1d9ed70c";
+import { ORTHO } from "./ortho.js?v=bb1d9ed70c";
+import { MOBILIER } from "./mobilier.js?v=bb1d9ed70c";
+import { watchIcons } from "./icons.js?v=bb1d9ed70c";
 watchIcons();          // emojis de l'interface → icônes au trait (js/icons.js)
 document.querySelector(".osm")?.addEventListener("click", e => { const o = e.currentTarget; if(innerWidth <= 720 && !o.classList.contains("open")){ e.preventDefault(); o.classList.add("open"); setTimeout(() => o.classList.remove("open"), 6000); } });          // téléphone : le « i » se déplie
 
@@ -1530,7 +1530,7 @@ function paintFar(S){
 let farLoading = false;
 function loadFar(){
 	if(farLoading) return; farLoading = true;
-	import("./vauban_far.js?v=4177f1f2af").then(({ FAR }) => {
+	import("./vauban_far.js?v=bb1d9ed70c").then(({ FAR }) => {
 		horizon = buildHorizon(FAR.far);
 		farWood = buildFarWood(FAR.ftrees);
 		paintFar(season);
@@ -2111,30 +2111,30 @@ setInterval(() => {
    ===================================================================== */
 const interiors = { atrium:null, chapelle:null, eura:null, wenovin:null, bibli:null };
 /* Les intérieurs et le mini-jeu ne sont chargés qu'au besoin (et préchargés quand le navigateur est libre). */
-const MAKERS = { atrium:() => import("./atrium.js?v=4177f1f2af").then(m => m.createAtrium), chapelle:() => import("./chapelle.js?v=4177f1f2af").then(m => m.createChapelle), eura:() => import("./eura.js?v=4177f1f2af").then(m => m.createEura), wenovin:() => import("./wenovin.js?v=4177f1f2af").then(m => m.createWenovIn), bibli:() => import("./bu.js?v=4177f1f2af").then(m => m.createBU) };
+const MAKERS = { atrium:() => import("./atrium.js?v=bb1d9ed70c").then(m => m.createAtrium), chapelle:() => import("./chapelle.js?v=bb1d9ed70c").then(m => m.createChapelle), eura:() => import("./eura.js?v=bb1d9ed70c").then(m => m.createEura), wenovin:() => import("./wenovin.js?v=bb1d9ed70c").then(m => m.createWenovIn), bibli:() => import("./bu.js?v=bb1d9ed70c").then(m => m.createBU) };
 const GAME_LOADERS = {
-	comptoir:() => import("./games/comptoir.js?v=4177f1f2af").then(m => m.openComptoir),
-	jardin:() => import("./games/jardin.js?v=4177f1f2af").then(m => m.openJardin),
-	audit:() => import("./games/audit.js?v=4177f1f2af").then(m => m.openAudit),
-	robot:() => import("./games/robot.js?v=4177f1f2af").then(m => m.openRobot),
-	gaming:() => import("./games/gaming.js?v=4177f1f2af").then(m => m.openGaming),
-	biodata:() => import("./games/biodata.js?v=4177f1f2af").then(m => m.openBiodata),
-	crise:() => import("./games/crise.js?v=4177f1f2af").then(m => m.openCrise),
-	patrimoine:() => import("./games/patrimoine.js?v=4177f1f2af").then(m => m.openPatrimoine),
-	affaires:() => import("./games/affaires.js?v=4177f1f2af").then(m => m.openAffaires),
-	boutique:() => import("./games/boutique.js?v=4177f1f2af").then(m => m.openBoutique),
-	ruee:() => import("./games/ruee.js?v=4177f1f2af").then(m => m.openRuee),
-	tp:() => import("./games/tp.js?v=4177f1f2af").then(m => m.openTP),
-	clinique:() => import("./games/clinique.js?v=4177f1f2af").then(m => m.openClinique),
-	jourj:() => import("./games/jourj.js?v=4177f1f2af").then(m => m.openJourJ),
-	moniac:() => import("./games/moniac.js?v=4177f1f2af").then(m => m.openMoniac),
-	cargo:() => import("./games/cargo.js?v=4177f1f2af").then(m => m.openCargo),
-	marquelle:() => import("./games/marquelle.js?v=4177f1f2af").then(m => m.openMarquelle),
-	guichet:() => import("./games/guichet.js?v=4177f1f2af").then(m => m.openGuichet),
-	telephone:() => import("./games/dossier.js?v=4177f1f2af").then(m => m.openDossier),
-	rancon:() => import("./games/rancon.js?v=4177f1f2af").then(m => m.openRancon),
-	signature:() => import("./games/signature.js?v=4177f1f2af").then(m => m.openSignature),
-	comite:() => import("./games/comite.js?v=4177f1f2af").then(m => m.openComite)
+	comptoir:() => import("./games/comptoir.js?v=bb1d9ed70c").then(m => m.openComptoir),
+	jardin:() => import("./games/jardin.js?v=bb1d9ed70c").then(m => m.openJardin),
+	audit:() => import("./games/audit.js?v=bb1d9ed70c").then(m => m.openAudit),
+	robot:() => import("./games/robot.js?v=bb1d9ed70c").then(m => m.openRobot),
+	gaming:() => import("./games/gaming.js?v=bb1d9ed70c").then(m => m.openGaming),
+	biodata:() => import("./games/biodata.js?v=bb1d9ed70c").then(m => m.openBiodata),
+	crise:() => import("./games/crise.js?v=bb1d9ed70c").then(m => m.openCrise),
+	patrimoine:() => import("./games/patrimoine.js?v=bb1d9ed70c").then(m => m.openPatrimoine),
+	affaires:() => import("./games/affaires.js?v=bb1d9ed70c").then(m => m.openAffaires),
+	boutique:() => import("./games/boutique.js?v=bb1d9ed70c").then(m => m.openBoutique),
+	ruee:() => import("./games/ruee.js?v=bb1d9ed70c").then(m => m.openRuee),
+	tp:() => import("./games/tp.js?v=bb1d9ed70c").then(m => m.openTP),
+	clinique:() => import("./games/clinique.js?v=bb1d9ed70c").then(m => m.openClinique),
+	jourj:() => import("./games/jourj.js?v=bb1d9ed70c").then(m => m.openJourJ),
+	moniac:() => import("./games/moniac.js?v=bb1d9ed70c").then(m => m.openMoniac),
+	cargo:() => import("./games/cargo.js?v=bb1d9ed70c").then(m => m.openCargo),
+	marquelle:() => import("./games/marquelle.js?v=bb1d9ed70c").then(m => m.openMarquelle),
+	guichet:() => import("./games/guichet.js?v=bb1d9ed70c").then(m => m.openGuichet),
+	telephone:() => import("./games/dossier.js?v=bb1d9ed70c").then(m => m.openDossier),
+	rancon:() => import("./games/rancon.js?v=bb1d9ed70c").then(m => m.openRancon),
+	signature:() => import("./games/signature.js?v=bb1d9ed70c").then(m => m.openSignature),
+	comite:() => import("./games/comite.js?v=bb1d9ed70c").then(m => m.openComite)
 };
 const loadGame = () => Object.values(GAME_LOADERS).forEach(l => l());
 function prefetchLater(){
