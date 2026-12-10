@@ -218,7 +218,7 @@ export function buildLandmarks(scene, MAP, { inBuilding = () => false, inHand = 
 		geo.setAttribute("aMode", new THREE.InstancedBufferAttribute(mode, 1));
 		geo.instanceCount = labels.length;
 		const m = new THREE.ShaderMaterial({
-			uniforms:{ uMap:{ value:A.tex }, uNear:{ value:55 }, uFar:{ value:85 }, uDim:{ value:1 }, uSplit:{ value:34 }, uLum:{ value:1 } },
+			uniforms:{ uMap:{ value:A.tex }, uNear:{ value:26 }, uFar:{ value:38 }, uDim:{ value:1 }, uSplit:{ value:18 }, uLum:{ value:1 } },
 			vertexShader:`
 				attribute vec4 aUV; attribute vec3 aPos; attribute float aMode; varying vec2 vUv; varying float vA;
 				uniform float uNear, uFar, uSplit;
@@ -240,8 +240,8 @@ export function buildLandmarks(scene, MAP, { inBuilding = () => false, inHand = 
 					gl_FragColor = c;
 					#include <colorspace_fragment>
 				}`,
-			// toujours lisibles de près, même derrière un toit ou une lucarne (elles s'effacent au-delà de 85 m)
-			transparent:true, depthWrite:false, depthTest:false
+			// seulement de près (elles s'effacent au-delà de 38 unités) et jamais à travers un mur
+			transparent:true, depthWrite:false, depthTest:true
 		});
 		const me = new THREE.Mesh(geo, m); me.frustumCulled = false; me.renderOrder = 5;
 		out.group.add(me); out.labels = m; out.nPlaces = P.length; out.nGroups = groups.length;
@@ -253,8 +253,8 @@ export function buildLandmarks(scene, MAP, { inBuilding = () => false, inHand = 
 			const Pm = cam.projectionMatrix.elements, Vm = cam.matrixWorldInverse, cand = [];
 			labels.forEach((l, k) => {
 				_v.set(base[k][0], base[k][1], base[k][2]).applyMatrix4(Vm);
-				const d = -_v.z; if(d < 6 || d > 85) return;
-				if(l.mode === 1 && d > 34 || l.mode === 2 && d < 32) return;
+				const d = -_v.z; if(d < 6 || d > 38) return;
+				if(l.mode === 1 && d > 18 || l.mode === 2 && d < 16) return;
 				const s = Math.min(2.6, Math.max(.55, d*.03)), cx = Pm[0]*_v.x/d, cy = Pm[5]*_v.y/d;
 				if(cx < -1.3 || cx > 1.3 || cy < -1.3 || cy > 1.3) return;
 				cand.push({ k, d, cx, cy, w:5.3*s*Pm[0]/d, h:s*Pm[5]/d });

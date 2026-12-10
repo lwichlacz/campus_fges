@@ -313,7 +313,7 @@ export const SEASONS = {
 		icon:"🍂", label:"Automne",
 		grass:"#a9b05c", lawn:"#9cb257", path:"#dec59c", water:"#6e9aa4", slate:"#4f5767",
 		trees:["#c97f34","#d9a043","#b05532","#a8893a","#8e4630","#d6b04f","#8a9440","#a3a24a"], conifer:"#4d6a44", bush:["#7c8f3e","#b0602e","#97a046"],
-		parts:{ n:150, colors:["#d9822b","#c4532f","#e6a43c","#b98a2f"], w:.38, h:.26, speed:1.3, sway:1.3 },
+		parts:{ n:70, near:true, colors:["#d9822b","#c4532f","#e6a43c","#b98a2f"], w:.38, h:.26, speed:1.3, sway:1.3 },
 		day:{ skyTop:"#86aed3", skyBot:"#eef0ea", fog:"#dfe3e1", hemiSky:"#d2dce6", hemiGround:"#7a6048", hemiI:.98, sun:"#ffe6c2", sunI:3.7, sunPos:[-70,62,50], cloud:"#fbf9f4", exposure:1.02,
 			gSat:.97, gCon:1.07, gLift:"#04080f", gGain:"#fffaf2" }
 	},
@@ -329,7 +329,7 @@ export const SEASONS = {
 		icon:"🌸", label:"Printemps",
 		grass:"#8dc463", lawn:"#80c05a", path:"#e3d4b1", water:"#79b5c9", slate:"#4f5767",
 		trees:["#7dbb4f","#93c95a","#f3b3c6","#6aa848","#f7c9d6","#5f9e43"], conifer:"#466f48", bush:["#6aa848","#e88fb0","#f2c94c"],
-		parts:{ n:120, colors:["#f8c3d3","#fbd7e1","#ffffff"], w:.27, h:.2, speed:.8, sway:1.5 },
+		parts:{ n:60, near:true, colors:["#f8c3d3","#fbd7e1","#ffffff"], w:.27, h:.2, speed:.8, sway:1.5 },
 		day:{ skyTop:"#7fb6dd", skyBot:"#e8f3f2", fog:"#d6e7ea", hemiSky:"#d6e9fa", hemiGround:"#6b7b4a", hemiI:.86, sun:"#fff2d6", sunI:3.3, sunPos:[-55,80,55], cloud:"#ffffff", exposure:1.02,
 			gSat:1, gCon:1.06, gLift:"#03080c", gGain:"#fffcf4" }
 	}

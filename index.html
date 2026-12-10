@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #pins.on{opacity:1}
 .pin{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:0;will-change:transform;backface-visibility:hidden}
 .pin span{display:flex;align-items:center;gap:7px;background:var(--cream);padding:7px 13px 7px 8px;border-radius:999px;box-shadow:var(--shadow);font:300 13.5px Inter,Arial,sans-serif;white-space:nowrap;transition:transform .2s ease, background .2s ease}
-.pin span em{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--cream2)}
+.pin span em{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--cream2)}
 .pin span s{text-decoration:none;color:#3f8a4f;font-size:13px}
 .pin:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:var(--cream);transform:translateX(-50%) rotate(45deg);border-radius:2px;box-shadow:3px 3px 6px rgba(12,35,64,.12)}
 .pin:hover span,.pin.hover span{transform:scale(1.08);background:#fff}
@@ -114,14 +114,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pin.edge span:after{content:" →";font-weight:800}
 .pin.edge:after{background:var(--brand)}
 .pin.life span{padding:4px;gap:0}
-.pin.life span em{width:30px;height:30px;font-size:16px;background:#fff}
+.pin.life span em{background:var(--cream2)}
 .pin.life span i{max-width:0;overflow:hidden;transition:max-width .25s ease, margin .25s ease}
 .pin.life:hover span i,.pin.life.hover span i,.pin.life:focus-visible span i{max-width:240px;margin:0 6px}
 .pin.life span s:not(:empty){margin-right:4px}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
 /* un lieu qui cache un mini-jeu : petit badge sur son épingle, le bouton « Jouer » est dans sa fiche */
 .pin.hasgame span{position:relative}
-.pin.hasgame span:before{content:"🎮";position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:#2f6b45;display:grid;place-items:center;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:bob 2.4s ease-in-out infinite}
+.pin.hasgame span em{box-shadow:0 0 0 2px var(--brand)}          /* un mini-jeu ici : un anneau de couleur, plus de pastille posée sur l'épingle */
 
 /* ---------- Accueil ---------- */
 #welcome{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:20;background:radial-gradient(ellipse at center,rgba(12,35,64,.08),rgba(12,35,64,.38));transition:opacity .6s ease;overflow:auto}

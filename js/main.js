@@ -1829,7 +1829,13 @@ partIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 partIM.frustumCulled = false;
 scene.add(partIM);
 const parts = Array.from({ length:PMAX }, () => ({ x:0, y:-10, z:0, rx:R(0,6), ry:R(0,6), vr:R(.5,2), ph:R(0,6), sp:R(.7,1.3) }));
-function respawn(p, top){ const c = controls.target; p.x = c.x + R(-80,80); p.z = c.z + R(-60,60); p.y = top ? R(28,40) : R(0,40); }
+// feuilles et pétales : seulement autour de la caméra (vus de loin, ils faisaient des points dans tout le ciel) ;
+// la neige garde tout le champ, sinon une vue d'ensemble enneigée paraîtrait sans neige
+const NEAR_R = 26;
+function respawn(p, top){
+	if(season.parts.near){ const c = camera.position, a = R(0, 6.283), r = Math.sqrt(rng())*NEAR_R; p.x = c.x + Math.cos(a)*r; p.z = c.z + Math.sin(a)*r; const y0 = Math.max(0, c.y - 14); p.y = top ? y0 + R(12, 18) : y0 + R(0, 18); return; }
+	const c = controls.target; p.x = c.x + R(-80,80); p.z = c.z + R(-60,60); p.y = top ? R(28,40) : R(0,40);
+}
 const dummy = new THREE.Object3D();
 function updateParts(dt, t){
 	const P = season.parts;
@@ -1839,7 +1845,7 @@ function updateParts(dt, t){
 		p.x += Math.sin(t*.9 + p.ph)*P.sway*dt;
 		p.z += Math.cos(t*.7 + p.ph)*P.sway*.5*dt;
 		p.ry += p.vr*.5*dt;
-		if(p.y < .05) respawn(p, true);
+		if(p.y < .05 || P.near && (p.y < camera.position.y - 16 || Math.abs(p.x - camera.position.x) > NEAR_R*1.3 || Math.abs(p.z - camera.position.z) > NEAR_R*1.3)) respawn(p, true);
 		dummy.position.set(p.x, p.y, p.z); dummy.rotation.set(-1.1 + Math.sin(t*1.3 + p.ph)*.35, p.ry, Math.cos(t*1.1 + p.ph)*.3); dummy.scale.set(P.w, P.h, 1); dummy.updateMatrix();
 		partIM.setMatrixAt(i, dummy.matrix);
 	}

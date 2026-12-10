@@ -611,8 +611,9 @@ export function createRain(scene, n = 2600){
 				gl_Position = projectionMatrix*viewMatrix*vec4( p, 1.0 );
 			}`,
 		fragmentShader:`
-			uniform vec3 uColor; uniform float uK; varying float vA;
-			void main(){ gl_FragColor = vec4( uColor, uK*( 0.12 + 0.3*vA ) ); }`
+			uniform vec3 uColor; uniform float uK; uniform vec3 uCam; varying float vA;
+			// en vue d'ensemble (caméra haute), la pluie s'atténue : des traits sur toute l'image brouillaient le quartier
+			void main(){ gl_FragColor = vec4( uColor, uK*( 0.12 + 0.3*vA )*mix( 1.0, 0.35, smoothstep( 15.0, 70.0, uCam.y ) ) ); }`
 	});
 	const lines = new THREE.LineSegments(g, m);
 	lines.frustumCulled = false; lines.visible = false; lines.renderOrder = 6;
