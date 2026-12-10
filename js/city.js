@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { std, mulberry32 } from "./kit.js?v=4177f1f2af";
 import { TIME } from "./render.js?v=4177f1f2af";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { HAUTEURS } from "./hauteurs.js?v=4177f1f2af";
 
 const FH = 2.3, BAY = 1.4;
@@ -293,7 +294,7 @@ function streetShaders(roadM, pedM, walkM){
 /* ---------- mobilier : vélos V'Lille aux stations, bancs au bord des pelouses ----------
    Stations : les lieux « 🚲 » de la carte ; une rangée de bornettes et de vélos sur le trottoir, le long de la rue la plus
    proche, et la borne rouge. Bancs : sur les pelouses d'au moins 120 unités², face au centre, un pour 160 unités² (4 au plus). */
-function streetFurniture(MAP, scene, S){
+function streetFurniture(MAP, scene, S, F){
 	const d = new THREE.Object3D(), bikes = [], docks = [], kiosks = [], benches = [];
 	for(const [px, pz, icon] of MAP.places || []){
 		if(icon !== "🚲") continue;
@@ -323,6 +324,7 @@ function streetFurniture(MAP, scene, S){
 			const i = Math.floor(rnd()*p.length), a = p[i], b = p[(i+1) % p.length], f = .3 + rnd()*.4;
 			let x = a[0] + (b[0]-a[0])*f, z = a[1] + (b[1]-a[1])*f; const dl = Math.hypot(cx - x, cz - z) || 1; x += (cx - x)/dl*1.1; z += (cz - z)/dl*1.1;
 			if(!pointInPoly(x, z, p) || S.inBuilding(x, z, .6) || benches.some(([bx, bz]) => Math.hypot(bx - x, bz - z) < 4)) continue;
+			if(F && F.banc && nearPt(F.banc, x, z, 12)) continue;          // un vrai banc (OpenStreetMap) est déjà là
 			benches.push([x, z, Math.atan2(cx - x, cz - z)]);
 		}
 	}
@@ -648,6 +650,107 @@ function addBuilding(Bw, Br, Bf, rec, i=0, extras=null){
 	return H;
 }
 
+/* ---------- mobilier réel d'OpenStreetMap (js/mobilier.js, tools/build_mobilier.py) ----------
+   Bancs, poubelles, conteneurs de tri, arceaux à vélos, feux, arrêts de bus à leur vraie place ; murs, clôtures et haies
+   sur leur vrai tracé. Tout est instancié (un appel de dessin par pièce). Un objet tombé sur la chaussée est poussé sur
+   le trottoir ; dans un bâtiment ou sur une emprise faite main, il est ignoré. Orientation : face à la rue la plus proche. */
+const nearPt = (L, x, z, r) => { for(let i=0;i<L.length;i+=2) if(Math.abs(L[i] - x) < r && Math.abs(L[i+1] - z) < r && Math.hypot(L[i] - x, L[i+1] - z) < r) return true; return false; };
+function osmFurniture(MAP, scene, S, F){
+	const d = new THREE.Object3D(), stats = {};
+	const place = (L, margin = .25) => {
+		const out = [];
+		for(let i=0;i<L.length;i+=2){
+			let x = L[i], z = L[i+1];
+			if(S.inBuilding(x, z, .15) || S.inHand(x, z) || S.inWater(x, z)) continue;
+			const { g, best } = S.roadGap(x, z);
+			let a = (x*12.9898 + z*78.233) % 6.283;
+			if(best && g < 6){
+				const [w, ax, az, bx, bz] = best, dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz) || 1;
+				const t = Math.max(0, Math.min(1, ((x - ax)*dx + (z - az)*dz)/(l*l))), cx = ax + dx*t, cz = az + dz*t;
+				let nx = x - cx, nz = z - cz; const nl = Math.hypot(nx, nz);
+				if(nl < 1e-3){ nx = -dz/l; nz = dx/l; } else { nx /= nl; nz /= nl; }
+				if(g < margin){ const push = w/2 + margin + .3; x = cx + nx*push; z = cz + nz*push; if(S.inBuilding(x, z, .1)) continue; }
+				a = Math.atan2(-nx, -nz);          // face à la rue
+			}
+			out.push([x, z, a]);
+		}
+		return out;
+	};
+	// tout est immobile : on fusionne chaque pièce, copiée à chaque place, en trois maillages (opaque, verre, voyants)
+	// au lieu d'une trentaine de groupes d'instances : trois appels de dessin au lieu de trente (et autant pour les ombres)
+	const parts = { opaque:[], verre:[], voyant:[] }, col = new THREE.Color();
+	const inst = (geo, mat, list, cast = true, kind = "opaque") => {
+		if(!list.length) return;
+		const g0 = geo.index ? geo.toNonIndexed() : geo; g0.deleteAttribute("uv");
+		col.copy(mat.color); mat.dispose();
+		const n = g0.attributes.position.count, c = new Float32Array(n*3);
+		for(let i=0;i<n;i++){ c[i*3] = col.r; c[i*3+1] = col.g; c[i*3+2] = col.b; }
+		g0.setAttribute("color", new THREE.BufferAttribute(c, 3));
+		for(const [x, z, a, sx = 1] of list){
+			d.position.set(x, 0, z); d.rotation.set(0, a, 0); d.scale.set(sx, 1, 1); d.updateMatrix();
+			parts[kind].push(g0.clone().applyMatrix4(d.matrix));
+		}
+	};
+	const dark = std("#2c2f35", { roughness:.55, metalness:.3 }), wood = std("#8a6446");
+	// bancs : assise et dossier de bois, piètement sombre (comme les bancs des pelouses)
+	const banc = place(F.banc || []); stats.bancs = banc.length;
+	inst(new THREE.BoxGeometry(1.1, .06, .32).translate(0, .3, 0), wood, banc);
+	inst(new THREE.BoxGeometry(1.1, .26, .05).rotateX(-.18).translate(0, .48, .16), wood, banc);
+	inst(new THREE.BoxGeometry(1, .3, .26).translate(0, .15, 0).scale(1, 1, 1), dark, banc.map(([x, z, a]) => [x, z, a, .1]), false);
+	// poubelles de rue : corbeille cylindrique gris anthracite, couvercle
+	const poub = place(F.poubelle || []); stats.poubelles = poub.length;
+	inst(new THREE.CylinderGeometry(.17, .15, .55, 8).translate(0, .3, 0), std("#3d4247", { roughness:.6, metalness:.2 }), poub);
+	inst(new THREE.CylinderGeometry(.19, .19, .05, 8).translate(0, .6, 0), std("#5b6168", { roughness:.5, metalness:.3 }), poub, false);
+	// conteneurs de tri (verre) : bloc vert, opercules sur le dessus
+	const tri = place(F.tri || [], .5); stats.tri = tri.length;
+	inst(new THREE.BoxGeometry(.85, 1, .85).translate(0, .5, 0), std("#2f6b45", { roughness:.7 }), tri);
+	inst(new THREE.CylinderGeometry(.16, .16, .08, 8).translate(0, 1.03, 0), std("#cfd3d6"), tri, false);
+	// arceaux à vélos : un arceau en U d'acier
+	const arc = place(F.arceau || []); stats.arceaux = arc.length;
+	inst(new THREE.TorusGeometry(.26, .025, 4, 10, Math.PI).translate(0, .05, 0), std("#8d949b", { roughness:.35, metalness:.6 }), arc, false);
+	// feux tricolores : mât et tête ; la nuit, la lentille du haut s'éclaire à peine (rouge)
+	const feu = place(F.feu || [], .15); stats.feux = feu.length;
+	inst(new THREE.CylinderGeometry(.04, .05, 1.7, 6).translate(0, .85, 0), dark, feu);
+	inst(new THREE.BoxGeometry(.16, .42, .14).translate(0, 1.82, 0), std("#24272c", { roughness:.4 }), feu);
+	inst(new THREE.BoxGeometry(.08, .08, .02).translate(0, 1.95, .075), std("#ff3b30"), feu, false, "voyant");
+	// arrêts de bus : abri (toit, paroi vitrée, poteaux) et poteau d'arrêt
+	const arret = place(F.arret || [], .4); stats.arrets = arret.length;
+	inst(new THREE.BoxGeometry(1.9, .06, .85).translate(0, 1.3, -.05), std("#3a3f46", { roughness:.4, metalness:.4 }), arret);
+	inst(new THREE.BoxGeometry(1.85, 1.15, .03).translate(0, .7, -.45), std("#bfd6df"), arret, false, "verre");
+	for(const x of [-.9, .9]) inst(new THREE.BoxGeometry(.05, 1.3, .05).translate(x, .65, -.45), dark, arret, false);
+	inst(new THREE.BoxGeometry(.32, .32, .04).translate(1.3, 1.45, .35), std("#d6213a"), arret, false);
+	inst(new THREE.CylinderGeometry(.03, .03, 1.45, 5).translate(1.3, .72, .35), dark, arret, false);
+	// murs de clôture, clôtures, haies : un pavé par segment, sur le vrai tracé
+	const seg = (lines, h, t) => {
+		const out = [];
+		for(const p of lines) for(let i=0;i+3<p.length;i+=2){
+			const ax = p[i], az = p[i+1], bx = p[i+2], bz = p[i+3], l = Math.hypot(bx - ax, bz - az);
+			if(l < .05) continue;
+			const mx = (ax + bx)/2, mz = (az + bz)/2;
+			if(S.inBuilding(mx, mz, -.1) || S.inHand(mx, mz) || S.roadGap(mx, mz).g < -.05) continue;
+			out.push([mx, mz, Math.atan2(bx - ax, bz - az) + Math.PI/2, l + t]);
+		}
+		return out;
+	};
+	const mur = seg(F.mur || [], .75, .16), clo = seg(F.cloture || [], .62, .04), haie = seg(F.haie || [], .8, .4);
+	stats.murs = mur.length; stats.clotures = clo.length; stats.haies = haie.length;
+	inst(new THREE.BoxGeometry(1, .75, .16).translate(0, .375, 0), std("#9b5a45"), mur);
+	inst(new THREE.BoxGeometry(1, .62, .04).translate(0, .31, 0), std("#33373d", { roughness:.5, metalness:.4 }), clo, false);
+	inst(new THREE.BoxGeometry(1, .8, .4).translate(0, .4, 0), std("#4d6a3c"), haie);
+	const mats = {
+		opaque: std("#ffffff", { vertexColors:true, roughness:.8, metalness:.1 }),
+		verre: std("#ffffff", { vertexColors:true, transparent:true, opacity:.35, roughness:.08, metalness:.2, depthWrite:false }),
+		voyant: std("#ffffff", { vertexColors:true, emissive:"#ff3b30", emissiveIntensity:.6 })
+	};
+	for(const k in parts){
+		if(!parts[k].length) continue;
+		const m = new THREE.Mesh(mergeGeometries(parts[k]), mats[k]);
+		m.castShadow = k === "opaque"; m.receiveShadow = true; m.userData.osm = true; m.matrixAutoUpdate = false; scene.add(m);
+		parts[k].forEach(g => g.dispose());
+	}
+	return { stats };
+}
+
 export function buildCity(scene, MAP, opts={}){
 	FHc = MAP.fh || FH; FACADE.uFH.value = FHc;
 	// niveaux corrigés d'après les hauteurs de l'IGN (js/hauteurs.js), seulement si le bâtiment est bien celui attendu
@@ -943,10 +1046,21 @@ export function buildCity(scene, MAP, opts={}){
 			}
 		}
 	});
+	// lampadaires : d'abord ceux d'OpenStreetMap, à leur vraie place ; la règle comble ensuite les rues sans relevé
+	if(opts.mobilier && opts.mobilier.lampadaire){
+		const L = opts.mobilier.lampadaire;
+		for(let i=0;i<L.length;i+=2){
+			const x = L[i], z = L[i+1];
+			if(S.inBuilding(x, z, .3) || S.inWater(x, z) || S.inHand(x, z) || S.roadGap(x, z).g < .3) continue;
+			if(out.lampSpots.every(([a, b]) => Math.hypot(a - x, b - z) > 3)) out.lampSpots.push([x, z]);
+		}
+		out.stats.lampadairesOsm = out.lampSpots.length;
+	}
 	placeLamps(MAP, out.lampSpots);
 	for(const [B, m, y] of [[BW, walkM], [BR, roadM], [BP, pedM]]){ if(!B.pos.length) continue; const me = new THREE.Mesh(toGeo(B), m); me.receiveShadow = true; scene.add(me); }
 	streetShaders(roadM, pedM, walkM);
-	out.stats.furniture = streetFurniture(MAP, scene, S);
+	out.stats.furniture = streetFurniture(MAP, scene, S, opts.mobilier);
+	if(opts.mobilier){ const r = osmFurniture(MAP, scene, S, opts.mobilier); out.stats.osm = r.stats; }
 	if(bollards.length){
 		const bm = new THREE.InstancedMesh(new THREE.CylinderGeometry(.03, .04, .42, 6).translate(0, .21, 0), std("#2d2f35", { roughness:.5 }), bollards.length);
 		const d = new THREE.Object3D();

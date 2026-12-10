@@ -21,6 +21,7 @@ const VIEWS = [
 	["ext", "accueil", null],
 	["ext", "pieton", [10, 1.7, 40, 0, 4, -14]],
 	["ext", "rasant", [-120, 20, 120, 0, 0, -14]],
+	["ext", "rue", [-19, .75, -24, -31, .5, -34]],               // à hauteur d'homme, face au square le plus meublé (phase 3)
 	["ext", "ciel", [60, 12, 60, -40, 22, 100]],
 	["ext", "dessus", [0, 260, -13.5, 0, 0, -14]],          // à la verticale du campus : à comparer à la photo aérienne          // vers le sud-ouest, caméra relevée : le ciel et le soleil
 	["eura", "eura", null]
@@ -45,7 +46,7 @@ const VIEWS = [
 		const info = await p.evaluate(() => { const C = window.campus; C.setQuality("haute"); return { solaire:typeof C.heure === "function", qualite:C.quality }; });
 		console.log(`${w}×${h} :`, info);
 		for(const [scene, name, v] of VIEWS){
-			if(w < 768 && name !== "accueil" && name !== "pieton") continue;
+			if(w < 768 && name !== "accueil" && name !== "pieton" && name !== "rue") continue;
 			for(const hr of HOURS){
 				await p.evaluate(async (scene, v, hr, date) => {
 					const C = window.campus, frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));

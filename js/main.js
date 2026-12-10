@@ -17,6 +17,7 @@ import { createRame } from "./rame.js?v=4177f1f2af";
 import { Audio } from "./audio.js?v=4177f1f2af";
 import { DETAILS } from "./details.js?v=4177f1f2af";
 import { ORTHO } from "./ortho.js?v=4177f1f2af";
+import { MOBILIER } from "./mobilier.js?v=4177f1f2af";
 
 window.campusProgress?.(78, "Construction du quartier");          // tous les modules sont là : main.js s'exécute
 
@@ -197,7 +198,7 @@ const HAG = new THREE.Group();
 	HAG.rotation.y = -a;
 	scene.add(HAG); HAG.updateMatrixWorld(true);
 }
-const city = buildCity(scene, MAP, { exclude:handExclude(CIT) });          // chapelle, poudrière et corps de garde de la Citadelle : faits main (js/citadelle.js)
+const city = buildCity(scene, MAP, { exclude:handExclude(CIT), mobilier:MOBILIER });          // chapelle, poudrière et corps de garde de la Citadelle : faits main (js/citadelle.js)
 const lawnMat = city.ground.lawn, waterMat = city.ground.water;
 // ombres de nuages sur le sol, les rues, les toits et les façades
 for(const m of [groundMat, lawnMat, city.ground.road, city.ground.ped, city.ground.walk, ...city.roofs, ...city.flats, ...city.walls]) if(m) cloudShade(m);
@@ -2469,9 +2470,11 @@ function buildPins(){
 		return { ...p, el:b, v:V(...p.pos) };
 	});
 }
+// taille de la fenêtre lue une fois par redimensionnement : la relire à chaque image (innerWidth, innerHeight) forçait une mise en page
+let viewW = innerWidth, viewH = innerHeight; addEventListener("resize", () => { viewW = innerWidth; viewH = innerHeight; });
 const v3 = new THREE.Vector3(), v3b = new THREE.Vector3();
 function updatePins(){
-	const W = innerWidth, Hh = innerHeight, shown = [];
+	const W = viewW, Hh = viewH, shown = [];
 	// sur téléphone, la fiche ouverte ne laisse qu'une bande de ciel : seule l'épingle du lieu affiché y reste
 	const solo = W <= 720 && panelShift && current, TOP = W <= 720 ? 112 : 96;     // sous la barre du haut
 	for(const p of pins){
@@ -3338,7 +3341,8 @@ document.querySelectorAll("[data-dock]").forEach(b => b.addEventListener("click"
    - la fiche se tire (réduite, moitié, plein écran) et se ferme d'un glissement vers le bas ;
    - la caméra garde le lieu visé au milieu de ce qui reste visible au-dessus.
    ===================================================================== */
-const isPhone = () => innerWidth <= 720;
+const PHONE_MQ = matchMedia("(max-width: 720px)");          // même seuil que innerWidth <= 720, sans relire la mise en page à chaque image
+const isPhone = () => PHONE_MQ.matches;
 const car = $("carousel");
 let carouselOn = false, carIdx = 0, carSettle = 0, lastPlace = null;
 function carouselIds(){
@@ -3463,10 +3467,14 @@ addEventListener("resize", () => {
 	else if(panelEl.classList.contains("on")) setSheet(Math.min(sheet.h || sheetSnaps()[1], sheetSnaps()[2]), false);
 });
 // décalage vertical de la vue (px) : le lieu visé reste au milieu de l'espace libre entre la barre du haut et la fiche
+// hauteurs du dock et de la fiche gardées par un ResizeObserver : les relire (offsetHeight) à chaque image forçait une mise en page
+const boxH = new Map();
+const boxObs = new ResizeObserver(es => { for(const e of es) boxH.set(e.target, e.target.offsetHeight); });
+const heightOf = el => { if(!boxH.has(el)){ boxH.set(el, el.offsetHeight); boxObs.observe(el); } return boxH.get(el); };
 function phoneOffsetY(){
-	const top = 64, dock = $("dock").offsetHeight;
-	const bottom = panelEl.classList.contains("on") ? dock + (sheet.h || panelEl.offsetHeight) : carouselOn ? dock + 96 : dock;
-	return Math.min(innerHeight*.36, Math.max(0, (bottom - top)/2));
+	const top = 64, dock = heightOf($("dock"));
+	const bottom = panelEl.classList.contains("on") ? dock + (sheet.h || heightOf(panelEl)) : carouselOn ? dock + 96 : dock;
+	return Math.min(viewH*.36, Math.max(0, (bottom - top)/2));
 }
 
 /* =====================================================================
@@ -3857,7 +3865,7 @@ function frame(){
 	const phone = isPhone(), k5 = Math.min(1, dt*5);
 	offX += ((!phone && panelShift ? 210 : 0) - offX)*k5;
 	offY += ((phone ? phoneOffsetY() : 0) - offY)*(drag ? 1 : k5);
-	if(Math.abs(offX) > .5 || Math.abs(offY) > .5) camera.setViewOffset(innerWidth, innerHeight, offX, offY, innerWidth, innerHeight);
+	if(Math.abs(offX) > .5 || Math.abs(offY) > .5) camera.setViewOffset(viewW, viewH, offX, offY, viewW, viewH);
 	else if(camera.view && camera.view.enabled) camera.clearViewOffset();
 
 	if(rame && rame.on){
