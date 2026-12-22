@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Campus FGES 3D
- * Description:       Relie le campus 3D de la FGES au site : les demandes de plaquettes arrivent dans le CRM, les plaquettes PDF se choisissent ici, et un bloc « Campus 3D » s'ajoute à n'importe quelle page.
- * Version:           2.0.2
+ * Description:       Relie le campus 3D de la FGES au site : les demandes de plaquettes arrivent dans le CRM, les textes du campus et les plaquettes PDF se modifient ici, et un bloc « Campus 3D » s'ajoute à n'importe quelle page.
+ * Version:           3.0.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            FGES · Université Catholique de Lille
@@ -18,12 +18,14 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('CFGES_VERSION', '2.0.2');
+define('CFGES_VERSION', '3.0.0');
 define('CFGES_FILE', __FILE__);
 define('CFGES_URL', plugin_dir_url(__FILE__));
 define('CFGES_DIR', plugin_dir_path(__FILE__));
 define('CFGES_PAGE', 'campus-fges');
 define('CFGES_LOG_MAX', 500);
+
+require_once CFGES_DIR . 'contenus.php';
 
 /* =====================================================================
    Réglages
@@ -81,7 +83,7 @@ function cfges_live() { return cfges_ready() && (bool) cfges_get('live'); }
 
 function cfges_formations($refresh = false) {
 	$cached = get_transient('cfges_formations');
-	if (!$refresh && is_array($cached)) return $cached;
+	if (!$refresh && is_array($cached)) return cfges_avec_contenus($cached);
 	$list = null;
 	$campus = cfges_campus_url();
 	if ($campus) {
@@ -96,7 +98,7 @@ function cfges_formations($refresh = false) {
 		$list = is_array($j) && !empty($j['formations']) ? $j['formations'] : [];
 	}
 	set_transient('cfges_formations', $list, 12 * HOUR_IN_SECONDS);
-	return $list;
+	return cfges_avec_contenus($list);
 }
 function cfges_formation($id) {
 	foreach (cfges_formations() as $f) if ($f['id'] === $id) return $f;
@@ -428,7 +430,7 @@ function cfges_steps() {
 add_action('admin_menu', function () {
 	$q = count(cfges_queue());
 	$bubble = $q ? ' <span class="awaiting-mod">' . $q . '</span>' : '';
-	add_menu_page('Campus 3D', 'Campus 3D' . $bubble, 'manage_options', CFGES_PAGE, 'cfges_page', 'dashicons-location-alt', 58);
+	add_menu_page('Campus 3D', 'Campus 3D' . (current_user_can('manage_options') ? $bubble : ''), cfges_cap_contenu(), CFGES_PAGE, 'cfges_page', 'dashicons-location-alt', 58);
 });
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($links) {
 	array_unshift($links, '<a href="' . esc_url(admin_url('admin.php?page=' . CFGES_PAGE)) . '">Tableau de bord</a>');
@@ -469,13 +471,21 @@ add_action('admin_enqueue_scripts', function ($hook) {
 });
 
 function cfges_tabs() {
-	return ['accueil' => 'Tableau de bord', 'demandes' => 'Demandes', 'pages' => 'Campus sur le site', 'plaquettes' => 'Plaquettes', 'reglages' => 'Réglages', 'aide' => 'Aide'];
+	$t = ['accueil' => 'Tableau de bord', 'contenus' => 'Contenus', 'plaquettes' => 'Plaquettes', 'demandes' => 'Demandes', 'pages' => 'Campus sur le site', 'reglages' => 'Réglages', 'aide' => 'Aide'];
+	// un éditeur modifie les contenus et les plaquettes ; le CRM et les demandes des visiteurs restent aux administrateurs
+	if (!current_user_can('manage_options')) unset($t['accueil'], $t['demandes'], $t['reglages']);
+	return $t;
+}
+function cfges_onglet() {
+	$t = cfges_tabs();
+	$voulu = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : '';
+	return isset($t[$voulu]) ? $voulu : key($t);
 }
 function cfges_tab_url($t, $extra = []) { return esc_url(add_query_arg(array_merge(['page' => CFGES_PAGE, 'tab' => $t], $extra), admin_url('admin.php'))); }
 
 function cfges_page() {
-	if (!current_user_can('manage_options')) return;
-	$tab = isset($_GET['tab']) && isset(cfges_tabs()[$_GET['tab']]) ? $_GET['tab'] : 'accueil';
+	if (!current_user_can(cfges_cap_contenu())) return;
+	$tab = cfges_onglet();
 	echo '<div class="wrap cfges">';
 	echo '<h1 class="cfges-h1"><span class="dashicons dashicons-location-alt"></span> Campus 3D <small>FGES</small></h1>';
 	if (isset($_GET['saved'])) echo '<div class="notice notice-success is-dismissible"><p>Réglages enregistrés.</p></div>';
@@ -679,6 +689,9 @@ function cfges_tab_reglages() {
 function cfges_tab_aide() {
 	$ep = cfges_endpoint();
 	echo '<div class="cfges-card wide cfges-help">';
+	echo '<h3>Modifier le campus</h3><p>Onglet <b>Contenus</b> : change un texte, clique sur <b>Aperçu</b> pour le voir sur le campus, puis sur <b>Publier</b>. Les visiteurs voient la nouvelle version dans la minute. En cas d\'erreur, <b>Historique</b> permet de revenir à une version précédente.</p>';
+	echo '<details><summary>Qui peut faire quoi</summary><p>Un compte <b>Éditeur</b> modifie les contenus et les plaquettes. Un compte <b>Administrateur</b> a aussi les demandes, le CRM et les réglages. Les comptes se créent dans <b>Comptes → Ajouter</b>.</p></details>';
+	echo '<details><summary>Ce qui ne se change pas ici</summary><p>Le décor 3D, la position des lieux, les couleurs, et les exercices à l\'intérieur des mini-jeux : ils sont dans le code du campus (dépôt GitHub). Le guide <code>docs/passation.md</code> du dépôt explique comment faire.</p></details>';
 	echo '<h3>Comment ça marche</h3><p>Le campus 3D est un site à part (' . esc_html(cfges_campus_url()) . '). Quand un visiteur y demande une plaquette, sa demande passe par ce site WordPress, qui la transmet au CRM avec la clé d\'import. La clé ne quitte jamais ce serveur.</p>';
 	echo '<details open><summary>Brancher le campus sur ce site (étape 3)</summary><p>Dans le dépôt du campus, fichier <code>js/data.js</code>, remplacer la ligne <code>export const LEAD_ENDPOINT = "";</code> par :</p><div class="cfges-copy"><input id="cfges-ep2" type="text" readonly value="' . esc_attr('export const LEAD_ENDPOINT = "' . $ep . '";') . '"><button class="button" data-cfges="copy" data-target="cfges-ep2">Copier</button></div><p>Puis lancer <code>python tools/version.py</code>, faire un commit et un push. Le tableau de bord passe au vert en quelques minutes.</p></details>';
 	echo '<details><summary>Un visiteur dit qu\'il n\'a rien reçu</summary><p>Ouvre l\'onglet <b>Demandes</b> : si sa demande y figure en « Arrivée au CRM », elle est dans le CRM. En « Mode essai », le mode réel n\'était pas activé. En « En attente », elle partira dès que le CRM répondra.</p></details>';
@@ -692,17 +705,18 @@ function cfges_tab_aide() {
 
 /* ---------- Enregistrement ---------- */
 add_action('admin_post_cfges_save', function () {
-	if (!current_user_can('manage_options')) wp_die('Accès refusé.');
+	$part = sanitize_key($_POST['cfges_part'] ?? '');
+	if (!current_user_can($part === 'plaquettes' ? cfges_cap_contenu() : 'manage_options')) wp_die('Accès refusé.');
 	check_admin_referer('cfges_save');
 	$s = cfges_settings();
-	$part = sanitize_key($_POST['cfges_part'] ?? '');
 	if ($part === 'plaquettes') {
 		$p = [];
 		foreach ((array) ($_POST['plaquettes'] ?? []) as $id => $url) {
 			$url = esc_url_raw(trim(wp_unslash($url)));
 			if ($url) $p[sanitize_key($id)] = $url;
 		}
-		$s['plaquettes'] = $p;
+		// une formation masquée n'est pas dans le formulaire : sa plaquette est gardée pour son retour
+		$s['plaquettes'] = $p + array_diff_key(cfges_plaquettes(), (array) ($_POST['plaquettes'] ?? []));
 	} else {
 		$s['campus_url'] = esc_url_raw(trim(wp_unslash($_POST['campus_url'] ?? '')));
 		if (!cfges_locked('crm_url')) $s['crm_url'] = untrailingslashit(esc_url_raw(trim(wp_unslash($_POST['crm_url'] ?? ''))));
@@ -722,9 +736,9 @@ add_action('admin_post_cfges_save', function () {
 
 /* ---------- Actions rapides (AJAX) ---------- */
 add_action('wp_ajax_cfges', function () {
-	if (!current_user_can('manage_options')) wp_send_json_error('Accès refusé.', 403);
-	check_ajax_referer('cfges', 'nonce');
 	$what = sanitize_key($_POST['what'] ?? '');
+	if (!current_user_can($what === 'refresh' ? cfges_cap_contenu() : 'manage_options')) wp_send_json_error('Accès refusé.', 403);
+	check_ajax_referer('cfges', 'nonce');
 	if ($what === 'test') {
 		if (!cfges_ready()) wp_send_json_error('Renseigne et enregistre d\'abord l\'adresse et la clé du CRM.');
 		$h = wp_remote_get(rtrim((string) cfges_get('crm_url'), '/') . '/health', ['timeout' => 8]);

@@ -1,4 +1,7 @@
 /* Données du campus : formations (récap fges.fr, 29 oct. 2026), lieux et ambiances.
+   C'est le contenu de départ : l'équipe le modifie dans WordPress (Campus 3D → Contenus), et js/contenu.js pose ses
+   changements par-dessus. Un texte changé là-bas l'emporte sur celui d'ici.
+   Après une modification ici : python tools/wordpress/build.py.
    niveau : prep | L | LP | M | DU   ·   lieu : falise | wenov | ha */
 
 const U = "https://www.fges.fr/formations/";
@@ -58,10 +61,17 @@ export const PLAQUETTES = Object.fromEntries(Object.entries({
 	info:"Licence-Informatique", spi:"Licence-Sc-pour-lingenieur", cyber:"Master-Cyber", dia:"Master-Data-IA", dmb:"Master-DMB",
 	ebmd:"Master-Ebusiness-Market.Digit_", jn:"Master-JN", mtn:"Master-MTN", iasi:"Master-IASI"
 }).map(([id, f]) => [id, P + f + ".pdf"]));
-export const CATALOGUE_PLAQUETTES = "https://www.calameo.com/accounts/7206845";
+export let CATALOGUE_PLAQUETTES = "https://www.calameo.com/accounts/7206845";
+export const reglerCatalogue = u => { if(u) CATALOGUE_PLAQUETTES = u; };
 /* Relais du formulaire en production (plugin WordPress fourni dans tools/wordpress/).
    Vide : le site utilise le relais local (tools/serve.py), ou le mode démo une fois en ligne. */
 export const LEAD_ENDPOINT = "https://www.fges.fr/wp-json/campus-fges/v1/lead";
+
+/* Écran d'accueil : écrit aussi dans index.html, pour s'afficher tout de suite. */
+export const ACCUEIL = {
+	titre:"Joue ta future formation",
+	texte:"Explore le vrai quartier Vauban en 3D et teste nos formations en mini-jeux, avec de vrais exercices."
+};
 
 /* Rendez-vous sur le campus : le prochain à venir s'affiche dans le mot d'accueil. À tenir à jour (fges.fr, univ-catholille.fr). */
 export const RENDEZ_VOUS = [
@@ -71,51 +81,75 @@ export const RENDEZ_VOUS = [
 
 /* Mini-jeux disponibles : id de formation → id du jeu */
 export const GAMES = { gestion: "comptoir", sv: "jardin", cfa: "audit", spi: "robot", dmb: "biodata", info: "gaming", dgp: "patrimoine", mbif: "affaires", ebmd: "telephone", mh: "crise", lpabf: "guichet", ecofi: "ruee", lieg: "cargo", aese: "marquelle", apes: "tp", veto: "clinique", cupge: "jourj", d2: "moniac", cyber: "rancon", cca: "signature", cgao: "comite" };
-/* Catalogue des mini-jeux : où ils se trouvent sur le campus, et comment les présenter. */
+/* Catalogue des mini-jeux : où ils se trouvent sur le campus, et comment les présenter.
+   hook : l'accroche de la carte (une ou deux phrases courtes) ; pitch : la présentation complète (liste.html).
+   L'image de la carte est img/jeu-<clé>.jpg, en 720 × 405. */
 export const GAME_INFO = {
 	clinique:{ fid:"veto", title:"Le troupeau du Riez", icon:"🐄", where:"falise", whereLabel:"Bâtiment Michel Falise", dur:"7 min, essai en une minute",
+		hook:"Des génisses maigrissent sans raison. Examine-les et trouve le vrai coupable.",
 		pitch:"Les génisses d'une ferme flamande maigrissent, et l'éleveur accuse l'aliment. Vétérinaire rural·e, passe le ruban et le thermomètre, compare les deux prés, centrifuge le sang, traque les œufs du parasite au microscope, carotte le sol du marais… puis règle le doseur et signe l'ordonnance." },
 	jourj:{ fid:"cupge", title:"La note de 8 h", icon:"📝", where:"falise", whereLabel:"Bâtiment Michel Falise", dur:"7 min, essai en une minute",
+		hook:"Il est 21 h 47 : une marque perd ses clients et attend ta recommandation pour 8 h.",
 		pitch:"21 h 47 : Pavé, marque lilloise de baskets, perd ses clients, et sa PDG veut une recommandation pour 8 h. Surligne les avis, démasque le chiffre qui ment, écarte le sondage biaisé, lis le rapport anglais, bâtis ton plan… puis défends ta note devant la direction, preuve en main." },
 	moniac:{ fid:"d2", title:"Faut-il monter les taux ?", icon:"📉", where:"falise", whereLabel:"Bâtiment Michel Falise", dur:"7 min, essai en une minute",
+		hook:"L'inflation bondit à 4,2 % et le Conseil vote jeudi. À toi de le convaincre.",
 		pitch:"Économiste dans une banque centrale : l'inflation bondit à 4,2 %, et le Conseil vote jeudi, 9 h. Arrache du graphique ce qui est volatil, trouve la médiane d'une enquête en anglais, pose le calque des prix sur les salaires, fais tourner la machine de Phillips… puis défends ta recommandation devant le Conseil, pièce en main." },
 	tp:{ fid:"apes", title:"L'eau des Tilleuls", icon:"🧪", where:"falise", whereLabel:"Bâtiment Michel Falise", dur:"7 min, essai en une minute",
+		hook:"Douze élèves malades, une cantine, un robinet : l'eau est-elle en cause ?",
 		pitch:"Douze élèves malades, une cantine, un robinet : l'eau de l'école est-elle en cause ? Prélève au bon moment, dose le chlore goutte à goutte, étalonne le spectrophotomètre, compte les bactéries, mesure-les au microscope… puis signe le bulletin d'analyse. Un essai rate ? On barre, on comprend, on refait : c'est l'APES." },
 	cargo:{ fid:"lieg", title:"The Lone Star order", icon:"🚢", where:"falise", whereLabel:"Bâtiment Michel Falise", dur:"7 min, essai en une minute",
+		hook:"Cinq jours pour être payé de ta première commande américaine. Jeu en anglais.",
 		pitch:"En anglais, comme la licence : analyste export chez un fabricant lillois de vélos électriques, tu as cinq jours pour être payé de ta première commande américaine. Entoure les pièges de la lettre de crédit, plante les drapeaux du risque et des frais sur la route, vends tes dollars au bon moment, place ton prix sur le rayon d'Austin… puis démasque le document qui bloquerait 282 000 $." },
 	marquelle:{ fid:"aese", title:"Le dossier de la friche", icon:"🏭", where:"falise", whereLabel:"Bâtiment Michel Falise", dur:"7 min, essai en une minute",
+		hook:"Une usine fermée, une subvention à décrocher : monte le dossier et défends-le.",
 		pitch:"Chargé·e de mission à la mairie de Marquelle : le dossier de subvention de la friche part vendredi. Interroge les habitants à la bonne heure, mesure la cour pour démasquer le devis gonflé, barre au stylo rouge ce qui viole la règle d'or, tire chaque aide jusqu'à son plafond… puis défends le dossier devant le conseil municipal, élu par élu." },
 	ruee:{ fid:"ecofi", title:"La Ruée", icon:"📈", where:"falise", whereLabel:"Bâtiment Michel Falise", dur:"7 min, essai en une minute",
+		hook:"Le fonds a perdu 3,2 % dans la journée. Tu as jusqu'à 18 h pour dire pourquoi.",
 		pitch:"Le comité de 18 h : le fonds a perdu 3,2 % dans la journée, et on te demande pourquoi. Mesure les chutes sur la courbe, calcule poids × variation, ajuste la régression, retrouve le ticket d'ordre, puis défends ton dossier devant le comité, preuve et chiffre à l'appui." },
 	guichet:{ fid:"lpabf", title:"Le guichet du samedi", icon:"🏦", where:"falise", whereLabel:"Bâtiment Michel Falise", dur:"7 min, essai en une minute",
+		hook:"Cinq clients ce matin, et l'un d'eux blanchit de l'argent. Lequel ?",
 		pitch:"Samedi, 9 h : la conformité prévient que des fonds suspects transitent par ton agence. Sers bien tes cinq clients (crédit, héritage, Erasmus, dégât des eaux, plombier qui se lance), vérifie leurs pièces et épingle les indices. À midi, qui signales-tu à Tracfin ?" },
 	crise:{ fid:"mh", title:"La cellule de crise", icon:"🔥", where:"ha", whereLabel:"Salle du conseil · Hôtel Académique", dur:"8 min, essai en une minute",
+		hook:"Un bad buzz frappe une chocolaterie. Démêle le vrai du faux, puis réponds.",
 		pitch:"Un bad buzz frappe une chocolaterie roubaisienne, et tout se joue dans le groupe « Cellule de crise » de ton téléphone. Vérifie chaque message avant de l'épingler, chiffre le plan de rappel sous le regard de Kant, Mill, Aristote et Weber, corrige le message de la directrice à son équipe, puis dose ton communiqué en lisant les commentaires en direct." },
 	comptoir:{ fid:"gestion", title:"Le Comptoir", icon:"☕", where:"falise", whereLabel:"Atrium de Michel Falise", dur:"6 min, essai en une minute",
+		hook:"8 h 02, c'est le rush au café de l'atrium. Fixe tes prix et tiens la caisse.",
 		pitch:"8 h 02, le rush a commencé au café de l'atrium : règle ton prix à la craie sur l'ardoise, lance une fournée, appelle un renfort… et regarde la caisse imprimer ton résultat en direct. Puis tiens le Comptoir jusqu'en L3." },
 	jardin:{ fid:"sv", title:"Le jardin se tait", icon:"🔍", where:"jardin", whereLabel:"Jardin botanique Nicolas Boulay", dur:"8 min, essai en une minute",
+		hook:"Les abeilles désertent le jardin botanique. Mène l'enquête, loupe en main.",
 		pitch:"Les abeilles désertent le jardin botanique Nicolas Boulay. Identifie les suspects à la loupe, prédis l'effet de l'insecticide du voisin, lance des quadrats, compte les fleurs blanches d'un semis… puis remets ton diagnostic au jardinier, preuves agrafées." },
 	audit:{ fid:"cfa", title:"L'Enquête de l'auditeur", icon:"🕵️", where:"falise", whereLabel:"Bâtiment Michel Falise (ISEA)", dur:"8 min, essai en une minute",
+		hook:"La trésorerie d'une PME fond. Remonte les pièces jusqu'au fraudeur.",
 		pitch:"Dans un bureau d'audit en 3D, la trésorerie d'une PME fond sans raison : glisse les pièces dans les bannettes, pointe le relevé au crayon, frappe les factures du bon tampon, lis le Kbis… et tends le fil rouge jusqu'au fraudeur." },
 	signature:{ fid:"cca", title:"La dernière signature", icon:"🖋️", where:"falise", whereLabel:"Bâtiment Michel Falise (ISEA)", dur:"9 min, essai en une minute",
+		hook:"Une brasserie est à vendre, mais ses comptes disent-ils vrai ? À toi de signer.",
 		pitch:"Commissaire aux comptes junior : les Brasseries Hennart sont à vendre, et l'acheteur ne signera que sur des comptes certifiés. Toque les fûts du chai, entoure au lasso l'écriture qui maquille la clôture, ouvre le courrier des clients, tourne les vannes des cuves du groupe… puis charge la balance et signe ton opinion. Et le procureur ?" },
 	comite:{ fid:"cgao", title:"Le comité de 10 h", icon:"📊", where:"falise", whereLabel:"Bâtiment Michel Falise (ISEA)", dur:"9 min, essai en une minute",
+		hook:"La PDG va supprimer une gamme sur la foi d'un graphique. Prouve qu'il se trompe.",
 		pitch:"Contrôleur de gestion en alternance : le tableau de bord condamne la gamme Sur-mesure de l'Atelier Delvaux, et la PDG a la main sur le bouton. Éclate la barre en blocs de coûts, corrige la requête SQL, rebranche l'usine en méthode ABC, coupe les droits d'un robot, réentraîne la prévision… puis défends ton plan au comité." },
 	patrimoine:{ fid:"dgp", title:"Le Dossier Deslaurier", icon:"📜", where:"falise", whereLabel:"Bâtiment Michel Falise (ISEA)", dur:"10 min, essai en une minute",
+		hook:"Joue tes cartes pour protéger une famille, du mariage à l'héritage.",
 		pitch:"Un jeu de cartes chez le notaire : conseille la famille Deslaurier de 1959 à aujourd'hui. Contrat de mariage, donation, assurance-vie, SCI… chaque carte jouée envoie l'argent à la famille, au fisc, ou finit en dispute. Et gare aux coups du sort !" },
 	affaires:{ fid:"mbif", title:"Le dossier Duval Textiles", icon:"🤝", where:"wenov", whereLabel:"Wenov · École du Numérique", dur:"9 min, essai en une minute",
+		hook:"Prêter 1,2 M€ à une usine textile de Roubaix : oui ou non ? Décision jeudi.",
 		pitch:"Jeudi, en comité de crédit : prête-t-on 1,2 M€ à une PME textile de Roubaix ? Repère ce qui cloche dans sa liasse, calcule les ratios, compte les palettes à l'usine, monte le prêt et ses garanties, remonte jusqu'aux vrais actionnaires… puis défends ton dossier, pièce par pièce, devant le comité." },
 	telephone:{ fid:"ebmd", title:"Le dossier de Camille", icon:"📱", where:"wenov", whereLabel:"Wenov · École du Numérique", dur:"8 min, essai en une minute",
+		hook:"Camille te confie son téléphone. Trouve de quoi contredire son patron avant 18 h.",
 		pitch:"Stagiaire chez Courée, tu reçois un message Teams de Camille, l'e-commerce manager : elle a oublié son téléphone en salle de réunion et te confie son code. À 18 h, le comité Black Friday veut −50 % sur tout et 30 000 € de pub. Fouille ses messages et ses données, démasque le graphique trompeur, méfie-toi de l'assistant IA, puis contredis le comité preuve à l'appui." },
 	boutique:{ fid:"ebmd", title:"Courée, la boutique en 3D", icon:"🛍️", where:"wenov", whereLabel:"Wenov · École du Numérique", dur:"12 min, essai en une minute",
+		hook:"82 paniers sur 100 sont abandonnés. Répare la boutique avant le Black Friday.",
 		pitch:"Fais décoller le site d'une jeune marque lilloise : répare le tunnel de commande, grimpe sur les moteurs de recherche, monte une bannière cookies conforme, répartis 3 000 € de pub, cible tes clients… puis tiens le choc du Black Friday en direct. Et regarde tes visiteurs parcourir la boutique en 3D !" },
 	robot:{ fid:"spi", title:"Cellule robotique Wenov", icon:"🦾", where:"wenov", whereLabel:"Wenov · École du Numérique", dur:"7 min, essai en une minute",
+		hook:"Un robot rate une pièce sur cinq et le client attend lundi. Trouve la panne.",
 		pitch:"Vendredi 15 h : la cellule robotique rejette une pièce sur cinq et le client attend sa livraison lundi. Rejoue les cycles ratés, mesure le jeu du coude au comparateur, lis le chronogramme du capteur, règle l'asservissement sur sa courbe et réapprends la caméra… puis écris au client." },
 	gaming:{ fid:"info", title:"Game Jam 48 h", icon:"🎮", where:"wenov", whereLabel:"Wenov · École du Numérique", dur:"8-10 min, essai en une minute",
+		hook:"48 heures pour créer un jeu vidéo avec ton équipe, puis affronter le jury.",
 		pitch:"Un week-end de game jam avec ton équipe de L1 : dessine un niveau faisable, programme le héros en Python et échappe au bug rouge, mets les scores en ligne en SQL, tiens le choc quand 5 000 joueurs débarquent et démasque le tricheur, puis passe devant le jury. Bonus : l’ambiance en réalité virtuelle, et ton propre niveau à partager." },
 	rancon:{ fid:"cyber", title:"Lundi, 6 h 12", icon:"🛡️", where:"wenov", whereLabel:"Wenov · Campus Cyber", dur:"9 min, essai en une minute",
+		hook:"Un rançongiciel se propage. Arrache les bons câbles avant qu'il n'atteigne le serveur.",
 		pitch:"6 h 12 : un rançongiciel chiffre les postes d'un transporteur de Tourcoing, et le patron veut payer 180 000 €. Arrache les bons câbles avant qu'il n'atteigne le serveur, copie le disque sans le toucher, remonte les journaux jusqu'au mail piégé, tranche les flux de l'attaquant, corrige le code de l'extranet… puis convaincs la cellule de crise de 9 h." },
 	biodata:{ fid:"dmb", title:"From Blood to Decision", icon:"🧬", where:"wenov", whereLabel:"Wenov · École du Numérique", dur:"8-10 min, essai en une minute",
+		hook:"Protège l'identité d'Alex, puis fais parler son ADN. Jeu en anglais.",
 		pitch:"En anglais, comme le master : dans une biobanque à −80 °C, décolle de l'étiquette du tube d'Alex tout ce qui l'identifie avant de le congeler. Puis interprète son ADN, étudie une cohorte et garde un modèle de machine learning honnête." }
 };
 
@@ -337,6 +371,7 @@ export const SEASONS = {
 // heure dorée : soleil bas à l'ouest, ombres longues, ciel rose ; les premières fenêtres s'allument (nightK)
 export const GOLDEN = { skyTop:"#7d8cc6", skyBot:"#ffb487", fog:"#efb894", hemiSky:"#ffcaa0", hemiGround:"#6a4733", hemiI:.78, sun:"#ff9a4f", sunI:3.5, sunPos:[-95,17,28], cloud:"#ffc2a0", exposure:1.1, nightK:.3,
 	gSat:1.04, gCon:1.08, gLift:"#0b0716", gGain:"#fff3e4" };
-export const NIGHT = { skyTop:"#141a38", skyBot:"#4f4b7c", fog:"#33375f", hemiSky:"#8394cc", hemiGround:"#221f38", hemiI:.6, sun:"#a8b9ff", sunI:.65, sunPos:[60,55,-30], cloud:"#4f5684", exposure:1.05,
-	gSat:.92, gCon:1.08, gLift:"#04071a", gGain:"#f2f4ff" };
+// nuit : la lune éclaire les façades du campus (côté cour d'honneur), les ombres restent lisibles
+export const NIGHT = { skyTop:"#141a38", skyBot:"#4f4b7c", fog:"#33375f", hemiSky:"#93a4dc", hemiGround:"#3b3d62", hemiI:.9, sun:"#b4c3ff", sunI:.95, sunPos:[48,62,58], cloud:"#4f5684", exposure:1.16,
+	gSat:.94, gCon:1.02, gLift:"#070c20", gGain:"#f4f5ff" };
 export const SEASON_ORDER = ["automne","hiver","printemps"];

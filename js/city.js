@@ -3,10 +3,10 @@
    maillages pour rester léger, sauf les bâtiments « à visiter » (POI) qui
    restent séparés pour être cliquables. */
 import * as THREE from "three";
-import { std, mulberry32 } from "./kit.js?v=bb1d9ed70c";
-import { TIME } from "./render.js?v=bb1d9ed70c";
+import { std, mulberry32 } from "./kit.js?v=41ad44ac9b";
+import { TIME } from "./render.js?v=41ad44ac9b";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { HAUTEURS } from "./hauteurs.js?v=bb1d9ed70c";
+import { HAUTEURS } from "./hauteurs.js?v=41ad44ac9b";
 
 const FH = 2.3, BAY = 1.4;
 let FHc = FH;          // hauteur d'un étage pour la carte en cours (MAP.fh : à l'échelle de l'Hôtel Académique)
@@ -99,24 +99,28 @@ export function softenFar(mat, nightU){
 	diffuseColor *= sampledDiffuseColor;
 #endif`)
 			.replace("#include <emissivemap_fragment>", `#ifdef USE_EMISSIVEMAP
-	vec4 emissiveColor = texture2D( emissiveMap, vEmissiveMapUv, farBias );
+	vec4 emissiveColor = texture2D( emissiveMap, vEmissiveMapUv${nightU ? "" : ", farBias"} );          // la nuit, chaque fenêtre garde sa forme : pas de flou en plus
 	totalEmissiveRadiance *= emissiveColor.rgb;
 	${nightU ? `#if defined( USE_MAP ) && defined( USE_COLOR )
 	{ // chaque fenêtre de chaque bâtiment (la teinte du bâtiment sert de graine) : allumée ou non, et sa couleur
 	  vec2 cell = floor( vMapUv + 0.001 );
-	  float bh = dot( vColor, vec3( 91.7, 37.3, 13.1 ) );
+	  // teinte arrondie : interpolée, elle varie d'un rien d'un pixel à l'autre, et le tirage ci-dessous en faisait de la « neige »
+	  float bh = dot( floor( vColor*255.0 + 0.5 )/255.0, vec3( 91.7, 37.3, 13.1 ) );
 	  float h1 = fract( sin( dot( cell, vec2( 12.9898, 78.233 ) ) + bh )*43758.5453 );
 	  float h2 = fract( h1*7.31 + 0.17 ), h3 = fract( h1*13.7 + 0.53 );
-	  float on = step( h1*0.92 + 0.04, uNight*0.56 );
+	  float on = step( h1*0.92 + 0.04, uNight*0.36 );          // une fenêtre sur trois
 	  // une fenêtre sur dix change d'état de temps en temps (quelqu'un rentre, quelqu'un se couche)
-	  if( h2 < 0.1 ){ float per = 25.0 + h3*55.0; on = step( 0.45, fract( sin( floor( ( uTime + h1*300.0 )/per ) + h1*91.0 )*43758.5453 ) )*step( 0.05, uNight ); }
-	  vec3 col = h3 < 0.55 ? vec3( 1.0, 0.7, 0.36 ) : ( h3 < 0.8 ? vec3( 1.0, 0.85, 0.6 ) : ( h3 < 0.93 ? vec3( 0.8, 0.88, 1.0 )
+	  if( h2 < 0.1 ){ float per = 25.0 + h3*55.0; on = step( 0.65, fract( sin( floor( ( uTime + h1*300.0 )/per ) + h1*91.0 )*43758.5453 ) )*step( 0.05, uNight ); }
+	  vec3 col = h3 < 0.55 ? vec3( 1.0, 0.7, 0.36 ) : ( h3 < 0.8 ? vec3( 1.0, 0.85, 0.6 ) : ( h3 < 0.95 ? vec3( 1.0, 0.92, 0.8 )
 	           : vec3( 0.42, 0.58, 1.0 )*( 0.7 + 0.3*sin( uTime*9.0 + h1*40.0 )*sin( uTime*3.7 + h1*5.0 ) ) ) );          // écran de télévision
-	  totalEmissiveRadiance *= col*on; }
+	  // au loin, une fenêtre ne fait plus que quelques pixels : le tirage se fond en une lueur chaude, égale à la moyenne
+	  vec2 fw = fwidth( vMapUv );
+	  float blur = smoothstep( 0.16, 0.42, max( fw.x, fw.y ) );
+	  totalEmissiveRadiance *= mix( col*on*( 0.6 + 0.4*h2 ), vec3( 1.0, 0.72, 0.42 )*0.3*uNight, blur ); }
 	#endif` : ""}
 #endif`);
 	};
-	mat.customProgramCacheKey = () => nightU ? "softenFar|night2" : "softenFar";
+	mat.customProgramCacheKey = () => nightU ? "softenFar|night3" : "softenFar";
 }
 
 /* ---------- relief des façades (shader, aucune géométrie en plus) ----------
@@ -158,7 +162,7 @@ float fHash( vec2 p ){ return fract( sin( dot( p, vec2( 12.9898, 78.233 ) ) )*43
 		vec3 T = normalize( cross( N, U ) ), V = normalize( vViewPosition ), L = normalize( ( viewMatrix*vec4( uSunW, 0.0 ) ).xyz );
 		float flat_ = 1.0 - abs( dot( N, U ) );                      // murs seulement (pas les dessous ni les dessus)
 		vec2 cell = fract( vMapUv ), cid = floor( vMapUv + 0.001 );
-		float bh = fract( dot( vColor, vec3( 91.7, 37.3, 13.1 ) ) );
+		float bh = fract( dot( floor( vColor*255.0 + 0.5 )/255.0, vec3( 91.7, 37.3, 13.1 ) ) );          // arrondie : même tirage sur tout le bâtiment
 		float sc = uFH/2.3, top = vFTop;
 		// vitrines : rez-de-chaussée des immeubles de ville d'au moins trois niveaux, un sur trois
 		${shops ? `if( top > uFH*2.6 && cid.y < 0.5 && bh < 0.36 && flat_ > 0.5 ){
@@ -226,7 +230,7 @@ float fHash( vec2 p ){ return fract( sin( dot( p, vec2( 12.9898, 78.233 ) ) )*43
 	#endif`)
 			.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
 	roughnessFactor = mix( roughnessFactor, 0.16, fGlass );`)
-			.replace("#include <lights_physical_fragment>", `${nightU ? "if( fShop > 0.5 ) totalEmissiveRadiance = fGlass*vec3( 1.0, 0.78, 0.5 )*1.6*smoothstep( 0.1, 0.45, uFNight );\n" : ""}#include <lights_physical_fragment>`);
+			.replace("#include <lights_physical_fragment>", `${nightU ? "if( fShop > 0.5 ) totalEmissiveRadiance = fGlass*vec3( 1.0, 0.74, 0.44 )*0.95*smoothstep( 0.1, 0.45, uFNight );\n" : ""}#include <lights_physical_fragment>`);
 	};
 	const base = prevKey ? prevKey.call(mat) : "";
 	mat.customProgramCacheKey = () => base + "|facade-" + style;
@@ -1149,7 +1153,7 @@ export function buildCity(scene, MAP, opts={}){
 	const waterDay = new THREE.Color("#6e9aa4"), waterNight = new THREE.Color("#2c3f5c");
 	out.setNight = night => {
 		const k = +night; out.nightU.value = k;
-		for(const m of out.walls) m.emissiveIntensity = k > 0 ? 1.25 : 0;
+		for(const m of out.walls) m.emissiveIntensity = k > 0 ? 1 : 0;
 		glassRoof.emissiveIntensity = .8*k;
 		waterM.color.lerpColors(waterDay, waterNight, k);
 	};

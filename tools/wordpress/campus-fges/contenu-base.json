@@ -1,0 +1,1713 @@
+{
+ "accueil": {
+  "titre": "Joue ta future formation",
+  "texte": "Explore le vrai quartier Vauban en 3D et teste nos formations en mini-jeux, avec de vrais exercices.",
+  "anecdotes": [
+   "L'Hôtel Académique a été construit de 1879 à 1881 : 125 mètres de façade néogothique, en plein quartier Vauban.",
+   "La FGES s'est installée en juin 2024 dans le bâtiment Michel Falise : 30 salles et 15 amphis autour d'un grand atrium vitré.",
+   "Les panneaux solaires du Rizomm produisent environ 73 % de son électricité.",
+   "La BU Vauban, c'est environ 300 000 ouvrages et 338 places pour travailler au calme.",
+   "Le resto U du campus sert environ 3 500 repas par jour.",
+   "Plus de 300 associations étudiantes : chorale, orchestres, théâtre, clubs de sport…",
+   "La chapelle universitaire, construite dans les années 1920, a été restaurée en 2020 : voûtes blanches et dorées, vitraux remis en lumière.",
+   "Un jardin botanique en plein cœur du campus : le jardin Nicolas Boulay, pour réviser au soleil.",
+   "Le campus Wenov de l'École du Numérique est à 3 stations de métro de Cormontaigne, au cœur d'Euratechnologies.",
+   "Le Campus Cyber Hauts-de-France est installé dans Wenov, à quelques mètres des salles de cours.",
+   "Voisin de Wenov, le Blan-Lafont est une filature de coton de 1896 devenue le siège d'Euratechnologies.",
+   "En Licence Sciences de la Vie, la L2 part en stage de terrain à Ambleteuse, sur la Côte d'Opale.",
+   "L'APES, l'année de préparation aux études scientifiques, affiche 94 % de réussite.",
+   "Le Master Data Management in Biosciences est enseigné 100 % en anglais.",
+   "Le quartier que tu vas visiter est reconstruit d'après les données de l'IGN et d'OpenStreetMap : plus de 20 000 vrais bâtiments jusqu'à l'horizon."
+  ]
+ },
+ "catalogue": "https://www.calameo.com/accounts/7206845",
+ "rdv": [
+  {
+   "date": "2026-11-28",
+   "label": "journée portes ouvertes",
+   "hours": "de 9 h 30 à 16 h 30",
+   "url": "https://www.univ-catholille.fr/construire-son-projet/journees-portes-ouvertes/"
+  },
+  {
+   "date": "2027-01-30",
+   "label": "journée portes ouvertes",
+   "hours": "de 9 h 30 à 17 h",
+   "url": "https://www.univ-catholille.fr/construire-son-projet/journees-portes-ouvertes/"
+  }
+ ],
+ "formations": [
+  {
+   "id": "apes",
+   "name": "APES · Année préparatoire aux études scientifiques",
+   "school": "FGES",
+   "level": "prep",
+   "place": "falise",
+   "seats": 24,
+   "rhythm": "1 an · formation initiale",
+   "pitch": "Une année pour prendre pied en sciences avant la licence, en petit effectif avec un suivi personnalisé.",
+   "url": "https://www.fges.fr/formations/apes-annee-de-preparation-aux-etudes-scientifiques/",
+   "p": [
+    [
+     "Parcours Sciences de la Vie",
+     "Expression, anglais, maths, physique, chimie, SVTU, ateliers de méthodologie et projet personnel et professionnel."
+    ],
+    [
+     "Parcours Maths-Physique-Chimie",
+     "Les mêmes bases avec maths, physique et chimie renforcées, plus bases de données et initiation à la programmation au S2."
+    ]
+   ],
+   "j": "Licence Sciences de la Vie, Informatique, portail santé, CPGE, STAPS, BUT ou BTS.",
+   "a": "Bac général ou technologique sans spécialités scientifiques, sur Parcoursup.",
+   "k": "sciences biologie remise à niveau"
+  },
+  {
+   "id": "sv",
+   "name": "Licence Sciences de la Vie",
+   "school": "FGES",
+   "level": "L",
+   "place": "falise",
+   "seats": 100,
+   "rhythm": "L1-L3 · 1 stage par an",
+   "pitch": "Biologie, écologie, génétique… et une sortie terrain à Ambleteuse.",
+   "url": "https://www.fges.fr/formations/licence-science-de-la-vie/",
+   "p": [
+    [
+     "L1",
+     "Biologie, chimie générale, biochimie, physique, maths, géologie, physiologie animale, développement durable."
+    ],
+    [
+     "L2",
+     "Zoologie, botanique, génétique, chimie organique, écologie, qualité de l'eau… et un stage de terrain à Ambleteuse."
+    ],
+    [
+     "L3",
+     "Techniques biochimiques, immunologie, génétique, analyse de données sous R, puis spécialisation Ingénieur, Biotechnologies ou Écologie Opérationnelle."
+    ]
+   ],
+   "j": "Masters Écologie Opérationnelle, Management du Développement Durable, Data Management in Biosciences, ou écoles d'ingénieurs. 100 % de réussite en L3.",
+   "a": "Bac général avec maths, SVT et physique-chimie.",
+   "k": "biologie nature environnement santé véto agro"
+  },
+  {
+   "id": "veto",
+   "name": "Prépa concours B Véto et Agro",
+   "school": "FGES",
+   "level": "L",
+   "place": "falise",
+   "seats": 0,
+   "rhythm": "Parcours de la Licence Sciences de la Vie",
+   "pitch": "Préparer les concours des écoles vétérinaires et d'agronomie, en même temps que la licence.",
+   "url": "https://www.fges.fr/formations/licence-science-de-la-vie/",
+   "p": [],
+   "j": "",
+   "a": "",
+   "k": ""
+  },
+  {
+   "id": "mh",
+   "name": "Licence Management & Humanités",
+   "school": "FGES",
+   "level": "L",
+   "place": "falise",
+   "seats": 40,
+   "rhythm": "L1-L3 · 1 stage par an",
+   "pitch": "La gestion et la philosophie dans le même cursus.",
+   "url": "https://www.fges.fr/formations/humanites-management/",
+   "p": [
+    [
+     "L1",
+     "Lien social, éthique, géopolitique des religions, comptabilité, marketing, statistiques, enjeux des transitions."
+    ],
+    [
+     "L2",
+     "Autorité et soumission, droit des sociétés, stratégie, RH, management interculturel, « délibérer, choisir, agir »."
+    ],
+    [
+     "L3",
+     "Éthique des affaires, économie sociale et solidaire, construction européenne, humanités numériques, pensée complexe."
+    ]
+   ],
+   "j": "Masters Management des Entreprises, International Management ou Management du Développement Durable.",
+   "a": "Sur Parcoursup, LV2 au choix.",
+   "k": "philosophie gestion management éthique humanités"
+  },
+  {
+   "id": "gestion",
+   "name": "Licence Gestion",
+   "school": "FGES",
+   "level": "L",
+   "place": "falise",
+   "seats": 180,
+   "rhythm": "L1-L3 · 1 stage par an",
+   "pitch": "Marketing, finance, RH : apprendre à piloter une entreprise.",
+   "url": "https://www.fges.fr/formations/licence-de-gestion/",
+   "p": [
+    [
+     "L1",
+     "Introduction à la gestion, marketing, GRH, comptabilité financière, monnaie-banque-finance, maths, stats, droit."
+    ],
+    [
+     "L2",
+     "Gestion des coûts, contrôle budgétaire, logistique, achat et négociation, jeu d'entreprise, calculs financiers."
+    ],
+    [
+     "L3",
+     "Création d'entreprise, analyse financière, décision d'investissement, fiscalité, droit des sociétés, e-commerce, management."
+    ]
+   ],
+   "j": "98 % en activité après la licence. Parcours au choix : Management avancé, Sciences politiques, Étudiant créateur ou Prépa grandes écoles.",
+   "a": "Bac général (maths et SES conseillés), entretien de 30 minutes.",
+   "k": "entreprise commerce marketing management comptabilité"
+  },
+  {
+   "id": "ecofi",
+   "name": "Licence Économie-Finance",
+   "school": "FGES",
+   "level": "L",
+   "place": "falise",
+   "seats": 200,
+   "rhythm": "L1-L3 · 1 stage par an",
+   "pitch": "Des marchés financiers à l'économétrie, avec des maths solides.",
+   "url": "https://www.fges.fr/formations/licence-economie-finance/",
+   "p": [
+    [
+     "L1",
+     "Micro et macroéconomie, pensée économique, comptabilité nationale, finance de marché, droit, maths, stats."
+    ],
+    [
+     "L2",
+     "Conjoncture, RSE, gestion des coûts, calculs financiers, Excel et R, management interculturel."
+    ],
+    [
+     "L3",
+     "Marchés financiers, gestion de portefeuille et trading, théorie du risque, FinTech, économétrie, audit."
+    ]
+   ],
+   "j": "Après un master : analyste financier, gestionnaire de portefeuille, économiste, auditeur, contrôleur de gestion. 99 % de réussite en L3.",
+   "a": "Maths obligatoires au bac.",
+   "k": "économie finance bourse trading banque maths"
+  },
+  {
+   "id": "cupge",
+   "name": "Prépa Grandes Écoles de Commerce",
+   "school": "FGES",
+   "level": "L",
+   "place": "falise",
+   "seats": 220,
+   "rhythm": "Prépa + licence",
+   "pitch": "Une licence et une prépa pour viser HEC, ESCP ou l'EDHEC.",
+   "url": "https://www.fges.fr/formations/prepa-grandes-ecoles-de-commerce/",
+   "p": [
+    [
+     "Prépa 1",
+     "Projet professionnel, culture générale, tests TAGE (logique et français), anglais, LV2."
+    ],
+    [
+     "Prépa 2",
+     "Préparation des concours AST1 : SKEMA, Grenoble EM, KEDGE, NEOMA…"
+    ],
+    [
+     "Prépa 3",
+     "Préparation AST2 : HEC, ESCP, EM Lyon, EDHEC, Audencia, IESEG, avec un semestre à l'étranger."
+    ]
+   ],
+   "j": "Double cursus : prépa + Licence Gestion ou Économie-Finance.",
+   "a": "Vœu distinct sur Parcoursup, dossier et épreuves écrites.",
+   "k": "prépa école de commerce concours hec essec"
+  },
+  {
+   "id": "d2",
+   "name": "Prépa D2 Économie-Gestion",
+   "school": "FGES",
+   "level": "L",
+   "place": "falise",
+   "seats": 40,
+   "rhythm": "Rentrée 2027 · avec Marcq Institution",
+   "pitch": "Une licence et une prépa pour viser l'ENS Paris-Saclay et les magistères, 50 % en anglais.",
+   "url": "https://www.fges.fr/formations/prepa-d2/",
+   "p": [],
+   "j": "",
+   "a": "",
+   "k": ""
+  },
+  {
+   "id": "lieg",
+   "name": "Licence Internationale Économie & Gestion",
+   "school": "FGES",
+   "level": "L",
+   "place": "falise",
+   "seats": 180,
+   "rhythm": "L1-L3 · 100 % en anglais",
+   "pitch": "Une L3 dans l'une des 200 universités partenaires.",
+   "url": "https://www.fges.fr/formations/licence-internationale-deconomie-et-de-gestion/",
+   "p": [
+    [
+     "L1",
+     "Droit comparé, comptabilité, RH, marketing, micro et macroéconomie, stats, maths, TOEIC."
+    ],
+    [
+     "L2",
+     "International economics, business plan, comptabilité anglo-saxonne, comportement organisationnel."
+    ],
+    [
+     "L3",
+     "Une année d'échange dans l'une des 200 universités partenaires."
+    ]
+   ],
+   "j": "Options International Management ou Art & Creativity (Campus Créatif). Double diplôme possible au Brésil ou en Colombie.",
+   "a": "Sur Parcoursup, cours 100 % en anglais.",
+   "k": "anglais international étranger échange art créativité"
+  },
+  {
+   "id": "aese",
+   "name": "Licence Administration Économique, Sociale et Environnementale",
+   "school": "FGES",
+   "level": "L",
+   "place": "falise",
+   "seats": 60,
+   "rhythm": "L1-L3 · avec l'ESSLIL",
+   "pitch": "Économie, gestion et transitions : vers la RSE, l'ESS ou les concours de la fonction publique.",
+   "url": "https://www.fges.fr/formations/licence-administration-economique-sociale-environnementale/",
+   "p": [],
+   "j": "",
+   "a": "",
+   "k": ""
+  },
+  {
+   "id": "cfa",
+   "name": "Licence Comptabilité-Finance-Audit",
+   "school": "ISEA",
+   "level": "L",
+   "place": "falise",
+   "seats": 50,
+   "rhythm": "L1-L3 · L3 en alternance",
+   "pitch": "Les chiffres de l'entreprise, avec 83 % d'intervenants du métier.",
+   "url": "https://www.fges.fr/formations/licence-comptabilite-finance-audit/",
+   "p": [
+    [
+     "L1",
+     "Macro et microéconomie, comptabilité financière, maths financières, droit, fiscalité, Excel. Stage de 4 semaines."
+    ],
+    [
+     "L2",
+     "Contrôle de gestion, comptabilité approfondie, fiscalité, droit des affaires, ERP, Business Game. Stage de 6 semaines."
+    ],
+    [
+     "L3",
+     "En alternance : droit des sociétés, finance d'entreprise, reporting extra-financier, expertise comptable, business intelligence."
+    ]
+   ],
+   "j": "Assistant comptable, auditeur junior, contrôleur de gestion junior. Suite : masters CCA, DGP, CGAO. 97 % de réussite.",
+   "a": "Bac général (maths, SES) ou STMG gestion-finance.",
+   "k": "comptabilité audit chiffres expertise comptable alternance"
+  },
+  {
+   "id": "lpabf",
+   "name": "Licence Pro Assurance-Banque-Finance",
+   "school": "FGES",
+   "level": "LP",
+   "place": "falise",
+   "seats": 40,
+   "rhythm": "1 an · alternance",
+   "pitch": "Une L3 pro en alternance pour devenir conseiller bancaire.",
+   "url": "https://www.fges.fr/formations/licence-professionnelle-assurance-banque-finance/",
+   "p": [
+    [
+     "1 an en alternance",
+     "Analyse économique et financière, droit et patrimoine, banque digitale et vente, posture commerciale, spécialisation Banque+ ou Bancassurance."
+    ]
+   ],
+   "j": "Conseiller clientèle, attaché commercial. Certifications AMF et TOEIC. 93 % de réussite.",
+   "a": "Bac+2 en banque, assurance, commerce, économie, gestion ou droit. Candidature de février à fin mars.",
+   "k": "banque assurance alternance conseiller"
+  },
+  {
+   "id": "info",
+   "name": "Licence Informatique",
+   "school": "EDN",
+   "level": "L",
+   "place": "wenov",
+   "seats": 50,
+   "rhythm": "L1-L3 · L3 en alternance possible",
+   "pitch": "Data, cyber ou réalité virtuelle, et un Projet Gaming dès la L1.",
+   "url": "https://www.fges.fr/formations/licence-sciences-du-numerique/",
+   "p": [
+    [
+     "L1",
+     "Programmation, bases de données, structures de données, web front-end, systèmes, réseaux, et un Projet Gaming sur l'année."
+    ],
+    [
+     "L2",
+     "Programmation objet, algorithmique avancée, cryptologie, back-end, UML, Agile, puis parcours Data, Cyber ou IoT/VR."
+    ],
+    [
+     "L3",
+     "Programmation fonctionnelle, design patterns, cloud, UI/UX, puis machine learning, ethical hacking ou 3D/VR. Alternance possible."
+    ]
+   ],
+   "j": "Masters Cyber, Data & IA ou E-Business. 100 % de réussite en L3.",
+   "a": "Bac général (NSI et maths conseillés). Savoir programmer n'est pas obligatoire.",
+   "k": "informatique code programmation jeu vidéo data cyber réalité virtuelle"
+  },
+  {
+   "id": "spi",
+   "name": "Licence Sciences pour l'Ingénieur",
+   "school": "EDN",
+   "level": "L",
+   "place": "wenov",
+   "seats": 30,
+   "rhythm": "Nouveau 2026 · L1-L3",
+   "pitch": "Robots, objets connectés et systèmes embarqués.",
+   "url": "https://www.fges.fr/formations/licence-informatique-industrielle-objets-connectes-et-robotique/",
+   "p": [
+    [
+     "L1",
+     "C/C++, systèmes numériques et embarqués, circuits électriques, mécanique, réseaux, impression 3D et prototypage."
+    ],
+    [
+     "L2",
+     "Microcontrôleurs, signaux et systèmes, automatique, robotique, Linux et Windows, systèmes industriels."
+    ],
+    [
+     "L3",
+     "IA embarquée, vision par ordinateur, robotique mobile, jumeaux numériques, cybersécurité, projet de fin d'études."
+    ]
+   ],
+   "j": "Systèmes embarqués, automatisme, objets connectés, industrie 4.0.",
+   "a": "NSI, maths, physique-chimie ou sciences de l'ingénieur conseillés.",
+   "k": "robot robotique électronique objets connectés iot ingénieur"
+  },
+  {
+   "id": "ecoop",
+   "name": "Master Écologie Opérationnelle",
+   "school": "FGES",
+   "level": "M",
+   "place": "falise",
+   "seats": 25,
+   "rhythm": "M1 initial · M2 alternance possible",
+   "pitch": "Devenir écologue de terrain : 190 h de cours dehors.",
+   "url": "https://www.fges.fr/formations/master-ecologie-operationnelle/",
+   "p": [
+    [
+     "M1",
+     "Écologie théorique, ornithologie, botanique, herpétologie, ADN environnemental, SIG, droit de l'environnement. Stage de 4 à 6 mois."
+    ],
+    [
+     "M2",
+     "Écologie aquatique, mammalogie, entomologie, phytosociologie, études réglementaires, biodiversité urbaine. Alternance ou stage."
+    ]
+   ],
+   "j": "Ingénieur écologue en bureau d'études, chargé de mission en conservatoire, recherche. Plus de 90 % en emploi à 6 mois.",
+   "a": "L3 Sciences de la Vie ou Biologie.",
+   "k": "écologie nature biodiversité terrain animaux plantes"
+  },
+  {
+   "id": "mdd",
+   "name": "Master Management du Développement Durable",
+   "school": "FGES",
+   "level": "M",
+   "place": "falise",
+   "seats": 30,
+   "rhythm": "M1 stage · M2 alternance",
+   "pitch": "Responsable RSE, chargé de mission climat, consultant.",
+   "url": "https://www.fges.fr/formations/master-management-du-developpement-durable/",
+   "p": [
+    [
+     "M1",
+     "Enjeux bio-géo-chimiques, énergie, politiques climatiques, nouveaux modèles économiques, droit de l'environnement. Stage de 4 mois."
+    ],
+    [
+     "M2",
+     "En alternance : comptabilité carbone, biodiversité, éco-conception, finance durable, ville durable, conduite du changement."
+    ]
+   ],
+   "j": "Responsable RSE, chargé de mission climat, consultant en développement durable.",
+   "a": "Sur Mon Master.",
+   "k": "rse climat environnement développement durable énergie"
+  },
+  {
+   "id": "im",
+   "name": "Master International Management",
+   "school": "FGES",
+   "level": "M",
+   "place": "falise",
+   "seats": 30,
+   "rhythm": "100 % en anglais · M2 alternance",
+   "pitch": "Le management à l'international, avec des doubles diplômes.",
+   "url": "https://www.fges.fr/formations/master-international-management/",
+   "p": [
+    [
+     "M1",
+     "Comptabilité de gestion, corporate finance, entrepreneuriat social, marketing international, stratégie, communication interculturelle, business game."
+    ],
+    [
+     "M2",
+     "En alternance : achats internationaux, trade financing, négociation, RH internationales, business analytics, logistique et douane."
+    ]
+   ],
+   "j": "Doubles diplômes : Juniata (États-Unis), Liverpool Hope, Cattolica, ESAN, Bamberg.",
+   "a": "TOEIC supérieur à 750. Cours 100 % en anglais.",
+   "k": "international anglais management export"
+  },
+  {
+   "id": "mrc",
+   "name": "Master Marketing & Responsible Cocreation",
+   "school": "FGES",
+   "level": "M",
+   "place": "falise",
+   "seats": 25,
+   "rhythm": "100 % en anglais · M2 alternance",
+   "pitch": "Un marketing éthique, construit avec les clients.",
+   "url": "https://www.fges.fr/formations/master-marketing-and-responsible-cocreation/",
+   "p": [
+    [
+     "M1",
+     "Stratégie marketing, brand management, customer value, marketing éthique, supply chain durable, innovation."
+    ],
+    [
+     "M2",
+     "Business models, comportement du consommateur, community management, web analytics, CRM, RSE."
+    ]
+   ],
+   "j": "Brand manager, product manager, key account manager, customer success manager.",
+   "a": "Cours 100 % en anglais.",
+   "k": "marketing marque communication anglais"
+  },
+  {
+   "id": "cca",
+   "name": "Master Comptabilité, Contrôle et Audit",
+   "school": "ISEA",
+   "level": "M",
+   "place": "falise",
+   "seats": 30,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "La voie vers l'expertise comptable. 93 % en emploi à 6 mois.",
+   "url": "https://www.fges.fr/formations/master-comptabilite-controle-audit/",
+   "p": [
+    [
+     "M1",
+     "Fiscalité des groupes, droit des contrats, consolidation, audit légal, normes IFRS, commissariat aux comptes."
+    ],
+    [
+     "M2",
+     "Transmission et évaluation d'entreprises, entreprises en difficulté, ingénierie financière, audit de durabilité, BI, mémoire."
+    ]
+   ],
+   "j": "La voie vers l'expertise comptable (DEC) : équivalence du DCG, dispense de 5 UE du DSCG. 93 % en emploi à 6 mois.",
+   "a": "TOEIC supérieur à 620 en M1.",
+   "k": "expert-comptable audit comptabilité alternance big four"
+  },
+  {
+   "id": "dgp",
+   "name": "Master Droit & Gestion du Patrimoine",
+   "school": "ISEA",
+   "level": "M",
+   "place": "falise",
+   "seats": 30,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "Conseiller en gestion de patrimoine, banquier privé.",
+   "url": "https://www.fges.fr/formations/master-droit-gestion-du-patrimoine/",
+   "p": [
+    [
+     "M1",
+     "Droit de la famille, contrats, droit bancaire, calculs financiers, assurance vie, successions, marchés."
+    ],
+    [
+     "M2",
+     "Droit des sociétés, immobilier et SCI, marchés actions et dérivés, transmission d'entreprise, bilan patrimonial, allocation d'actifs."
+    ]
+   ],
+   "j": "Conseiller en gestion de patrimoine, banquier privé, gestionnaire de clientèle privée. Préparation AMF.",
+   "a": "TOEIC supérieur à 620 en M1.",
+   "k": "patrimoine droit banque privée immobilier alternance"
+  },
+  {
+   "id": "cgao",
+   "name": "Master Contrôle de Gestion & Audit Organisationnel",
+   "school": "ISEA",
+   "level": "M",
+   "place": "falise",
+   "seats": 30,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "Contrôle de gestion, SAP et Power BI. 100 % en emploi.",
+   "url": "https://www.fges.fr/formations/master-controle-de-gestion-et-audit-organisationnel/",
+   "p": [
+    [
+     "M1",
+     "ERP SAP, systèmes d'information, analyse financière, contrôle de gestion, audit des SI, SQL, IFRS, Power BI."
+    ],
+    [
+     "M2",
+     "Stratégie des SI, données ERP, contrôle de gestion environnemental, IA appliquée, contrôle interne, RPA, audit organisationnel."
+    ]
+   ],
+   "j": "Contrôleur de gestion, auditeur interne, consultant BI, auditeur IT. 100 % en emploi à 6 mois.",
+   "a": "Appétence pour les systèmes d'information exigée.",
+   "k": "contrôle de gestion audit sap power bi data alternance"
+  },
+  {
+   "id": "mre",
+   "name": "Master Management des Risques de l'Entreprise",
+   "school": "FGES",
+   "level": "M",
+   "place": "falise",
+   "seats": 60,
+   "rhythm": "Nouveau 2026 · alternance ou initial",
+   "pitch": "Risk manager, analyste crédit, contrôleur interne.",
+   "url": "https://www.fges.fr/formations/master-management-des-risques-de-lentreprise/",
+   "p": [],
+   "j": "",
+   "a": "",
+   "k": ""
+  },
+  {
+   "id": "me",
+   "name": "Master Management des Entreprises",
+   "school": "FGES",
+   "level": "M",
+   "place": "wenov",
+   "seats": 30,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "Piloter une business unit et conduire le changement.",
+   "url": "https://www.fges.fr/formations/master-management-des-entreprises/",
+   "p": [
+    [
+     "M1",
+     "Finance d'entreprise, contrôle de gestion, marketing stratégique, supply chain, jeu d'entreprise, RH, stratégie."
+    ],
+    [
+     "M2",
+     "Commerce digital, innovation, gestion de marques, leadership, création d'entreprise ou gestion de projet, conduite du changement."
+    ]
+   ],
+   "j": "Chef de secteur, acheteur, product owner, contrôleur de gestion, RAF.",
+   "a": "Alternance sur 2 ans : lundi-mercredi en entreprise, jeudi-vendredi en cours.",
+   "k": "management entreprise alternance business unit"
+  },
+  {
+   "id": "frd",
+   "name": "Master Finance Responsable & Durable",
+   "school": "FGES",
+   "level": "M",
+   "place": "wenov",
+   "seats": 25,
+   "rhythm": "M1 stage · M2 alternance",
+   "pitch": "Finance de marché et ESG, avec une préparation au CFA.",
+   "url": "https://www.fges.fr/formations/master-finance-responsable-durable/",
+   "p": [
+    [
+     "M1",
+     "Finance de marché, risk management, économétrie, investissement ESG, Excel et SQL, Python et VBA, dérivés."
+    ],
+    [
+     "M2",
+     "Analyse ESG, crypto-actifs, gestion de portefeuille, valorisation, fusions-acquisitions, private equity, finance durable."
+    ]
+   ],
+   "j": "Analyste financier et extra-financier, gestionnaire d'actifs, DAF, conseiller ESG. Préparation BMC, AMF et CFA Level I.",
+   "a": "Sur Mon Master.",
+   "k": "finance esg bourse crypto cfa durable"
+  },
+  {
+   "id": "mbif",
+   "name": "Master Management des Banques et Institutions Financières",
+   "school": "FGES",
+   "level": "M",
+   "place": "wenov",
+   "seats": 30,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "Chargé d'affaires, conseiller patrimonial, directeur d'agence.",
+   "url": "https://www.fges.fr/formations/master-management-des-banques-et-institutions-financieres/",
+   "p": [
+    [
+     "M1",
+     "Produits d'épargne, économie bancaire, stratégie et droit bancaire, financement des professionnels, fiscalité, assurance."
+    ],
+    [
+     "M2",
+     "Analyse financière, risque PME, stratégies patrimoniales, contrôle de gestion bancaire, immobilier, LBO, transmission."
+    ]
+   ],
+   "j": "Chargé d'affaires, conseiller patrimonial, directeur d'agence. 88 % en emploi à 6 mois.",
+   "a": "Dossier, QCM économie-finance et entretien.",
+   "k": "banque finance alternance conseiller agence"
+  },
+  {
+   "id": "iasi",
+   "name": "Master Informatique Appliquée et Systèmes Intelligents",
+   "school": "EDN",
+   "level": "M",
+   "place": "wenov",
+   "seats": 30,
+   "rhythm": "Nouveau 2026 · alternance 2 ans",
+   "pitch": "Full stack, cloud et IA : l'ingénieur logiciel complet.",
+   "url": "https://www.fges.fr/formations/master-informatique-appliquee-et-systemes-intelligents/",
+   "p": [
+    [
+     "Sur 2 ans",
+     "Algorithmique, systèmes, développement web front et back, microservices, data et IA, cloud, DevSecOps, deep learning, mobile, systèmes distribués."
+    ]
+   ],
+   "j": "Ingénieur full stack, architecte, ingénieur IA, DevOps, ingénieur cloud.",
+   "a": "Bac+3 en informatique, maths ou sciences de l'ingénieur.",
+   "k": "développeur logiciel full stack cloud ia alternance"
+  },
+  {
+   "id": "dia",
+   "name": "Master Data & Intelligence Artificielle",
+   "school": "EDN",
+   "level": "M",
+   "place": "wenov",
+   "seats": 30,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "Machine learning, deep learning et IA agentique.",
+   "url": "https://www.fges.fr/formations/master-data-intelligence-artificielle/",
+   "p": [
+    [
+     "M1",
+     "Python, Agile, dataviz, data science, Linux, bases de données, machine learning, théorie des graphes, NLP."
+    ],
+    [
+     "M2",
+     "Deep learning, Big Data, sécurité des données, séries temporelles, apprentissage par renforcement, IA agentique, cloud."
+    ]
+   ],
+   "j": "Data analyst, ingénieur machine learning, data scientist, ingénieur Big Data.",
+   "a": "Pas besoin de savoir programmer en entrée.",
+   "k": "intelligence artificielle ia data science machine learning alternance"
+  },
+  {
+   "id": "cyber",
+   "name": "Master Cyber",
+   "school": "EDN",
+   "level": "M",
+   "place": "wenov",
+   "seats": 30,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "Pentest, forensic et développement sécurisé.",
+   "url": "https://www.fges.fr/formations/master-cyber/",
+   "p": [
+    [
+     "M1",
+     "Réseaux, cryptographie, Java EE, React, IA appliquée à la cyber, tests d'intrusion, OSINT, développement mobile sécurisé."
+    ],
+    [
+     "M2",
+     "Analyse de vulnérabilités, ingénierie sociale, sécurité cloud, forensic, analyse de malware, gestion des identités, DevSecOps."
+    ]
+   ],
+   "j": "Pentester, RSSI, analyste sécurité, développeur sécurité applicative. Certification Stormshield. 82 % en emploi à 6 mois.",
+   "a": "Admission prioritaire depuis la Licence Informatique.",
+   "k": "cybersécurité hacking sécurité pentest alternance"
+  },
+  {
+   "id": "jn",
+   "name": "Master Jumeaux Numériques",
+   "school": "EDN",
+   "level": "M",
+   "place": "wenov",
+   "seats": 20,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "Simulation, 3D et IoT, avec la Gendarmerie nationale.",
+   "url": "https://www.fges.fr/formations/master-jumeaux-numeriques/",
+   "p": [
+    [
+     "Thèmes",
+     "Modélisation et simulation, IoT, environnements VR/MR/XR, process mining, BIM et SIG, cybersécurité des systèmes connectés, imagerie 3D, vision artificielle."
+    ]
+   ],
+   "j": "Ingénieur jumeaux numériques, développeur d'environnements immersifs, ingénieur vision 3D, ingénieur IoT. Avec la Gendarmerie nationale.",
+   "a": "Sur Mon Master. 75 % de travaux pratiques.",
+   "k": "3d réalité virtuelle simulation iot jumeaux numériques"
+  },
+  {
+   "id": "dmb",
+   "name": "Master Data Management in Biosciences",
+   "school": "EDN",
+   "level": "M",
+   "place": "wenov",
+   "seats": 20,
+   "rhythm": "100 % en anglais · alternance",
+   "pitch": "La data science au service de la santé.",
+   "url": "https://www.fges.fr/formations/master-data-management-in-biosciences/",
+   "p": [
+    [
+     "M1",
+     "Biologie des maladies, biostatistiques, bio-informatique, bases de données, biotechnologies, programmation objet, IA et machine learning."
+    ],
+    [
+     "M2",
+     "Essais cliniques, protection des données, épidémiologie, data mining, Big Data."
+    ]
+   ],
+   "j": "Biostatisticien, bio-informaticien, data scientist, coordinateur d'essais cliniques.",
+   "a": "Cours 100 % en anglais.",
+   "k": "santé biologie data science bio-informatique anglais"
+  },
+  {
+   "id": "ebmd",
+   "name": "Master E-Business & Marketing Digital",
+   "school": "EDN",
+   "level": "M",
+   "place": "wenov",
+   "seats": 25,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "UX, SEO, e-commerce et croissance.",
+   "url": "https://www.fges.fr/formations/master-e-business-et-marketing-digital/",
+   "p": [
+    [
+     "M1",
+     "UX design, UI et accessibilité, e-business, création de sites, SEO, design thinking, marketplaces, CRM, web analytics."
+    ],
+    [
+     "M2",
+     "Acquisition et croissance, stratégie digitale, Big Data, marketing mobile, performance de site, négociation."
+    ]
+   ],
+   "j": "Chef de projet e-commerce, UX/UI designer, consultant SEO/SEA, trafic manager, responsable CRM.",
+   "a": "Alternance : 1 semaine de cours, 3 semaines en entreprise.",
+   "k": "marketing digital ux ui seo e-commerce web"
+  },
+  {
+   "id": "mtn",
+   "name": "Master Management & Transformation Numérique",
+   "school": "EDN",
+   "level": "M",
+   "place": "wenov",
+   "seats": 20,
+   "rhythm": "Alternance 2 ans",
+   "pitch": "Conduire la transformation digitale des entreprises.",
+   "url": "https://www.fges.fr/formations/master-management-transformation-numerique/",
+   "p": [
+    [
+     "M1",
+     "Management 360°, financial management, gestion de projet, data analysis, SI et ERP, Power BI, digital strategy."
+    ],
+    [
+     "M2",
+     "Innovation, Big Data et BI, Python, API, IA, blockchain, industrie 4.0, cybersécurité, projet de transformation."
+    ]
+   ],
+   "j": "Consultant en transformation digitale, digital project manager, business analyst. 100 % en emploi.",
+   "a": "Alternance : 1 semaine de cours, 3 semaines en entreprise.",
+   "k": "transformation digitale numérique conseil management"
+  },
+  {
+   "id": "duia",
+   "name": "DU IA au service des entreprises",
+   "school": "EDN",
+   "level": "DU",
+   "place": "wenov",
+   "seats": 0,
+   "rhythm": "10 vendredis · 2 490 €",
+   "pitch": "De l'histoire de l'IA à l'IA générative.",
+   "url": "https://www.fges.fr/formations/du-lia-au-service-des-entreprises/",
+   "p": [
+    [
+     "Programme",
+     "Histoire de l'IA, apprentissages supervisés, NLP, IA générative, éthique, droit et cybersécurité, en 10 vendredis."
+    ]
+   ],
+   "j": "Pour les professionnels qui veulent intégrer l'IA dans leur entreprise.",
+   "a": "CV et lettre de motivation par e-mail. Non éligible au CPF.",
+   "k": "intelligence artificielle ia formation continue"
+  },
+  {
+   "id": "duric",
+   "name": "DU Renseignement & Investigation Cyber",
+   "school": "EDN",
+   "level": "DU",
+   "place": "wenov",
+   "seats": 0,
+   "rhythm": "102 h · 3 950 €",
+   "pitch": "Avec le Campus Cyber.",
+   "url": "https://www.fges.fr/formations/du-renseignement-investigation-cyber/",
+   "p": [
+    [
+     "Programme",
+     "78 h de présentiel et 24 h de projet, en 3 certificats, avec le Campus Cyber."
+    ]
+   ],
+   "j": "Renseignement et investigation numérique.",
+   "a": "CV et lettre de motivation par e-mail.",
+   "k": "cyber renseignement osint investigation"
+  },
+  {
+   "id": "ducse",
+   "name": "DU Cybersécurité en Entreprise",
+   "school": "EDN",
+   "level": "DU",
+   "place": "wenov",
+   "seats": 0,
+   "rhythm": "12 journées · 3 200 €",
+   "pitch": "Gouvernance, risques, conformité, sans profil technique.",
+   "url": "https://www.fges.fr/formations/du-cybersecurite-en-entreprise-gouvernance-risques-et-conformite/",
+   "p": [
+    [
+     "Programme",
+     "Gouvernance, risques et conformité en 12 journées, une par semaine. Aucun profil technique requis."
+    ]
+   ],
+   "j": "Piloter la cybersécurité de son organisation.",
+   "a": "CV et lettre de motivation par e-mail.",
+   "k": "cybersécurité gouvernance conformité rgpd"
+  },
+  {
+   "id": "ducc",
+   "name": "DU Cybercriminalité",
+   "school": "EDN",
+   "level": "DU",
+   "place": "wenov",
+   "seats": 0,
+   "rhythm": "170 h hybride · 3 900 €",
+   "pitch": "Pour officiers et juristes : investigation et informatique légale.",
+   "url": "https://www.fges.fr/formations/du-cybercriminalite/",
+   "p": [
+    [
+     "Programme",
+     "130 h hybrides et 40 h de projet en 6 modules : droit du numérique, sécurité des SI, investigation et informatique légale."
+    ]
+   ],
+   "j": "Pour officiers et juristes.",
+   "a": "CV et lettre de motivation par e-mail.",
+   "k": "cybercriminalité droit police gendarmerie"
+  },
+  {
+   "id": "duiacg",
+   "name": "DU IA & Numérique au service du Contrôle de Gestion",
+   "school": "ISEA",
+   "level": "DU",
+   "place": "falise",
+   "seats": 0,
+   "rhythm": "125 h · 2 490 €",
+   "pitch": "Le contrôle de gestion augmenté par l'IA.",
+   "url": "https://www.fges.fr/formations/du-ia-et-numerique-au-service-du-controle-de-gestion/",
+   "p": [
+    [
+     "Programme",
+     "125 h : 2 certificats et un projet, le vendredi après-midi."
+    ]
+   ],
+   "j": "Le contrôle de gestion augmenté par l'IA et le numérique.",
+   "a": "CV et lettre de motivation par e-mail.",
+   "k": "contrôle de gestion ia finance"
+  },
+  {
+   "id": "dusp",
+   "name": "DU Stratégies patrimoniales",
+   "school": "ISEA",
+   "level": "DU",
+   "place": "falise",
+   "seats": 0,
+   "rhythm": "125,5 h · 4 900 € HT",
+   "pitch": "Pour experts-comptables, avocats et notaires.",
+   "url": "https://www.fges.fr/formations/du-strategies-patrimoniales/",
+   "p": [
+    [
+     "Programme",
+     "125,5 h en 5 modules : droit patrimonial, fiscalité, démembrement, assurance-vie, patrimoine international. Avec l'Ordre des experts-comptables."
+    ]
+   ],
+   "j": "Pour experts-comptables, avocats et notaires.",
+   "a": "CV et lettre de motivation par e-mail.",
+   "k": "patrimoine fiscalité notaire avocat"
+  },
+  {
+   "id": "duhm",
+   "name": "Parcours Humanités & Management",
+   "school": "FGES",
+   "level": "DU",
+   "place": "ha",
+   "seats": 0,
+   "rhythm": "Sur mesure · sur devis",
+   "pitch": "Conférences et ateliers d'éthique pour les équipes.",
+   "url": "https://www.fges.fr/formations/du-humanite-management/",
+   "p": [
+    [
+     "Format",
+     "Modules sur mesure : conférences, ateliers, études de cas éthiques, analyse de pratiques."
+    ]
+   ],
+   "j": "Pour les équipes et les managers.",
+   "a": "Sur devis, à la demande.",
+   "k": "éthique management humanités"
+  }
+ ],
+ "lieux": [
+  {
+   "id": "ha",
+   "zone": "batiment",
+   "icon": "🏛️",
+   "name": "Hôtel Académique",
+   "kicker": "60 boulevard Vauban",
+   "text": "Construit de 1879 à 1881, c'est le cœur historique de l'Université Catholique de Lille : 125 m de façade néogothique, des tourelles, des pinacles et la chapelle Saint-Joseph.",
+   "facts": [
+    "1881",
+    "Néogothique",
+    "Siège de l'Université"
+   ],
+   "links": [
+    {
+     "label": "Histoire et patrimoine de l'Université",
+     "url": "https://www.univ-catholille.fr/histoire-et-patrimoine/"
+    }
+   ]
+  },
+  {
+   "id": "falise",
+   "zone": "batiment",
+   "icon": "🧱",
+   "name": "Bâtiment Michel Falise",
+   "kicker": "13 rue de Toul · campus Vauban",
+   "text": "La FGES s'y est installée en juin 2024 : 10 000 m², 30 salles et 15 amphis autour d'un grand atrium vitré. C'est ici que vivent les licences FGES et toutes les formations de l'ISEA.",
+   "facts": [
+    "10 000 m²",
+    "30 salles · 15 amphis",
+    "FGES & ISEA"
+   ],
+   "links": [
+    {
+     "label": "Le campus Vauban de la FGES",
+     "url": "https://www.fges.fr/campus-vauban/"
+    }
+   ]
+  },
+  {
+   "id": "wenov",
+   "zone": "batiment",
+   "icon": "💡",
+   "name": "Campus Wenov",
+   "kicker": "Euratechnologies · 177 av. Clémentine Deman",
+   "text": "Le campus de l'École du Numérique, au cœur d'Euratechnologies, à 2 km de Vauban : informatique, data, cyber et réalité virtuelle. Un ensemble de 23 000 m² inauguré en 2022 (architectes Lalou+Lebec), avec le Campus Cyber Hauts-de-France, des start-up et une résidence étudiante. Plusieurs masters FGES en alternance y ont aussi leurs cours.",
+   "facts": [
+    "École du Numérique",
+    "Euratechnologies",
+    "Masters en alternance"
+   ],
+   "links": [
+    {
+     "label": "L'École du Numérique",
+     "url": "https://www.fges.fr/cursus-universitaire/licence-sts/ecole-du-numerique/"
+    },
+    {
+     "label": "Le campus Wenov",
+     "url": "https://lidd.univ-catholille.fr/campus/le-campus-wenov/"
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "zone": "eura",
+   "icon": "🛡️",
+   "name": "Campus Cyber Hauts-de-France",
+   "kicker": "Dans le bâtiment Wenov",
+   "text": "Le Campus Cyber Hauts-de-France Lille Métropole est installé dans Wenov, à quelques mètres des salles de l'École du Numérique. Entreprises, experts et formations de la cybersécurité y travaillent côte à côte : c'est avec lui qu'est conçu le DU Renseignement & Investigation Cyber.",
+   "facts": [
+    "Cybersécurité",
+    "Dans Wenov",
+    "Master Cyber · DU"
+   ],
+   "links": [
+    {
+     "label": "Euratechnologies",
+     "url": "https://euratechnologies.com/"
+    }
+   ]
+  },
+  {
+   "id": "blan",
+   "zone": "eura",
+   "icon": "🏭",
+   "name": "Le Blan-Lafont",
+   "kicker": "Siège d'Euratechnologies · Bois-Blancs",
+   "text": "Une filature de coton construite en 1896, qui a employé jusqu'à 2 500 ouvriers. Réhabilitée sur 20 000 m², elle accueille depuis 2009 Euratechnologies, l'un des plus grands pôles d'innovation numérique d'Europe : incubateur, accélérateur, start-up et grands groupes, à deux pas de tes cours.",
+   "facts": [
+    "Filature de 1896",
+    "20 000 m² réhabilités",
+    "Euratechnologies depuis 2009"
+   ],
+   "links": [
+    {
+     "label": "Euratechnologies",
+     "url": "https://euratechnologies.com/"
+    }
+   ]
+  },
+  {
+   "id": "hiptown",
+   "zone": "eura",
+   "icon": "☕",
+   "name": "Coworking et café Hiptown",
+   "kicker": "Rez-de-chaussée de Wenov",
+   "text": "Au pied des salles de cours, Wenov accueille des espaces de coworking et de bureaux Hiptown, des start-up et un café : on y croise des étudiants, des développeurs et des entrepreneurs, autour d'un patio planté.",
+   "facts": [
+    "Coworking",
+    "Start-up",
+    "Patio planté"
+   ],
+   "links": []
+  },
+  {
+   "id": "factory",
+   "zone": "eura",
+   "icon": "🛏️",
+   "name": "Student Factory",
+   "kicker": "Résidence étudiante · îlot Wenov",
+   "text": "Une résidence étudiante de 206 logements, livrée en 2021 au cœur de l'îlot Wenov : on y descend en chaussons pour aller en cours, ou presque.",
+   "facts": [
+    "206 logements",
+    "Livrée en 2021",
+    "Au pied de Wenov"
+   ],
+   "links": []
+  },
+  {
+   "id": "metro",
+   "zone": "eura",
+   "icon": "🚇",
+   "name": "Métro Canteleu – Euratechnologies",
+   "kicker": "Ligne 2 du métro de Lille",
+   "text": "La station de la ligne 2 est à quelques minutes à pied de Wenov. Deux stations plus loin, Port de Lille ; trois stations plus loin, Cormontaigne : les deux stations du campus Vauban. Les deux campus sont sur la même ligne.",
+   "facts": [
+    "Ligne 2",
+    "Port de Lille · 2 stations",
+    "Cormontaigne · 3 stations"
+   ],
+   "links": []
+  },
+  {
+   "id": "frenchtech",
+   "zone": "eura",
+   "icon": "🚀",
+   "name": "La French Tech Lille",
+   "kicker": "Pôle Euratechnologies",
+   "text": "Autour de Wenov, les immeubles de bureaux du pôle accueillent start-up, scale-up et équipes numériques de grands groupes : autant d'entreprises où décrocher un stage ou une alternance sans changer de quartier.",
+   "facts": [
+    "Start-up et scale-up",
+    "Stages et alternances",
+    "À 2 minutes de Wenov"
+   ],
+   "links": []
+  },
+  {
+   "id": "pionnieres",
+   "zone": "eura",
+   "icon": "👩‍💻",
+   "name": "Les squares des pionnières",
+   "kicker": "Square Ada Lovelace, square Katherine Johnson, jardin Hedy Lamarr",
+   "text": "Les jardins du quartier portent les noms de pionnières du numérique : Ada Lovelace, autrice du premier programme informatique (1843) ; Katherine Johnson, qui calculait les trajectoires des missions de la NASA ; Hedy Lamarr, dont l'invention a inspiré le Wi-Fi et le Bluetooth.",
+   "facts": [
+    "Ada Lovelace",
+    "Katherine Johnson",
+    "Hedy Lamarr"
+   ],
+   "links": []
+  },
+  {
+   "id": "berges",
+   "zone": "eura",
+   "icon": "🌊",
+   "name": "Les berges de la Deûle",
+   "kicker": "Jardin Le Blan-Lafont",
+   "text": "Le quartier est bordé par la Deûle : quais piétons, jardin Le Blan-Lafont et pistes cyclables le long de l'eau. Le bon endroit pour une pause entre deux cours, ou pour rejoindre Vauban à vélo en longeant la rivière.",
+   "facts": [
+    "Bord de Deûle",
+    "Jardin Le Blan-Lafont",
+    "Pistes cyclables"
+   ],
+   "links": []
+  },
+  {
+   "id": "cormontaigne",
+   "zone": "vauban",
+   "icon": "🚇",
+   "name": "Métro Cormontaigne",
+   "kicker": "Ligne 2 · place Cormontaigne, rue de Turenne",
+   "text": "Une des deux stations de métro du campus Vauban, à environ 800 m de l'Hôtel Académique. Trois stations de ligne 2 plus loin, Canteleu – Euratechnologies te dépose au pied de Wenov, le campus de l'École du Numérique.",
+   "facts": [
+    "Ligne 2",
+    "3 stations jusqu'à Wenov",
+    "Place Cormontaigne"
+   ],
+   "links": []
+  },
+  {
+   "id": "portdelille",
+   "zone": "vauban",
+   "icon": "🚇",
+   "name": "Métro Port de Lille",
+   "kicker": "Ligne 2 · rue de Turenne",
+   "text": "L'autre station de métro du campus Vauban, elle aussi à environ 800 m de l'Hôtel Académique. Deux stations de ligne 2 suffisent pour rejoindre Canteleu – Euratechnologies et Wenov.",
+   "facts": [
+    "Ligne 2",
+    "2 stations jusqu'à Wenov",
+    "Rue de Turenne"
+   ],
+   "links": []
+  },
+  {
+   "id": "chapelle",
+   "zone": "vauban",
+   "icon": "⛪",
+   "name": "Chapelle universitaire",
+   "kicker": "Hôtel Académique · aile sud",
+   "text": "Construite dans les années 1920 dans un style néogothique d'influence anglo-saxonne, unique en France. Restaurée en 2020 : voûtes blanches et dorées, vitraux remis en lumière. Concerts, conférences et célébrations s'y tiennent toute l'année.",
+   "facts": [
+    "Années 1920",
+    "Restaurée en 2020",
+    "Vitraux"
+   ],
+   "links": []
+  },
+  {
+   "id": "rizomm",
+   "zone": "vauban",
+   "icon": "☀️",
+   "name": "Bâtiment Rizomm",
+   "kicker": "41 rue du Port · FGES",
+   "text": "Un bâtiment « intelligent » de 6 500 m², rénové de 2016 à 2018 : ses panneaux solaires produisent environ 73 % de son électricité. Il accueille des masters de la FGES et une terrasse expérimentale dédiée à la transition énergétique.",
+   "facts": [
+    "6 500 m²",
+    "73 % d'électricité solaire",
+    "Masters FGES"
+   ],
+   "links": [
+    {
+     "label": "Le campus Vauban de la FGES",
+     "url": "https://www.fges.fr/campus-vauban/"
+    }
+   ]
+  },
+  {
+   "id": "bu",
+   "zone": "vauban",
+   "icon": "📚",
+   "name": "BU Vauban",
+   "kicker": "Bâtiment Robert Schuman · rue du Port",
+   "text": "La bibliothèque universitaire du campus : environ 300 000 ouvrages, 3 300 revues imprimées et 338 places pour travailler au calme.",
+   "facts": [
+    "338 places",
+    "300 000 ouvrages",
+    "Lun-ven 8 h 30-20 h · sam 8 h 30-17 h"
+   ],
+   "links": [
+    {
+     "label": "Portail des bibliothèques",
+     "url": "https://bibliotheque.univ-catholille.fr/"
+    }
+   ]
+  },
+  {
+   "id": "resto",
+   "zone": "vauban",
+   "icon": "🍽️",
+   "name": "Restaurant universitaire",
+   "kicker": "All Resto · boulevard Vauban",
+   "text": "Le resto U du campus, géré par All. Avec ses selfs, cafétérias, sandwicheries et points click & collect, All sert environ 3 500 repas par jour.",
+   "facts": [
+    "3 500 repas par jour",
+    "Selfs & cafétérias",
+    "Click & collect"
+   ],
+   "links": [
+    {
+     "label": "All Resto : points de vente et services",
+     "url": "https://all-lacatho.fr/fr/restauration"
+    }
+   ]
+  },
+  {
+   "id": "all",
+   "zone": "vauban",
+   "icon": "🏠",
+   "name": "All · services étudiants",
+   "kicker": "Logement · restauration · sport · santé",
+   "text": "Depuis 1930, All accompagne la vie étudiante de l'Université : près de 1 480 chambres en résidences, le centre de santé universitaire (13 500 consultations par an), le sport et la solidarité.",
+   "facts": [
+    "Depuis 1930",
+    "1 480 chambres",
+    "Centre de santé"
+   ],
+   "links": [
+    {
+     "label": "Le site d'All",
+     "url": "https://www.all-lacatho.fr/fr"
+    },
+    {
+     "label": "Logement",
+     "url": "https://all-lacatho.fr/fr/logement"
+    },
+    {
+     "label": "Restauration",
+     "url": "https://all-lacatho.fr/fr/restauration"
+    },
+    {
+     "label": "Santé (CPSU)",
+     "url": "https://all-lacatho.fr/fr/sante"
+    },
+    {
+     "label": "Sport",
+     "url": "https://all-lacatho.fr/fr/sport"
+    }
+   ]
+  },
+  {
+   "id": "maison",
+   "zone": "vauban",
+   "icon": "🎭",
+   "name": "Maison de l'étudiant",
+   "kicker": "Boulevard Vauban",
+   "text": "Le QG de la vie associative : la plupart des plus de 300 associations étudiantes de l'Université y sont rattachées (chorale, orchestres, théâtre, clubs de sport…), avec la Fédération des étudiants.",
+   "facts": [
+    "300+ associations",
+    "Fédé des étudiants",
+    "Théâtre, musique, sport"
+   ],
+   "links": [
+    {
+     "label": "Les associations étudiantes",
+     "url": "https://www.univ-catholille.fr/en/student-associations/"
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "zone": "vauban",
+   "icon": "🏀",
+   "name": "Salle omnisports Norbert Segard",
+   "kicker": "Sport sur le campus",
+   "text": "La salle omnisports du campus. All Sport propose aussi un espace cardio et musculation et plus de 24 cours collectifs par semaine.",
+   "facts": [
+    "24 cours par semaine",
+    "Cardio & muscu",
+    "Clubs étudiants"
+   ],
+   "links": [
+    {
+     "label": "All Sport : salle et cours",
+     "url": "https://all-lacatho.fr/fr/sport"
+    }
+   ]
+  },
+  {
+   "id": "residence",
+   "zone": "vauban",
+   "icon": "🛏️",
+   "name": "Résidences étudiantes",
+   "kicker": "All logement",
+   "text": "Une vingtaine de résidences au cœur du campus Vauban et dans la métropole, de la chambre au studio, de 350 à 750 € par mois tout compris (laverie, petit-déjeuner, service technique).",
+   "facts": [
+    "350 à 750 € / mois",
+    "Au cœur du campus",
+    "Chambres & studios"
+   ],
+   "links": [
+    {
+     "label": "Trouver une résidence All",
+     "url": "https://all-lacatho.fr/fr/logement/rechercher"
+    },
+    {
+     "label": "Le logement étudiant All",
+     "url": "https://all-lacatho.fr/fr/logement"
+    }
+   ]
+  },
+  {
+   "id": "jardin",
+   "zone": "vauban",
+   "icon": "🌿",
+   "name": "Jardin botanique Nicolas Boulay",
+   "kicker": "Rue du Port",
+   "text": "Le jardin botanique de l'Université, en plein cœur du campus : un vrai poumon vert entre deux cours, pour réviser au soleil.",
+   "facts": [
+    "Jardin botanique",
+    "En plein campus"
+   ],
+   "links": []
+  },
+  {
+   "id": "rameau",
+   "zone": "vauban",
+   "icon": "🌱",
+   "name": "Palais Rameau",
+   "kicker": "Junia · agriculture urbaine",
+   "text": "Palais horticole du XIXe siècle restauré par Junia et rouvert en février 2025 : un lieu d'enseignement et de recherche sur l'agriculture et l'alimentation de demain, entouré d'un parc pédagogique de 6 000 m².",
+   "facts": [
+    "Rouvert en 2025",
+    "Parc de 6 000 m²",
+    "Agriculture urbaine"
+   ],
+   "links": [
+    {
+     "label": "Le Palais Rameau (Junia)",
+     "url": "https://www.junia.com/fr/junia/palais-rameau/"
+    }
+   ]
+  },
+  {
+   "id": "citadelle",
+   "zone": "vauban",
+   "icon": "🏰",
+   "name": "Citadelle de Lille",
+   "kicker": "À deux pas du campus",
+   "text": "La « reine des citadelles », bâtie par Vauban au XVIIe siècle et entourée du Bois de Boulogne et du Jardin Vauban : le grand parc des joggings et des pique-niques entre deux cours. On y entre par la Porte Royale (1670), ornée du soleil de Louis XIV.",
+   "facts": [
+    "Vauban, XVIIe siècle",
+    "Porte Royale (1670)",
+    "Bois de Boulogne"
+   ],
+   "links": [
+    {
+     "label": "La Citadelle de Lille",
+     "url": "https://fr.wikipedia.org/wiki/Citadelle_de_Lille"
+    }
+   ]
+  }
+ ],
+ "jeux": [
+  {
+   "id": "clinique",
+   "fid": "veto",
+   "icon": "🐄",
+   "where": "Bâtiment Michel Falise",
+   "title": "Le troupeau du Riez",
+   "hook": "Des génisses maigrissent sans raison. Examine-les et trouve le vrai coupable.",
+   "pitch": "Les génisses d'une ferme flamande maigrissent, et l'éleveur accuse l'aliment. Vétérinaire rural·e, passe le ruban et le thermomètre, compare les deux prés, centrifuge le sang, traque les œufs du parasite au microscope, carotte le sol du marais… puis règle le doseur et signe l'ordonnance.",
+   "dur": "7 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "jourj",
+   "fid": "cupge",
+   "icon": "📝",
+   "where": "Bâtiment Michel Falise",
+   "title": "La note de 8 h",
+   "hook": "Il est 21 h 47 : une marque perd ses clients et attend ta recommandation pour 8 h.",
+   "pitch": "21 h 47 : Pavé, marque lilloise de baskets, perd ses clients, et sa PDG veut une recommandation pour 8 h. Surligne les avis, démasque le chiffre qui ment, écarte le sondage biaisé, lis le rapport anglais, bâtis ton plan… puis défends ta note devant la direction, preuve en main.",
+   "dur": "7 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "moniac",
+   "fid": "d2",
+   "icon": "📉",
+   "where": "Bâtiment Michel Falise",
+   "title": "Faut-il monter les taux ?",
+   "hook": "L'inflation bondit à 4,2 % et le Conseil vote jeudi. À toi de le convaincre.",
+   "pitch": "Économiste dans une banque centrale : l'inflation bondit à 4,2 %, et le Conseil vote jeudi, 9 h. Arrache du graphique ce qui est volatil, trouve la médiane d'une enquête en anglais, pose le calque des prix sur les salaires, fais tourner la machine de Phillips… puis défends ta recommandation devant le Conseil, pièce en main.",
+   "dur": "7 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "tp",
+   "fid": "apes",
+   "icon": "🧪",
+   "where": "Bâtiment Michel Falise",
+   "title": "L'eau des Tilleuls",
+   "hook": "Douze élèves malades, une cantine, un robinet : l'eau est-elle en cause ?",
+   "pitch": "Douze élèves malades, une cantine, un robinet : l'eau de l'école est-elle en cause ? Prélève au bon moment, dose le chlore goutte à goutte, étalonne le spectrophotomètre, compte les bactéries, mesure-les au microscope… puis signe le bulletin d'analyse. Un essai rate ? On barre, on comprend, on refait : c'est l'APES.",
+   "dur": "7 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "cargo",
+   "fid": "lieg",
+   "icon": "🚢",
+   "where": "Bâtiment Michel Falise",
+   "title": "The Lone Star order",
+   "hook": "Cinq jours pour être payé de ta première commande américaine. Jeu en anglais.",
+   "pitch": "En anglais, comme la licence : analyste export chez un fabricant lillois de vélos électriques, tu as cinq jours pour être payé de ta première commande américaine. Entoure les pièges de la lettre de crédit, plante les drapeaux du risque et des frais sur la route, vends tes dollars au bon moment, place ton prix sur le rayon d'Austin… puis démasque le document qui bloquerait 282 000 $.",
+   "dur": "7 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "marquelle",
+   "fid": "aese",
+   "icon": "🏭",
+   "where": "Bâtiment Michel Falise",
+   "title": "Le dossier de la friche",
+   "hook": "Une usine fermée, une subvention à décrocher : monte le dossier et défends-le.",
+   "pitch": "Chargé·e de mission à la mairie de Marquelle : le dossier de subvention de la friche part vendredi. Interroge les habitants à la bonne heure, mesure la cour pour démasquer le devis gonflé, barre au stylo rouge ce qui viole la règle d'or, tire chaque aide jusqu'à son plafond… puis défends le dossier devant le conseil municipal, élu par élu.",
+   "dur": "7 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "ruee",
+   "fid": "ecofi",
+   "icon": "📈",
+   "where": "Bâtiment Michel Falise",
+   "title": "La Ruée",
+   "hook": "Le fonds a perdu 3,2 % dans la journée. Tu as jusqu'à 18 h pour dire pourquoi.",
+   "pitch": "Le comité de 18 h : le fonds a perdu 3,2 % dans la journée, et on te demande pourquoi. Mesure les chutes sur la courbe, calcule poids × variation, ajuste la régression, retrouve le ticket d'ordre, puis défends ton dossier devant le comité, preuve et chiffre à l'appui.",
+   "dur": "7 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "guichet",
+   "fid": "lpabf",
+   "icon": "🏦",
+   "where": "Bâtiment Michel Falise",
+   "title": "Le guichet du samedi",
+   "hook": "Cinq clients ce matin, et l'un d'eux blanchit de l'argent. Lequel ?",
+   "pitch": "Samedi, 9 h : la conformité prévient que des fonds suspects transitent par ton agence. Sers bien tes cinq clients (crédit, héritage, Erasmus, dégât des eaux, plombier qui se lance), vérifie leurs pièces et épingle les indices. À midi, qui signales-tu à Tracfin ?",
+   "dur": "7 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "crise",
+   "fid": "mh",
+   "icon": "🔥",
+   "where": "Salle du conseil · Hôtel Académique",
+   "title": "La cellule de crise",
+   "hook": "Un bad buzz frappe une chocolaterie. Démêle le vrai du faux, puis réponds.",
+   "pitch": "Un bad buzz frappe une chocolaterie roubaisienne, et tout se joue dans le groupe « Cellule de crise » de ton téléphone. Vérifie chaque message avant de l'épingler, chiffre le plan de rappel sous le regard de Kant, Mill, Aristote et Weber, corrige le message de la directrice à son équipe, puis dose ton communiqué en lisant les commentaires en direct.",
+   "dur": "8 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "comptoir",
+   "fid": "gestion",
+   "icon": "☕",
+   "where": "Atrium de Michel Falise",
+   "title": "Le Comptoir",
+   "hook": "8 h 02, c'est le rush au café de l'atrium. Fixe tes prix et tiens la caisse.",
+   "pitch": "8 h 02, le rush a commencé au café de l'atrium : règle ton prix à la craie sur l'ardoise, lance une fournée, appelle un renfort… et regarde la caisse imprimer ton résultat en direct. Puis tiens le Comptoir jusqu'en L3.",
+   "dur": "6 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "jardin",
+   "fid": "sv",
+   "icon": "🔍",
+   "where": "Jardin botanique Nicolas Boulay",
+   "title": "Le jardin se tait",
+   "hook": "Les abeilles désertent le jardin botanique. Mène l'enquête, loupe en main.",
+   "pitch": "Les abeilles désertent le jardin botanique Nicolas Boulay. Identifie les suspects à la loupe, prédis l'effet de l'insecticide du voisin, lance des quadrats, compte les fleurs blanches d'un semis… puis remets ton diagnostic au jardinier, preuves agrafées.",
+   "dur": "8 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "audit",
+   "fid": "cfa",
+   "icon": "🕵️",
+   "where": "Bâtiment Michel Falise (ISEA)",
+   "title": "L'Enquête de l'auditeur",
+   "hook": "La trésorerie d'une PME fond. Remonte les pièces jusqu'au fraudeur.",
+   "pitch": "Dans un bureau d'audit en 3D, la trésorerie d'une PME fond sans raison : glisse les pièces dans les bannettes, pointe le relevé au crayon, frappe les factures du bon tampon, lis le Kbis… et tends le fil rouge jusqu'au fraudeur.",
+   "dur": "8 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "signature",
+   "fid": "cca",
+   "icon": "🖋️",
+   "where": "Bâtiment Michel Falise (ISEA)",
+   "title": "La dernière signature",
+   "hook": "Une brasserie est à vendre, mais ses comptes disent-ils vrai ? À toi de signer.",
+   "pitch": "Commissaire aux comptes junior : les Brasseries Hennart sont à vendre, et l'acheteur ne signera que sur des comptes certifiés. Toque les fûts du chai, entoure au lasso l'écriture qui maquille la clôture, ouvre le courrier des clients, tourne les vannes des cuves du groupe… puis charge la balance et signe ton opinion. Et le procureur ?",
+   "dur": "9 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "comite",
+   "fid": "cgao",
+   "icon": "📊",
+   "where": "Bâtiment Michel Falise (ISEA)",
+   "title": "Le comité de 10 h",
+   "hook": "La PDG va supprimer une gamme sur la foi d'un graphique. Prouve qu'il se trompe.",
+   "pitch": "Contrôleur de gestion en alternance : le tableau de bord condamne la gamme Sur-mesure de l'Atelier Delvaux, et la PDG a la main sur le bouton. Éclate la barre en blocs de coûts, corrige la requête SQL, rebranche l'usine en méthode ABC, coupe les droits d'un robot, réentraîne la prévision… puis défends ton plan au comité.",
+   "dur": "9 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "patrimoine",
+   "fid": "dgp",
+   "icon": "📜",
+   "where": "Bâtiment Michel Falise (ISEA)",
+   "title": "Le Dossier Deslaurier",
+   "hook": "Joue tes cartes pour protéger une famille, du mariage à l'héritage.",
+   "pitch": "Un jeu de cartes chez le notaire : conseille la famille Deslaurier de 1959 à aujourd'hui. Contrat de mariage, donation, assurance-vie, SCI… chaque carte jouée envoie l'argent à la famille, au fisc, ou finit en dispute. Et gare aux coups du sort !",
+   "dur": "10 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "affaires",
+   "fid": "mbif",
+   "icon": "🤝",
+   "where": "Wenov · École du Numérique",
+   "title": "Le dossier Duval Textiles",
+   "hook": "Prêter 1,2 M€ à une usine textile de Roubaix : oui ou non ? Décision jeudi.",
+   "pitch": "Jeudi, en comité de crédit : prête-t-on 1,2 M€ à une PME textile de Roubaix ? Repère ce qui cloche dans sa liasse, calcule les ratios, compte les palettes à l'usine, monte le prêt et ses garanties, remonte jusqu'aux vrais actionnaires… puis défends ton dossier, pièce par pièce, devant le comité.",
+   "dur": "9 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "telephone",
+   "fid": "ebmd",
+   "icon": "📱",
+   "where": "Wenov · École du Numérique",
+   "title": "Le dossier de Camille",
+   "hook": "Camille te confie son téléphone. Trouve de quoi contredire son patron avant 18 h.",
+   "pitch": "Stagiaire chez Courée, tu reçois un message Teams de Camille, l'e-commerce manager : elle a oublié son téléphone en salle de réunion et te confie son code. À 18 h, le comité Black Friday veut −50 % sur tout et 30 000 € de pub. Fouille ses messages et ses données, démasque le graphique trompeur, méfie-toi de l'assistant IA, puis contredis le comité preuve à l'appui.",
+   "dur": "8 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "boutique",
+   "fid": "ebmd",
+   "icon": "🛍️",
+   "where": "Wenov · École du Numérique",
+   "title": "Courée, la boutique en 3D",
+   "hook": "82 paniers sur 100 sont abandonnés. Répare la boutique avant le Black Friday.",
+   "pitch": "Fais décoller le site d'une jeune marque lilloise : répare le tunnel de commande, grimpe sur les moteurs de recherche, monte une bannière cookies conforme, répartis 3 000 € de pub, cible tes clients… puis tiens le choc du Black Friday en direct. Et regarde tes visiteurs parcourir la boutique en 3D !",
+   "dur": "12 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "robot",
+   "fid": "spi",
+   "icon": "🦾",
+   "where": "Wenov · École du Numérique",
+   "title": "Cellule robotique Wenov",
+   "hook": "Un robot rate une pièce sur cinq et le client attend lundi. Trouve la panne.",
+   "pitch": "Vendredi 15 h : la cellule robotique rejette une pièce sur cinq et le client attend sa livraison lundi. Rejoue les cycles ratés, mesure le jeu du coude au comparateur, lis le chronogramme du capteur, règle l'asservissement sur sa courbe et réapprends la caméra… puis écris au client.",
+   "dur": "7 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "gaming",
+   "fid": "info",
+   "icon": "🎮",
+   "where": "Wenov · École du Numérique",
+   "title": "Game Jam 48 h",
+   "hook": "48 heures pour créer un jeu vidéo avec ton équipe, puis affronter le jury.",
+   "pitch": "Un week-end de game jam avec ton équipe de L1 : dessine un niveau faisable, programme le héros en Python et échappe au bug rouge, mets les scores en ligne en SQL, tiens le choc quand 5 000 joueurs débarquent et démasque le tricheur, puis passe devant le jury. Bonus : l’ambiance en réalité virtuelle, et ton propre niveau à partager.",
+   "dur": "8-10 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "rancon",
+   "fid": "cyber",
+   "icon": "🛡️",
+   "where": "Wenov · Campus Cyber",
+   "title": "Lundi, 6 h 12",
+   "hook": "Un rançongiciel se propage. Arrache les bons câbles avant qu'il n'atteigne le serveur.",
+   "pitch": "6 h 12 : un rançongiciel chiffre les postes d'un transporteur de Tourcoing, et le patron veut payer 180 000 €. Arrache les bons câbles avant qu'il n'atteigne le serveur, copie le disque sans le toucher, remonte les journaux jusqu'au mail piégé, tranche les flux de l'attaquant, corrige le code de l'extranet… puis convaincs la cellule de crise de 9 h.",
+   "dur": "9 min, essai en une minute",
+   "img": ""
+  },
+  {
+   "id": "biodata",
+   "fid": "dmb",
+   "icon": "🧬",
+   "where": "Wenov · École du Numérique",
+   "title": "From Blood to Decision",
+   "hook": "Protège l'identité d'Alex, puis fais parler son ADN. Jeu en anglais.",
+   "pitch": "En anglais, comme le master : dans une biobanque à −80 °C, décolle de l'étiquette du tube d'Alex tout ce qui l'identifie avant de le congeler. Puis interprète son ADN, étudie une cohorte et garde un modèle de machine learning honnête.",
+   "dur": "8-10 min, essai en une minute",
+   "img": ""
+  }
+ ],
+ "journees": [
+  {
+   "id": "licence",
+   "fid": "gestion",
+   "icon": "🎒",
+   "who": "Léa",
+   "level": "L1 Licence Gestion",
+   "pitch": "Une journée de cours à Vauban, du métro du matin à la résidence du soir.",
+   "steps": [
+    {
+     "lieu": "Métro Cormontaigne",
+     "h": "8 h 10",
+     "t": "Léa sort du métro à Cormontaigne. Une dizaine de minutes à pied par le boulevard Vauban, et la voilà sur le campus."
+    },
+    {
+     "lieu": "Bâtiment Michel Falise",
+     "h": "8 h 30",
+     "t": "Premier cours en amphi au bâtiment Michel Falise : introduction à la gestion. En L1, on découvre le marketing, la finance et les RH."
+    },
+    {
+     "lieu": "Atrium de Michel Falise",
+     "h": "10 h 15",
+     "t": "Pause dans le grand atrium vitré de Michel Falise : le temps de relire ses notes avec deux amies de son groupe de TD."
+    },
+    {
+     "lieu": "Restaurant universitaire",
+     "h": "12 h 15",
+     "t": "Déjeuner au resto U avec son groupe. Le plateau ne coûte pas cher, et tout le monde se retrouve là à midi."
+    },
+    {
+     "lieu": "BU Vauban",
+     "h": "13 h 30",
+     "t": "À la BU, Léa prépare un exposé de marketing avec trois camarades. Des ouvrages à portée de main, et le calme pour avancer."
+    },
+    {
+     "lieu": "Bâtiment Michel Falise",
+     "h": "15 h 00",
+     "t": "Retour à Michel Falise pour un TD en petit groupe : une étude de cas sur une vraie entreprise, avec l'enseignant qui passe de table en table."
+    },
+    {
+     "lieu": "Salle omnisports Norbert Segard",
+     "h": "17 h 15",
+     "t": "Fin des cours : direction la salle Norbert Segard pour un cours collectif d'All Sport."
+    },
+    {
+     "lieu": "Maison de l'étudiant",
+     "h": "18 h 45",
+     "t": "Réunion d'association à la Maison de l'étudiant : Léa aide à organiser le prochain gala."
+    },
+    {
+     "lieu": "Résidences étudiantes",
+     "h": "20 h 00",
+     "t": "Retour à sa résidence, à quelques minutes du campus. Demain, cours dès 9 h."
+    }
+   ]
+  },
+  {
+   "id": "master",
+   "fid": "dia",
+   "icon": "🎓",
+   "who": "Hugo",
+   "level": "M1 Master Data & IA, en alternance",
+   "pitch": "Une journée à l'école à Wenov, entre cours, projet et entreprises du quartier.",
+   "steps": [
+    {
+     "lieu": "Métro Canteleu – Euratechnologies",
+     "h": "8 h 20",
+     "t": "Hugo descend à Canteleu – Euratechnologies, sur la ligne 2. Wenov est à quelques minutes à pied."
+    },
+    {
+     "lieu": "Wenov, à l'intérieur",
+     "h": "8 h 45",
+     "t": "Cours de machine learning à Wenov, en promotion de trente. On code dès la première heure, sur des données réelles."
+    },
+    {
+     "lieu": "Le Blan-Lafont",
+     "h": "12 h 15",
+     "t": "Déjeuner au Blan-Lafont, au cœur d'Euratechnologies. Ici, on croise des start-up, des développeurs et d'anciens de la promo."
+    },
+    {
+     "lieu": "Wenov, à l'intérieur",
+     "h": "13 h 45",
+     "t": "Projet en équipe l'après-midi : construire un modèle de prédiction à partir d'un cas d'entreprise, puis le présenter au groupe."
+    },
+    {
+     "lieu": "La French Tech Lille",
+     "h": "17 h 00",
+     "t": "Les entreprises du quartier recrutent des alternants en data : Hugo a trouvé la sienne à deux rues de l'école."
+    },
+    {
+     "lieu": "Les berges de la Deûle",
+     "h": "17 h 45",
+     "t": "Un peu d'air le long de la Deûle avant de rentrer, à pied ou à vélo par les berges."
+    },
+    {
+     "lieu": "Student Factory",
+     "h": "18 h 30",
+     "t": "Retour à la Student Factory, à côté de Wenov. Demain, Hugo retrouve son équipe en entreprise : en alternance, il partage son temps entre l'école et l'entreprise."
+    }
+   ]
+  }
+ ]
+}

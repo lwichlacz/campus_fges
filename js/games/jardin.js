@@ -9,11 +9,11 @@
    on agrafe une page du carnet à chaque cause retenue et à chacune des deux actions choisies.
    Personnage, rucher et chiffres sont fictifs. Contenus à relire par un enseignant de la licence. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { std, mesh, box, cyl, mulberry32 } from "../kit.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { std, mesh, box, cyl, mulberry32 } from "../kit.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const SPEED = /[?&]vite/.test(location.search) ? 6 : 1;      // ?vite : animations 6 fois plus rapides (tests)
 
@@ -106,7 +106,7 @@ button.jd-chip{cursor:pointer}
 .jd-card{width:100%;max-width:480px;margin:auto 0;box-sizing:border-box;background:#fbfdf5;border-radius:22px;box-shadow:0 30px 80px rgba(10,30,10,.4);padding:18px 18px 16px;animation:jdUp .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes jdUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .jd-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0f3168}
-.jd-h{font:300 22px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 6px}
+.jd-h{font:300 22px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 6px}
 .jd-p{margin:0 0 10px;color:#4d5a48;font-size:14.5px;line-height:1.4}
 .jd-letter{background:#fffdf3;border:1px solid #e9f7fa;border-radius:12px;padding:12px 14px;font:italic 300 15px/1.45 Inter,Arial,sans-serif;color:#3a3324;margin:6px 0 10px;box-shadow:inset 0 0 0 3px #e9f7fa}
 .jd-go{display:block;width:100%;border:0;border-radius:16px;padding:13px;background:#0f3168;color:#fff;font:700 16px Inter,Arial,sans-serif;cursor:pointer;margin-top:10px;box-shadow:0 8px 20px rgba(47,107,69,.35);text-align:center;text-decoration:none}
@@ -124,13 +124,13 @@ button.jd-chip{cursor:pointer}
 .jd-path{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
 .jd-path span{background:#e9f7fa;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;color:#0f3168}
 .jd-tax{background:#fff;border:2px solid #21b7cb;border-radius:16px;padding:11px 14px;margin:6px 0}
-.jd-tax b{display:block;font:300 18px Tiempos Headline,Times New Roman,serif}
+.jd-tax b{display:block;font:300 18px Tiempos Headline,Newsreader,Times New Roman,serif}
 .jd-tax i{color:#4d5a48}
 .jd-tax small{display:block;color:#0f3168;font-weight:800;margin:2px 0 6px}
 .jd-tax span{font-size:14px;color:#4d5a48}
 .jd-course{background:#fff;border:2px solid #21b7cb;border-radius:16px;padding:11px 14px;margin:10px 0 4px}
 .jd-course .tag{display:inline-block;background:#e9f7fa;color:#0f3168;font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px;margin-bottom:6px}
-.jd-course b{display:block;font:300 17px Tiempos Headline,Times New Roman,serif;margin-bottom:3px}
+.jd-course b{display:block;font:300 17px Tiempos Headline,Newsreader,Times New Roman,serif;margin-bottom:3px}
 .jd-course span{font-size:14px;color:#4d5a48}
 .jd-note{background:#e9f7fa;border-left:4px solid #b5563d;border-radius:8px;padding:9px 12px;font:italic 300 14.5px/1.4 Inter,Arial,sans-serif;color:#3a3324;margin:6px 0}
 .jd-web{position:relative;width:100%;aspect-ratio:1/1.04;background:#e9f7fa;border:1px solid #bfe6ec;border-radius:16px;margin:4px 0 6px}
@@ -152,14 +152,14 @@ button.jd-chip{cursor:pointer}
 .jd-pad button:active{transform:translateY(2px);box-shadow:none}
 .jd-pad button.okk{background:#0f3168;color:#fff;box-shadow:0 3px 0 #0a2350}
 .jd-disp{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
-.jd-disp output{flex:1;min-height:42px;border:2px solid #bfe6ec;border-radius:12px;background:#fff;font:300 24px Tiempos Headline,Times New Roman,serif;text-align:right;padding:4px 12px;color:#0f3168}
+.jd-disp output{flex:1;min-height:42px;border:2px solid #bfe6ec;border-radius:12px;background:#fff;font:300 24px Tiempos Headline,Newsreader,Times New Roman,serif;text-align:right;padding:4px 12px;color:#0f3168}
 .jd-par{display:flex;gap:10px;justify-content:center;margin:4px 0 8px}
 .jd-parent{flex:1;max-width:170px;background:#fff;border:2px solid #bfe6ec;border-radius:16px;padding:8px;text-align:center;font-weight:800;font-size:13px}
 .jd-parent i{display:block;font-style:normal;font-size:30px}
 .jd-al{display:flex;gap:6px;justify-content:center;margin-top:6px}
-.jd-al button{width:46px;height:46px;border-radius:12px;border:2px solid #bfe6ec;background:#e9f7fa;font:300 22px Tiempos Headline,Times New Roman,serif;cursor:pointer;color:#0f3168}
+.jd-al button{width:46px;height:46px;border-radius:12px;border:2px solid #bfe6ec;background:#e9f7fa;font:300 22px Tiempos Headline,Newsreader,Times New Roman,serif;cursor:pointer;color:#0f3168}
 .jd-pun{width:100%;border-collapse:collapse;margin:4px 0 8px;table-layout:fixed}
-.jd-pun td,.jd-pun th{border:2px solid #bfe6ec;height:40px;text-align:center;font:300 17px Tiempos Headline,Times New Roman,serif}
+.jd-pun td,.jd-pun th{border:2px solid #bfe6ec;height:40px;text-align:center;font:300 17px Tiempos Headline,Newsreader,Times New Roman,serif}
 .jd-pun th{background:#e9f7fa;color:#0f3168}
 .jd-pun td.w{background:#f2f2ee;color:#6b6b6b}.jd-pun td.b{background:#e9f7fa;color:#0f3168}
 .jd-pages{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
@@ -449,21 +449,21 @@ export function openJardin({ formation, audio, isFav, toggleFav, onClose, onEven
 		x.strokeStyle = "rgba(80,110,160,.22)"; x.lineWidth = 2; for(let y = 96; y < H - 20; y += 36){ x.beginPath(); x.moveTo(20, y); x.lineTo(W - 20, y); x.stroke(); }
 		x.strokeStyle = "rgba(196,83,47,.35)"; for(const m of [62, 574]){ x.beginPath(); x.moveTo(m, 20); x.lineTo(m, H - 20); x.stroke(); }
 		const g = x.createLinearGradient(482, 0, 542, 0); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.5, "rgba(60,40,10,.28)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(482, 0, 60, H);
-		x.fillStyle = "#23402c"; x.font = "italic 300 40px Tiempos Headline,Times New Roman,serif"; x.fillText("Le jardin se tait", 74, 70);
-		x.fillStyle = "#3a3324"; x.font = "italic 300 23px Tiempos Headline,Times New Roman,serif";
+		x.fillStyle = "#23402c"; x.font = "italic 300 40px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillText("Le jardin se tait", 74, 70);
+		x.fillStyle = "#3a3324"; x.font = "italic 300 23px Tiempos Headline,Newsreader,Times New Roman,serif";
 		let y = wrap(x, "Pourquoi les pollinisateurs disparaissent-ils ? Que faire avant le printemps ?", 74, 122, 400, 36);
-		x.font = "300 22px Tiempos Headline,Times New Roman,serif"; x.fillStyle = "#23402c"; x.fillText("Les pistes de Thibault", 74, y + 8); y += 46;
+		x.font = "300 22px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillStyle = "#23402c"; x.fillText("Les pistes de Thibault", 74, y + 8); y += 46;
 		for(const [k, t] of PISTES){
-			const st = S.pistes[k]; x.font = "300 26px Tiempos Headline,Times New Roman,serif"; x.fillStyle = st === "✓" ? "#2f6b45" : st === "✗" ? "#b5563d" : st === "~" ? "#c27a1a" : "#9a9a8a";
-			x.fillText(st === "~" ? "±" : st, 74, y); x.font = "italic 300 21px Tiempos Headline,Times New Roman,serif"; x.fillStyle = "#3a3324"; y = wrap(x, t, 108, y, 380, 30) + 6;
+			const st = S.pistes[k]; x.font = "300 26px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillStyle = st === "✓" ? "#2f6b45" : st === "✗" ? "#b5563d" : st === "~" ? "#c27a1a" : "#9a9a8a";
+			x.fillText(st === "~" ? "±" : st, 74, y); x.font = "italic 300 21px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillStyle = "#3a3324"; y = wrap(x, t, 108, y, 380, 30) + 6;
 		}
-		x.fillStyle = "#23402c"; x.font = "italic 300 34px Tiempos Headline,Times New Roman,serif"; x.fillText("Indices", 588, 70);
+		x.fillStyle = "#23402c"; x.font = "italic 300 34px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillText("Indices", 588, 70);
 		let y2 = 122;
 		CLUES.forEach(([lab, txt], i) => {
 			const got = i < 4 ? i < S.clue : S.clue >= 1;
 			if(i === 4 && !got) return;
-			x.font = "300 20px Tiempos Headline,Times New Roman,serif"; x.fillStyle = got ? (i === 4 ? "#7a7a6a" : "#b5563d") : "#b9b4a8"; x.fillText(`p.${i + 1} · ${lab}`, 588, y2); y2 += 28;
-			x.font = "italic 300 19px Tiempos Headline,Times New Roman,serif"; x.fillStyle = i === 4 ? "#6a6a5a" : "#3a3324";
+			x.font = "300 20px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillStyle = got ? (i === 4 ? "#7a7a6a" : "#b5563d") : "#b9b4a8"; x.fillText(`p.${i + 1} · ${lab}`, 588, y2); y2 += 28;
+			x.font = "italic 300 19px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillStyle = i === 4 ? "#6a6a5a" : "#3a3324";
 			y2 = got ? wrap(x, txt.replace("%D", fr(S.dens || 6)).replace("%W", S.whites || 9), 600, y2, 400, 26) + 10 : (x.fillText("…", 600, y2), y2 + 34);
 			if(i === 4){ x.strokeStyle = "#7a7a6a"; x.lineWidth = 2; x.strokeRect(582, y2 - 120, 420, 112); }
 		});

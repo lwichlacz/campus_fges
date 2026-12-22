@@ -2,23 +2,24 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { rng, R, pick, BOX, BOXC, cached, std, mesh, box, cyl, cone, gable, mansard, windowBatch, makeStudent, makePerson, beam } from "./kit.js?v=bb1d9ed70c";
-import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook, sunAt, sunVector, orthoLook, ORTHO_U } from "./render.js?v=bb1d9ed70c";
-import { FORMATIONS as F, GAMES, GAME_INFO, PROFILES, PLACES, LIFE, DAYS, SEASONS, NIGHT, GOLDEN, SEASON_ORDER, PLAQUETTES, CATALOGUE_PLAQUETTES, LEAD_ENDPOINT, RENDEZ_VOUS } from "./data.js?v=bb1d9ed70c";
-import { MAP } from "./vauban.js?v=bb1d9ed70c";
-import { buildLandmarks } from "./landmarks.js?v=bb1d9ed70c";
-import { buildMonuments } from "./monuments.js?v=bb1d9ed70c";
-import { buildCity, pointInPoly, polyDist, FACADE } from "./city.js?v=bb1d9ed70c";
-import { CIT } from "./citadelle_osm.js?v=bb1d9ed70c";
-import { createTraffic } from "./traffic.js?v=bb1d9ed70c";
-import { buildCitadel, porteDauphine, handExclude, champDeMars } from "./citadelle.js?v=bb1d9ed70c";
-import { buildStation } from "./station.js?v=bb1d9ed70c";
-import { createRame } from "./rame.js?v=bb1d9ed70c";
-import { Audio } from "./audio.js?v=bb1d9ed70c";
-import { DETAILS } from "./details.js?v=bb1d9ed70c";
-import { ORTHO } from "./ortho.js?v=bb1d9ed70c";
-import { MOBILIER } from "./mobilier.js?v=bb1d9ed70c";
-import { watchIcons } from "./icons.js?v=bb1d9ed70c";
+import { rng, R, pick, BOX, BOXC, cached, std, mesh, box, cyl, cone, gable, mansard, windowBatch, makeStudent, makePerson, beam } from "./kit.js?v=41ad44ac9b";
+import { TIME, bakeStatic, proxyInstances, blobShadow, blobMaterial, createSky, createPost, contactShade, windSway, waterRipples, windowsGate, GLINT, CLOUDS, cloudShade, createRain, GRADE, gradeAll, bakeGroundAO, groundAO, crownGeo, glassLook, sunAt, sunVector, orthoLook, ORTHO_U } from "./render.js?v=41ad44ac9b";
+import "./contenu-campus.js?v=41ad44ac9b";      // contenus modifiés dans WordPress : posés sur data.js et details.js avant tout le reste
+import { ACCUEIL, FORMATIONS as F, GAMES, GAME_INFO, PROFILES, PLACES, LIFE, DAYS, SEASONS, NIGHT, GOLDEN, SEASON_ORDER, PLAQUETTES, CATALOGUE_PLAQUETTES, LEAD_ENDPOINT, RENDEZ_VOUS } from "./data.js?v=41ad44ac9b";
+import { MAP } from "./vauban.js?v=41ad44ac9b";
+import { buildLandmarks } from "./landmarks.js?v=41ad44ac9b";
+import { buildMonuments } from "./monuments.js?v=41ad44ac9b";
+import { buildCity, pointInPoly, polyDist, FACADE } from "./city.js?v=41ad44ac9b";
+import { CIT } from "./citadelle_osm.js?v=41ad44ac9b";
+import { createTraffic } from "./traffic.js?v=41ad44ac9b";
+import { buildCitadel, porteDauphine, handExclude, champDeMars } from "./citadelle.js?v=41ad44ac9b";
+import { buildStation } from "./station.js?v=41ad44ac9b";
+import { createRame } from "./rame.js?v=41ad44ac9b";
+import { Audio } from "./audio.js?v=41ad44ac9b";
+import { DETAILS } from "./details.js?v=41ad44ac9b";
+import { ORTHO } from "./ortho.js?v=41ad44ac9b";
+import { MOBILIER } from "./mobilier.js?v=41ad44ac9b";
+import { watchIcons } from "./icons.js?v=41ad44ac9b";
 watchIcons();          // emojis de l'interface → icônes au trait (js/icons.js)
 document.querySelector(".osm")?.addEventListener("click", e => { const o = e.currentTarget; if(innerWidth <= 720 && !o.classList.contains("open")){ e.preventDefault(); o.classList.add("open"); setTimeout(() => o.classList.remove("open"), 6000); } });          // téléphone : le « i » se déplie
 
@@ -1530,7 +1531,7 @@ function paintFar(S){
 let farLoading = false;
 function loadFar(){
 	if(farLoading) return; farLoading = true;
-	import("./vauban_far.js?v=bb1d9ed70c").then(({ FAR }) => {
+	import("./vauban_far.js?v=41ad44ac9b").then(({ FAR }) => {
 		horizon = buildHorizon(FAR.far);
 		farWood = buildFarWood(FAR.ftrees);
 		paintFar(season);
@@ -1935,17 +1936,19 @@ let golden = false;
 const WEATHERS = [["auto","🛰️ Réelle"],["soleil","☀️ Soleil"],["nuageux","⛅ Nuageux"],["pluie","🌧️ Pluie"],["brouillard","🌫️ Brouillard"]];
 let weatherMode = store.get("weather", "auto"); if(!WEATHERS.some(([k]) => k === weatherMode)) weatherMode = "auto";
 let realWeather = "soleil", weather = "soleil", realWind = 0;          // vent réel en km/h
-let realCode = null, realTemp = null;          // code météo de l'OMM et température, pour le mot d'accueil
-const weatherNow = () => weatherMode === "auto" ? realWeather : weatherMode;
+/* Écran d'accueil : la première image est toujours belle. Tant que le visiteur n'est pas entré, « heure réelle » et « météo réelle »
+   montrent un temps clair, doré si la nuit est tombée ; un réglage choisi à la main est respecté. enter() rend le vrai temps.
+   Pas en borne, ni avec un lien direct vers un jeu ou une heure figée. */
+let vitrine = !/[?&](borne|jeu=|heure=)/.test(location.search);
+const weatherNow = () => weatherMode !== "auto" ? weatherMode : vitrine ? "soleil" : realWeather;
 function fetchWeather(){
-	fetch("https://api.open-meteo.com/v1/forecast?latitude=50.6327&longitude=3.0464&current=weather_code,cloud_cover,wind_speed_10m,temperature_2m")
+	fetch("https://api.open-meteo.com/v1/forecast?latitude=50.6327&longitude=3.0464&current=weather_code,cloud_cover,wind_speed_10m")
 		.then(r => r.json()).then(d => {
 			const c = d.current.weather_code, cc = d.current.cloud_cover;          // codes météo de l'OMM
 			realWind = +d.current.wind_speed_10m || 0; soundWeather();
-			realCode = c; realTemp = Number.isFinite(d.current.temperature_2m) ? d.current.temperature_2m : null; welcomeNote();
 			const w = (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95 ? "pluie" : (c === 45 || c === 48) ? "brouillard"
 				: (c >= 71 && c <= 77) || c === 85 || c === 86 || c === 3 || cc > 60 ? "nuageux" : "soleil";
-			if(w !== realWeather){ realWeather = w; if(weatherMode === "auto" && light) applyAmbiance(false, 4); }
+			if(w !== realWeather){ realWeather = w; if(weatherMode === "auto" && light && !vitrine) applyAmbiance(false, 4); }
 		}).catch(() => {});
 }
 fetchWeather(); setInterval(fetchWeather, 30*60000);
@@ -1961,7 +1964,7 @@ function weatherize(o){
 		const grey = new THREE.Color(night ? "#2b2f3b" : W === "pluie" ? "#97a0ab" : "#dadde0");
 		for(const c of ["skyTop","skyBot","fog","cloud"]) o[c].lerp(grey, W === "pluie" ? .78 : .72);
 		o.hemiSky.lerp(grey, .5); o.sun.lerp(grey, .4);
-		o.sunI *= W === "pluie" ? .22 : .42; o.hemiI *= 1.12;
+		o.sunI *= night ? .6 : W === "pluie" ? .22 : .42; o.hemiI *= 1.12;
 		o.physK *= W === "pluie" ? .2 : .15; o.turb = 10;          // sous un ciel couvert, le dégradé gris de l'ambiance domine
 		o.gSat *= W === "pluie" ? .8 : .84; o.gCon *= W === "pluie" ? .97 : .92;
 		if(W === "pluie") o.exposure *= .92;
@@ -2024,7 +2027,7 @@ function stepLight(dt){
 }
 function applyAmbiance(instant, dur = 1.8){
 	season = SEASONS[seasonKey];
-	const tm = dayTime || timeMode;      // une journée type impose l'heure de son étape
+	const tm = dayTime || (vitrine && timeMode === "auto" && realNight() ? "doree" : timeMode);      // une journée type impose l'heure de son étape
 	night = tm === "nuit" || (tm === "auto" && realNight());
 	golden = !night && (tm === "doree" || (tm === "auto" && realGolden()));
 	const S = season, L = night ? NIGHT : golden ? GOLDEN : S.day;
@@ -2101,7 +2104,7 @@ $("ambiance").addEventListener("click", e => {
 	if(e.target.closest("[data-replay]")){ $("ambiance").hidden = true; closePanel(); if(mode !== "ext") exitInterior(true); else playIntro(); }
 });
 setInterval(() => {
-	if(dayTime || timeMode !== "auto") return;
+	if(dayTime || vitrine || timeMode !== "auto") return;
 	if(realNight() !== night || (!night && realGolden() !== golden)) applyAmbiance(false, 8);          // crépuscule lent
 	else if(sunShown){ const s = nowSun(); if(Math.abs(s.az - sunShown.az) + Math.abs(s.el - sunShown.el) > 2) applyAmbiance(false, 20); }      // le soleil tourne : les ombres le suivent
 }, 60000);
@@ -2111,30 +2114,30 @@ setInterval(() => {
    ===================================================================== */
 const interiors = { atrium:null, chapelle:null, eura:null, wenovin:null, bibli:null };
 /* Les intérieurs et le mini-jeu ne sont chargés qu'au besoin (et préchargés quand le navigateur est libre). */
-const MAKERS = { atrium:() => import("./atrium.js?v=bb1d9ed70c").then(m => m.createAtrium), chapelle:() => import("./chapelle.js?v=bb1d9ed70c").then(m => m.createChapelle), eura:() => import("./eura.js?v=bb1d9ed70c").then(m => m.createEura), wenovin:() => import("./wenovin.js?v=bb1d9ed70c").then(m => m.createWenovIn), bibli:() => import("./bu.js?v=bb1d9ed70c").then(m => m.createBU) };
+const MAKERS = { atrium:() => import("./atrium.js?v=41ad44ac9b").then(m => m.createAtrium), chapelle:() => import("./chapelle.js?v=41ad44ac9b").then(m => m.createChapelle), eura:() => import("./eura.js?v=41ad44ac9b").then(m => m.createEura), wenovin:() => import("./wenovin.js?v=41ad44ac9b").then(m => m.createWenovIn), bibli:() => import("./bu.js?v=41ad44ac9b").then(m => m.createBU) };
 const GAME_LOADERS = {
-	comptoir:() => import("./games/comptoir.js?v=bb1d9ed70c").then(m => m.openComptoir),
-	jardin:() => import("./games/jardin.js?v=bb1d9ed70c").then(m => m.openJardin),
-	audit:() => import("./games/audit.js?v=bb1d9ed70c").then(m => m.openAudit),
-	robot:() => import("./games/robot.js?v=bb1d9ed70c").then(m => m.openRobot),
-	gaming:() => import("./games/gaming.js?v=bb1d9ed70c").then(m => m.openGaming),
-	biodata:() => import("./games/biodata.js?v=bb1d9ed70c").then(m => m.openBiodata),
-	crise:() => import("./games/crise.js?v=bb1d9ed70c").then(m => m.openCrise),
-	patrimoine:() => import("./games/patrimoine.js?v=bb1d9ed70c").then(m => m.openPatrimoine),
-	affaires:() => import("./games/affaires.js?v=bb1d9ed70c").then(m => m.openAffaires),
-	boutique:() => import("./games/boutique.js?v=bb1d9ed70c").then(m => m.openBoutique),
-	ruee:() => import("./games/ruee.js?v=bb1d9ed70c").then(m => m.openRuee),
-	tp:() => import("./games/tp.js?v=bb1d9ed70c").then(m => m.openTP),
-	clinique:() => import("./games/clinique.js?v=bb1d9ed70c").then(m => m.openClinique),
-	jourj:() => import("./games/jourj.js?v=bb1d9ed70c").then(m => m.openJourJ),
-	moniac:() => import("./games/moniac.js?v=bb1d9ed70c").then(m => m.openMoniac),
-	cargo:() => import("./games/cargo.js?v=bb1d9ed70c").then(m => m.openCargo),
-	marquelle:() => import("./games/marquelle.js?v=bb1d9ed70c").then(m => m.openMarquelle),
-	guichet:() => import("./games/guichet.js?v=bb1d9ed70c").then(m => m.openGuichet),
-	telephone:() => import("./games/dossier.js?v=bb1d9ed70c").then(m => m.openDossier),
-	rancon:() => import("./games/rancon.js?v=bb1d9ed70c").then(m => m.openRancon),
-	signature:() => import("./games/signature.js?v=bb1d9ed70c").then(m => m.openSignature),
-	comite:() => import("./games/comite.js?v=bb1d9ed70c").then(m => m.openComite)
+	comptoir:() => import("./games/comptoir.js?v=41ad44ac9b").then(m => m.openComptoir),
+	jardin:() => import("./games/jardin.js?v=41ad44ac9b").then(m => m.openJardin),
+	audit:() => import("./games/audit.js?v=41ad44ac9b").then(m => m.openAudit),
+	robot:() => import("./games/robot.js?v=41ad44ac9b").then(m => m.openRobot),
+	gaming:() => import("./games/gaming.js?v=41ad44ac9b").then(m => m.openGaming),
+	biodata:() => import("./games/biodata.js?v=41ad44ac9b").then(m => m.openBiodata),
+	crise:() => import("./games/crise.js?v=41ad44ac9b").then(m => m.openCrise),
+	patrimoine:() => import("./games/patrimoine.js?v=41ad44ac9b").then(m => m.openPatrimoine),
+	affaires:() => import("./games/affaires.js?v=41ad44ac9b").then(m => m.openAffaires),
+	boutique:() => import("./games/boutique.js?v=41ad44ac9b").then(m => m.openBoutique),
+	ruee:() => import("./games/ruee.js?v=41ad44ac9b").then(m => m.openRuee),
+	tp:() => import("./games/tp.js?v=41ad44ac9b").then(m => m.openTP),
+	clinique:() => import("./games/clinique.js?v=41ad44ac9b").then(m => m.openClinique),
+	jourj:() => import("./games/jourj.js?v=41ad44ac9b").then(m => m.openJourJ),
+	moniac:() => import("./games/moniac.js?v=41ad44ac9b").then(m => m.openMoniac),
+	cargo:() => import("./games/cargo.js?v=41ad44ac9b").then(m => m.openCargo),
+	marquelle:() => import("./games/marquelle.js?v=41ad44ac9b").then(m => m.openMarquelle),
+	guichet:() => import("./games/guichet.js?v=41ad44ac9b").then(m => m.openGuichet),
+	telephone:() => import("./games/dossier.js?v=41ad44ac9b").then(m => m.openDossier),
+	rancon:() => import("./games/rancon.js?v=41ad44ac9b").then(m => m.openRancon),
+	signature:() => import("./games/signature.js?v=41ad44ac9b").then(m => m.openSignature),
+	comite:() => import("./games/comite.js?v=41ad44ac9b").then(m => m.openComite)
 };
 const loadGame = () => Object.values(GAME_LOADERS).forEach(l => l());
 function prefetchLater(){
@@ -2348,54 +2351,41 @@ function refreshHud(){
 	$("moreMusic").textContent = Audio.on ? "🎵 Musique : oui" : "🔇 Musique : non";
 	buildCarousel();
 }
+// un profil touché = on entre (plus de bouton « Entrer » à part)
 document.querySelectorAll(".profile").forEach(b => {
 	b.setAttribute("aria-pressed", String(b.dataset.p === profile));
 	b.addEventListener("click", () => {
 		profile = b.dataset.p; store.set("profile", profile);
 		document.querySelectorAll(".profile").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
-		$("go").disabled = false;
+		enter();
 	});
 });
 $("musicPref").checked = musicWanted;
-$("go").disabled = !profile;
-$("go").addEventListener("click", enter);
-/* Mot d'accueil : un clin d'œil à la météo réelle de Lille, et le prochain rendez-vous sur le campus (RENDEZ_VOUS, data.js) */
-// chaque message a une version longue et une version courte (téléphone : la carte d'accueil doit tenir à l'écran)
-function weatherLine(){
-	if(realCode == null) return null;
-	const c = realCode, T = realTemp == null ? null : Math.round(realTemp), deg = T == null ? "" : ` (${T} °C)`, live = weatherMode === "auto";
-	if((c >= 71 && c <= 77) || c === 85 || c === 86) return ["❄️ Il neige sur Lille : bien au chaud, c'est le moment de visiter le campus depuis chez toi.", "❄️ Il neige à Lille : visite le campus au chaud !"];
-	if((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return [`☔ Il pleut aujourd'hui à Lille${live ? ", et sur le campus 3D aussi" : ""} : le moment idéal pour l'explorer au sec, depuis chez toi.`, "☔ Il pleut à Lille : visite le campus au sec !"];
-	if(c === 45 || c === 48) return [`🌫️ Brouillard sur Lille en ce moment${live ? " (et dans le campus 3D)" : ""} : le campus sort de la brume rien que pour toi.`, "🌫️ Brouillard sur Lille : le campus sort de la brume."];
-	if(realNight()) return [`🌙 La nuit est tombée sur Lille${timeMode === "auto" ? " : sur le campus aussi, les fenêtres s'allument une à une" : ""}.`, "🌙 La nuit tombe sur Lille : les fenêtres s'allument."];
-	if(T != null && T <= 3) return [`🧣 Il fait ${T} °C à Lille : reste bien au chaud, c'est le campus qui vient à toi.`, `🧣 ${T} °C à Lille : c'est le campus qui vient à toi.`];
-	if(c <= 1) return T != null && T >= 22 ? [`☀️ Grand soleil sur Lille${deg} : la cour d'honneur t'attend.`, `☀️ Grand soleil à Lille${deg} !`] : [`☀️ Beau temps sur Lille${deg} : parfait pour une balade dans le quartier Vauban.`, `☀️ Beau temps à Lille${deg} : balade-toi !`];
-	return [`⛅ Ciel nuageux sur Lille${deg} : une vraie journée lilloise, idéale pour flâner sur le campus.`, `⛅ Nuageux à Lille${deg} : idéal pour flâner.`];
-}
+/* Écran d'accueil : le prochain rendez-vous sur le campus (RENDEZ_VOUS, data.js) */
 function rdvLine(){
 	const today = new Date(); today.setHours(0, 0, 0, 0);
 	const r = RENDEZ_VOUS.map(x => ({ ...x, d:new Date(x.date + "T12:00:00") })).filter(x => x.d >= today).sort((a, b) => a.d - b.d)[0];
 	if(!r) return null;
 	const isToday = r.d.toDateString() === new Date().toDateString();
-	const day = isToday ? "aujourd'hui" : r.d.toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", ...(r.d.getFullYear() !== today.getFullYear() ? { year:"numeric" } : {}) });
-	const link = `<a href="${r.url}" target="_blank" rel="noopener">${isToday ? "Infos" : "En savoir plus"} ↗</a>`;
-	return [`👋 On a hâte de te rencontrer en vrai : ${r.label} ${isToday ? "<b>aujourd'hui</b>" : `le <b>${day}</b>`}, ${r.hours}. ${link}`,
-		`👋 ${r.label[0].toUpperCase() + r.label.slice(1)} ${isToday ? "<b>aujourd'hui</b>" : `le <b>${day}</b>`} · ${link}`];
+	const day = r.d.toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", ...(r.d.getFullYear() !== today.getFullYear() ? { year:"numeric" } : {}) });
+	return `${r.label[0].toUpperCase() + r.label.slice(1)} ${isToday ? "<b>aujourd'hui</b>" : `le <b>${day}</b>`} · <a href="${r.url}" target="_blank" rel="noopener">${isToday ? "Infos" : "En savoir plus"} ↗</a>`;
 }
-function welcomeNote(){
-	const lines = [weatherLine(), rdvLine()].filter(Boolean);
-	$("wnote").innerHTML = lines.map(([long, short]) => `<p><span class="long">${long}</span><span class="short">${short}</span></p>`).join("");
-	$("wnote").hidden = !lines.length;
+if(ACCUEIL.change){
+	const p = $("whero").querySelector("p"), more = p.querySelector(".more");
+	$("whero").querySelector("h1").textContent = ACCUEIL.titre;
+	p.textContent = ACCUEIL.texte; if(more) p.append(more);
 }
-welcomeNote();
+{ const l = rdvLine(); $("wnote").innerHTML = l || ""; $("wnote").hidden = !l; }
+function showWelcome(on){ $("welcome").classList.toggle("gone", !on); document.body.classList.toggle("welcoming", on); }
 function enter(){
 	musicWanted = $("musicPref").checked; store.set("music", musicWanted);
 	if(musicWanted) Audio.enable(); else Audio.disable();
 	if(!entered) countOnce(`entree/${profile || "sans-profil"}`, "Entrée sur le campus");
-	$("welcome").classList.add("gone");
+	showWelcome(false);
 	refreshHud();
 	if(entered){ if(current) openPanel(current); return; }
 	entered = true;
+	if(vitrine){ vitrine = false; applyAmbiance(false, 3); }          // l'heure et la météo réelles reviennent en fondu
 	controls.autoRotate = false;
 	$("hud").classList.add("on"); $("pins").classList.add("on");
 	buildPins();
@@ -2409,7 +2399,8 @@ function afterArrival(){
 	if(!store.get("onboarded", false)) setTimeout(() => startCoach(), 600);
 	else setTimeout(() => !gamePaused && toast(stamps.has("ha") ? "Content de te revoir sur le campus 👋" : startHint(), 4500), 500);
 }
-$("btnProfile").addEventListener("click", () => { closePanel(); $("welcome").classList.remove("gone"); });
+$("btnProfile").addEventListener("click", () => { closePanel(); showWelcome(true); document.querySelector(".profile[aria-pressed=true]")?.focus({ preventScroll:true }); });
+addEventListener("keydown", e => { if(e.key === "Escape" && entered && document.body.classList.contains("welcoming")) showWelcome(false); });          // changer de profil : Échap referme sans rien changer
 $("btnTheme").addEventListener("click", e => { e.stopPropagation(); $("ambiance").hidden = !$("ambiance").hidden; });
 $("btnMetro").addEventListener("click", () => {
 	Audio.play("pop"); store.set("metroSeen", true); $("btnMetro").classList.remove("pulse");
@@ -2570,8 +2561,8 @@ function drawBadge(){
 	x.beginPath(); x.arc(S/2, 440, 250, 0, 7); x.fillStyle = "#21b6ce"; x.fill();
 	x.beginPath(); x.arc(S/2, 440, 226, 0, 7); x.fillStyle = "#fff8ec"; x.fill();
 	x.textAlign = "center"; x.fillStyle = "#0b7a8e"; x.font = "700 34px Inter, Arial"; x.fillText("BADGE", S/2, 300);
-	x.fillStyle = "#1e305e"; x.font = "300 64px Tiempos Headline, Times New Roman,serif"; x.fillText("Explorateur", S/2, 380);
-	x.font = "300 46px Tiempos Headline, Times New Roman,serif"; x.fillText("Euratechnologies", S/2, 440);
+	x.fillStyle = "#1e305e"; x.font = "300 64px Tiempos Headline, Newsreader, Times New Roman,serif"; x.fillText("Explorateur", S/2, 380);
+	x.font = "300 46px Tiempos Headline, Newsreader, Times New Roman,serif"; x.fillText("Euratechnologies", S/2, 440);
 	const icons = EURA_STAMPS.map(id => (PLACES[id] || LIFE[id]).icon);
 	x.font = "64px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
 	icons.forEach((ic, i) => x.fillText(ic, S/2 - 165 + i*110, 545));
@@ -2803,11 +2794,14 @@ function ringBells(){
 }
 
 /* ---------- Panneau ---------- */
+/* L'étiquette de l'école ; data-ecole, posé sur une carte ou sur le panneau, y règle les couleurs --ec (voir index.html). */
+const ECOLES = { FGES:"FGES", ISEA:"ISEA", EDN:"École du Numérique" };
+const ecoleTag = f => `<span class="school s-${f.school}">${ECOLES[f.school]}</span>`;
 function formationCard(f){
 	const meta = [f.seats ? `${f.seats} places` : null, f.rhythm].filter(Boolean).join(" · ");
 	const game = GAMES[f.id];
-	return `<article class="fcard ${game ? "has-game" : ""}">
-		<div class="top"><span class="school s-${f.school}">${f.school}</span><button class="fav" data-fav="${f.id}" aria-pressed="${favs.has(f.id)}" aria-label="Ajouter au carnet">${favs.has(f.id) ? "♥" : "♡"}</button></div>
+	return `<article class="fcard ${game ? "has-game" : ""}" data-ecole="${f.school}">
+		<div class="top">${ecoleTag(f)}<button class="fav" data-fav="${f.id}" aria-pressed="${favs.has(f.id)}" aria-label="Ajouter au carnet">${favs.has(f.id) ? "♥" : "♡"}</button></div>
 		<h4 data-detail="${f.id}" role="button" tabindex="0" style="cursor:pointer">${f.name}</h4><p class="meta">${meta}</p><p class="pitch">${f.pitch}</p>
 		<button class="btn alt" data-detail="${f.id}" style="margin-top:10px;padding:10px">📖 Programme, débouchés, admission</button>
 		${game ? `<button class="play" data-game="${f.id}">${GAME_INFO[game].icon} Jouer : ${GAME_INFO[game].title}</button>` : ""}
@@ -2857,7 +2851,7 @@ function discovery(){
 		{ icon:"💡", label:"Euratechnologies", got:eura.filter(id => euraStamps.has(id)).length, total:eura.length,
 			next:(id => id && { name:(PLACES[id] || LIFE[id]).name, attr:`data-place="${id}"` })(eura.find(id => !euraStamps.has(id))) },
 		{ icon:"🎮", label:"Mini-jeux réussis", got:gk.filter(k => medals[k]).length, total:gk.length,
-			next:(k => k && { name:GAME_INFO[k].title, attr:`data-game="${GAME_INFO[k].fid}"` })(gk.find(k => !medals[k])) }
+			next:(k => k && { name:GAME_INFO[k].title, attr:playAttr(k) })(gk.find(k => !medals[k])) }
 	];
 	const got = parts.reduce((s, p) => s + p.got, 0), total = parts.reduce((s, p) => s + p.total, 0);
 	return { parts, pct:Math.round(100 * got / total) };
@@ -2887,7 +2881,7 @@ function carnetBody(){
 	const lifeIds = Object.keys(LIFE).filter(id => LIFE[id].pin);
 	const lf = lifeIds.map(id => `<span class="lifechip ${found.has(id) ? "got" : ""}" title="${LIFE[id].name}">${LIFE[id].icon}</span>`).join("");
 	const gk = Object.keys(GAME_INFO), won = gk.filter(k => medals[k]);
-	const md = gk.map(k => `<button class="medal ${medals[k] ? "got" : ""}" data-game="${GAME_INFO[k].fid}" title="${GAME_INFO[k].title}"><i>${medals[k] ? "🏅" : GAME_INFO[k].icon}</i><b>${GAME_INFO[k].title}</b><small>${medals[k] ? "Mention " + medals[k] : "À jouer"}${GAME_INFO[k].parcours ? ` · ${Object.keys(medalsSub[k] || {}).length}/${GAME_INFO[k].parcours.length} parcours` : ""}</small></button>`).join("");
+	const md = gk.map(k => `<button class="medal ${medals[k] ? "got" : ""}" data-ecole="${F.find(f => f.id === GAME_INFO[k].fid).school}" ${playAttr(k)} title="${GAME_INFO[k].title}"><i>${medals[k] ? "🏅" : GAME_INFO[k].icon}</i><b>${GAME_INFO[k].title}</b><small>${medals[k] ? "Mention " + medals[k] : "À jouer"}${GAME_INFO[k].parcours ? ` · ${Object.keys(medalsSub[k] || {}).length}/${GAME_INFO[k].parcours.length} parcours` : ""}</small></button>`).join("");
 	return `${discoveryHTML()}
 		<h3>Mes médailles (${won.length}/${gk.length})</h3><div class="medals">${md}</div>
 		<h3>Tampons de visite</h3><div class="stamps">${st}</div>
@@ -2917,7 +2911,7 @@ function renderFList(){
 	res.forEach(f => (by[f.place] = by[f.place] || []).push(f));
 	$("flist").innerHTML = res.length ? ["falise","wenov","ha"].filter(p => by[p]).map(p =>
 		`<div class="grp"><h3>${PLACES[p].icon} ${PLACES[p].name} · ${by[p].length}</h3><button data-fly="${p}">📍 Voir</button></div>` +
-		by[p].map(f => `<button class="frow" data-detail="${f.id}"><span class="tx"><b>${f.name}</b><small>${f.school} · ${f.rhythm}</small></span>${GAMES[f.id] ? '<span class="g" title="Mini-jeu">🎮</span>' : ""}${favs.has(f.id) ? '<span class="g">♥</span>' : ""}<span class="chev">›</span></button>`).join("")
+		by[p].map(f => `<button class="frow" data-detail="${f.id}"><span class="tx"><b>${f.name}</b><small>${ecoleTag(f)} ${f.rhythm}</small></span>${GAMES[f.id] ? '<span class="g" title="Mini-jeu">🎮</span>' : ""}${favs.has(f.id) ? '<span class="g">♥</span>' : ""}<span class="chev">›</span></button>`).join("")
 	).join("") : `<div class="noresult">Aucune formation ne correspond${fq ? ` à « ${esc(fq)} »` : ""}. Essaie un autre mot ou le filtre « Tout ».</div>`;
 	setMatches(fq || flv !== "toi" ? Object.fromEntries(Object.entries(by).map(([k,v]) => [k, v.length])) : null);
 }
@@ -2929,7 +2923,7 @@ function candidater(f){
 function detailView(f){
 	const d = DETAILS[f.id] || {}, P = PLACES[f.place];
 	const backLbl = panelBack === "nav:formations" ? "Formations" : panelBack === "carnet" ? "Mon carnet" : panelBack && (PLACES[panelBack] || LIFE[panelBack]) ? (PLACES[panelBack] || LIFE[panelBack]).name : null;
-	const head = `${backLbl ? `<button class="back" data-back>← ${backLbl}</button>` : ""}<div class="kick">${f.school} · ${P ? P.name : ""}</div><h2>${f.name}</h2><p>${f.pitch}</p>
+	const head = `${backLbl ? `<button class="back" data-back>← ${backLbl}</button>` : ""}<div class="kick ec">${ecoleTag(f)} ${P ? P.name : ""}</div><h2>${f.name}</h2><p>${f.pitch}</p>
 		<div class="facts">${[f.seats ? `${f.seats} places` : null, f.rhythm].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</div>`;
 	const gk = GAMES[f.id], g = gk && GAME_INFO[gk];
 	const teaser = g ? `<button class="gteaser" data-game="${f.id}"><span class="gic">${g.icon}</span><span><b>${g.title}</b><small>Le mini-jeu de cette formation · ${g.dur}${medals[gk] ? ` · 🏅 ${medals[gk]}` : ""}</small></span><span class="gplay">${medals[gk] ? "Rejouer" : "Jouer"} ▶</span></button>` : "";
@@ -2946,9 +2940,11 @@ function detailView(f){
 		<div class="stickycta"><button class="btn alt fv" data-favd="${f.id}" data-short aria-label="Garder dans mon carnet">${favs.has(f.id) ? "♥" : "♡"}</button><button class="btn main" data-lead="${f.id}">📄 Recevoir la plaquette</button></div>`;
 	return [head, body];
 }
+/* Attributs du bouton qui ouvre un jeu ; data-loader distingue les deux jeux d'une même formation (Camille et Courée). */
+const playAttr = k => `data-game="${GAME_INFO[k].fid}"${GAMES[GAME_INFO[k].fid] === k ? "" : ` data-loader="${k}"`}`;
 function gameHere(id){
 	return (GAME_AT[id] || []).map(k => { const g = GAME_INFO[k];
-		return `<button class="gteaser" data-game="${g.fid}"><span class="gic">${g.icon}</span><span><b>${g.title}</b><small>${F.find(f => f.id === g.fid).name} · ${g.dur}${medals[k] ? ` · 🏅 ${medals[k]}` : ""}</small></span><span class="gplay">${medals[k] ? "Rejouer" : "Jouer"} ▶</span></button>`; }).join("");
+		return `<button class="gteaser" data-ecole="${F.find(f => f.id === g.fid).school}" ${playAttr(k)}><span class="gic">${g.icon}</span><span><b>${g.title}</b><small>${F.find(f => f.id === g.fid).name} · ${g.dur}${medals[k] ? ` · 🏅 ${medals[k]}` : ""}</small></span><span class="gplay">${medals[k] ? "Rejouer" : "Jouer"} ▶</span></button>`; }).join("");
 }
 let justWon = null;      // après une victoire, la vue Jeux félicite et suggère la suite
 function jeuxView(){
@@ -2957,18 +2953,21 @@ function jeuxView(){
 		.sort((a, b) => (a.k === justWon) - (b.k === justWon) || (!!medals[a.k]) - (!!medals[b.k]) || mine.includes(b.f.level) - mine.includes(a.f.level));
 	const won = Object.keys(GAME_INFO).filter(k => medals[k]).length, total = Object.keys(GAME_INFO).length;
 	const head = `<div class="kick">Mini-jeux · ${won}/${total} médaille${won > 1 ? "s" : ""}</div><h2>Joue une formation</h2>
-		<p>Chaque jeu te fait vivre une formation en quelques minutes, avec de vrais exercices de cours.</p>`;
+		<p>Chaque jeu te fait vivre une formation, avec de vrais exercices de cours. Essaie-le en une minute.</p>`;
 	const wf = justWon && GAME_INFO[justWon].fid;
 	const banner = justWon ? `<div class="wonbar">🏅 Médaille <b>${GAME_INFO[justWon].title}</b> : mention ${medals[justWon]} !
 		<div class="wonacts"><button class="btn main" data-lead="${wf}">📄 Recevoir la plaquette</button><button class="btn alt" data-favd="${wf}">${favs.has(wf) ? "♥ Dans mon carnet" : "♡ Garder"}</button></div>
 		<small>Tu as aimé ? Essaie aussi :</small></div>` : "";
-	const card = ({ k, g, f }) => `<div class="gcard ${medals[k] ? "got" : ""}">
-			<div class="gtop"><span class="gic">${g.icon}</span><span><b>${g.title}</b><small>${f.name}</small></span>${medals[k] ? `<span class="gmed" title="Mention ${medals[k]}">🏅</span>` : ""}</div>
-			<p>${g.pitch}</p>
-			${g.parcours ? `<div class="gpar">${g.parcours.map(([id, ic, n]) => `<span class="${medalsSub[k] && medalsSub[k][id] ? "got" : ""}" title="${medalsSub[k] && medalsSub[k][id] ? "Mention " + medalsSub[k][id] : "À découvrir"}">${ic} ${n}${medalsSub[k] && medalsSub[k][id] ? " ✓" : ""}</span>`).join("")}</div>` : ""}
-			<div class="gmeta"><button data-place="${g.where}">📍 ${g.whereLabel}</button><span>⏱️ ${g.dur}</span>${mine.includes(f.level) ? "" : `<span>${f.level === "M" ? "Master" : f.level === "DU" ? "Formation continue" : "Licence"}</span>`}</div>
-			<button class="play wide" data-game="${g.fid}">${medals[k] ? `Rejouer · mention ${medals[k]}` : "🎮 Jouer"}</button>
-		</div>`;
+	// l'image ouvre le jeu comme le bouton « Jouer » ; si elle manque, l'icône du jeu apparaît derrière
+	const card = ({ k, g, f }) => { const open = playAttr(k), sub = medalsSub[k] || {}, lvl = f.level === "M" ? "Master" : f.level === "DU" ? "Formation continue" : "Licence";
+		return `<div class="gcard ${medals[k] ? "got" : ""}" data-ecole="${f.school}">
+			<div class="gimg" ${open}><span class="gico">${g.icon}</span><img src="${g.img || `img/jeu-${k}.jpg`}" width="720" height="405" alt="" loading="lazy" decoding="async" onerror="this.remove()">${ecoleTag(f)}
+				<span class="gdur">⏱️ ${g.dur.split(",")[0]}</span>${medals[k] ? `<span class="gmed">🏅 Mention ${medals[k]}</span>` : ""}</div>
+			<div class="gtxt"><small>${f.name}${mine.includes(f.level) || f.name.startsWith(lvl) ? "" : ` · ${lvl}`}</small><b>${g.title}</b><p>${g.hook}</p>
+				${g.parcours ? `<div class="gpar">${g.parcours.map(([id, ic, n]) => `<span class="${sub[id] ? "got" : ""}" title="${sub[id] ? "Mention " + sub[id] : "À découvrir"}">${ic} ${n}${sub[id] ? " ✓" : ""}</span>`).join("")}</div>` : ""}
+				<div class="gfoot"><button class="gwhere" data-place="${g.where}" title="Voir sur le campus">📍 <span>${g.whereLabel}</span></button><button class="play" ${open} aria-label="${medals[k] ? "Rejouer" : "Jouer"} : ${esc(g.title)}">${medals[k] ? "Rejouer" : "Jouer"}</button></div>
+			</div>
+		</div>`; };
 	const body = banner + list.map(card).join("") + `<div class="empty">D'autres jeux arrivent : un par formation, conçus avec leurs enseignants.</div>`;
 	justWon = null;
 	return [head, body];
@@ -3061,6 +3060,8 @@ function openPanel(id){
 			body = gameHere(id) + body;
 		}
 	}
+	// une fiche formation prend les couleurs de son école
+	if(String(id).startsWith("f:")) $("panel").dataset.ecole = F.find(x => x.id === id.slice(2)).school; else delete $("panel").dataset.ecole;
 	if(!String(id).startsWith("nav:") && !String(id).startsWith("f:")) body += linksHTML(LIFE[id] || PLACES[id]);
 	$("phead").innerHTML = head; $("pbody").innerHTML = body; $("pbody").scrollTop = 0;
 	if(isPhone() && !$("panel").classList.contains("on")){ sheet.h = sheetSnaps()[1]; $("panel").style.height = sheet.h + "px"; }
@@ -3090,7 +3091,7 @@ $("panel").addEventListener("click", e => {
 	const fl = e.target.closest("[data-fly]"); if(fl){ if(fl.dataset.fly === "wenov") goEura("wenov"); else flyToPlace(fl.dataset.fly); return; }
 	const fav = e.target.closest("[data-fav]");
 	if(fav){ toggleFav(fav.dataset.fav); fav.setAttribute("aria-pressed", String(favs.has(fav.dataset.fav))); fav.textContent = favs.has(fav.dataset.fav) ? "♥" : "♡"; if(current === "carnet" && !favs.has(fav.dataset.fav)) openPanel("carnet"); return; }
-	const g = e.target.closest("[data-game]"); if(g){ openGame(g.dataset.game); return; }
+	const g = e.target.closest("[data-game]"); if(g){ openGame(g.dataset.game, g.dataset.loader); return; }
 	if(e.target.closest("[data-openbadge]")){ openBadge(); return; }
 	const go = e.target.closest("[data-go]"); if(go){
 		const [k, arg] = go.dataset.go.split(":");
@@ -3168,19 +3169,19 @@ function gameClosed(){
 	gameExit.guard = false;
 	if(gameExit.pushed){ gameExit.pushed = false; gameExit.ignorePop = true; history.back(); }      // retire l'entrée posée à l'ouverture
 }
-/* Polices de la charte (Tiempos Headline pour les titres, Inter pour le texte) : chargées avant d'ouvrir un jeu,
+/* Polices de la charte (Tiempos Headline ou, à défaut, Newsreader pour les titres, Inter pour le texte) : chargées avant d'ouvrir un jeu,
    car les étiquettes 3D sont dessinées sur canevas et ne se redessinent pas toutes seules. 2,5 s au plus. */
 let charteP = null;
 function charteFonts(){
 	if(!document.fonts) return Promise.resolve();
 	return charteP = charteP || Promise.race([
-		Promise.all(["300 20px 'Tiempos Headline'", "300 20px Inter", "700 20px Inter", "italic 300 20px Inter"].map(f => document.fonts.load(f))).catch(() => {}),
+		Promise.all(["300 20px 'Tiempos Headline'", "300 20px Newsreader", "300 20px Inter", "700 20px Inter", "italic 300 20px Inter"].map(f => document.fonts.load(f).catch(() => {}))),      // chacune à part : Tiempos absente ne doit pas empêcher d'attendre les autres
 		new Promise(r => setTimeout(r, 2500))
 	]);
 }
 function openGame(fid, loader){
 	const f = F.find(x => x.id === fid);
-	const kind = GAMES[fid], load = GAME_LOADERS[loader || kind];      // loader : une autre version du jeu de la formation (prototype)
+	const kind = loader || GAMES[fid], load = GAME_LOADERS[kind];      // loader : un autre jeu de la même formation (Courée, la boutique), avec sa propre médaille
 	if(!f || !load) return;
 	$("ambiance").hidden = true;
 	let won = false, mention = null, counted = false, stageN = 0;
@@ -3653,6 +3654,12 @@ function homeView(){
 	const a = innerWidth/innerHeight, dist = a < 1 ? 230 : 165, t = V(0,0,-14);
 	return { pos: t.clone().add(V(.18, .55, .82).normalize().multiplyScalar(dist)), target:t };
 }
+/* Accueil : la façade de l'Hôtel Académique, de plus près, au-dessus du titre (la vue est remontée selon la hauteur du texte). */
+function welcomeView(){
+	const a = innerWidth/innerHeight, t = V(0, 6, -14);
+	return { pos: t.clone().add(V(.22, .4, .88).normalize().multiplyScalar(a < 1 ? 200 : 128)), target:t };
+}
+const welcomeOffset = () => Math.min(viewH*.3, $("whero").offsetHeight*.45);
 /* La brume commence toujours un peu derrière le point regardé : le campus reste net,
    même quand la caméra recule (vue d'ensemble sur téléphone), et seul l'horizon s'estompe. */
 function fogFollow(force){
@@ -3840,7 +3847,7 @@ function frame(){
 	watchPerf(rawDt);
 	if(perfHud) perfHud.begin();
 	TIME.value = t;
-	stepLight(dt); stepOrtho(dt);
+	stepLight(Math.min(rawDt, .5)); stepOrtho(dt);          // lumière : en temps réel, le fondu dure autant sur un appareil lent
 
 	if(cine){
 		cine.A.tick(dt);
@@ -3875,6 +3882,7 @@ function frame(){
 		const b = limits.box;
 		controls.target.x = THREE.MathUtils.clamp(controls.target.x, b[0], b[1]);
 		controls.target.z = THREE.MathUtils.clamp(controls.target.z, b[2], b[3]);
+		if(!entered && controls.autoRotate && Math.abs(controls.getAzimuthalAngle() - .245) > .5) controls.autoRotateSpeed = Math.sign(controls.getAzimuthalAngle() - .245)*.3;          // accueil : la vue va et vient devant la façade
 		controls.update();
 		if(street && !fly){ const dy = STREET_EYE - camera.position.y; camera.position.y = STREET_EYE; controls.target.y += dy; }          // à hauteur d'yeux, on ne vole pas
 	}
@@ -3882,7 +3890,7 @@ function frame(){
 	// fiche ouverte (ordinateur : à droite) ou fiche / carrousel (téléphone : en bas) : la vue se décale
 	const phone = isPhone(), k5 = Math.min(1, dt*5);
 	offX += ((!phone && panelShift ? 210 : 0) - offX)*k5;
-	offY += ((phone ? phoneOffsetY() : 0) - offY)*(drag ? 1 : k5);
+	offY += ((!entered ? welcomeOffset() : phone ? phoneOffsetY() : 0) - offY)*(drag || first ? 1 : k5);
 	if(Math.abs(offX) > .5 || Math.abs(offY) > .5) camera.setViewOffset(viewW, viewH, offX, offY, viewW, viewH);
 	else if(camera.view && camera.view.enabled) camera.clearViewOffset();
 
@@ -3965,6 +3973,7 @@ setInterval(() => {
 	if(performance.now() - lastInput > IDLE_MS){ idleTour = true; startTour(true); }
 }, 2000);
 
+{ const w = welcomeView(); camera.position.copy(w.pos); controls.target.copy(w.target); }
 applyAmbiance(true);
 setQuality(qualityMode === "auto" ? guessQuality() : qualityMode);
 refreshHud();
@@ -4099,5 +4108,5 @@ if(/[?&]debug/.test(location.search)) window.campus = { THREE, scene, camera, co
 	view(px,py,pz,tx,ty,tz){ fly = null; intro = null; camera.position.set(px,py,pz); controls.target.set(tx,ty,tz); controls.update(); if(entered) updatePins(); },
 	set(k,v){ if(k === "season") seasonKey = v; if(k === "time") timeMode = v; applyAmbiance(true); },
 	// heure solaire figée (captures avant/après : tools/captures_rendu.cjs) ; heure() sans argument rend l'horloge réelle
-	heure(iso){ clockFixed = iso ? new Date(iso) : null; timeMode = "auto"; dayTime = null; applyAmbiance(true); return { ...nowSun(), night, golden }; }, setQuality, get post(){ return post; }, crowd, get quality(){ return quality; }, get far(){ return { horizon, farWood }; } };
+	heure(iso){ vitrine = false; clockFixed = iso ? new Date(iso) : null; timeMode = "auto"; dayTime = null; applyAmbiance(true); return { ...nowSun(), night, golden }; }, setQuality, get post(){ return post; }, crowd, get quality(){ return quality; }, get far(){ return { horizon, farWood }; } };
 requestAnimationFrame(frame);

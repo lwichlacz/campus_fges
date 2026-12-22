@@ -5,10 +5,10 @@
    suit le dossier : les biens se rangent dans leur zone, la communauté se partage au décès, l'héritage se place…
    On raisonne avec le droit d'aujourd'hui. Famille fictive. Contenu à relire par l'équipe du master. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { soigner, modele, meuble, grain } from "./rendu.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
+import { soigner, modele, meuble, grain } from "./rendu.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
 
 const COURSES = {
 	famille: ["Droit de la famille", "Régimes matrimoniaux, PACS, concubinage : qui possède quoi dans un couple, et que changer quand la vie change."],
@@ -52,7 +52,7 @@ const CSS = `
 	.gp-hint,.gp-tl{bottom:auto}
 }
 .gp-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#872850}
-.gp-h{font:300 22px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 6px;color:#0f3168}
+.gp-h{font:300 22px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 6px;color:#0f3168}
 .gp-p{margin:0 0 10px;color:#4a5450;font-size:14.5px}
 .gp-year{display:inline-block;font:300 13px Inter,Arial,sans-serif;background:#0f3168;color:#fbf5f8;border-radius:6px;padding:3px 9px;margin-bottom:6px}
 .gp-story{background:#fbf5f8;border-left:4px solid #872850;border-radius:4px;padding:10px 12px;margin:8px 0 12px;font-size:14px;color:#3d3528}
@@ -69,7 +69,7 @@ const CSS = `
 .gp-opt[aria-pressed=true]{border-color:#0f3168;box-shadow:0 0 0 3px rgba(31,61,49,.18)}
 .gp-n{font-size:12px;font-weight:800;color:#872850;margin-bottom:4px}
 .gp-item{background:#fff;border:2px solid #872850;border-radius:10px;padding:10px 12px;margin:6px 0;font-size:14px}
-.gp-item b{display:block;font:300 16px Tiempos Headline,Times New Roman,serif;color:#0f3168}
+.gp-item b{display:block;font:300 16px Tiempos Headline,Newsreader,Times New Roman,serif;color:#0f3168}
 .gp-item small{color:#6f6a5c}
 .gp-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .gp-acts button{border:2px solid #d9cfb4;background:#fff;border-radius:10px;padding:8px 10px;font:700 13px Inter,Arial,sans-serif;cursor:pointer;color:#24302a;display:flex;align-items:center;gap:6px}
@@ -92,7 +92,7 @@ const CSS = `
 .gp-tbl td button.ko{border-color:#872850;background:#fdeceb}
 .gp-course{background:#fff;border:2px solid #872850;border-radius:10px;padding:12px 14px;margin:10px 0 4px}
 .gp-course .tag{display:inline-block;background:#fbf5f8;color:#872850;font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px;margin-bottom:6px}
-.gp-course b{display:block;font:300 17px Tiempos Headline,Times New Roman,serif;margin-bottom:3px}
+.gp-course b{display:block;font:300 17px Tiempos Headline,Newsreader,Times New Roman,serif;margin-bottom:3px}
 .gp-course span{font-size:14px;color:#4a5450}
 .gp-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
 .gp-list li{background:#fff;border:1px solid #fbf5f8;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:700}
@@ -131,7 +131,7 @@ const CSS = `
 .gp-delta span{font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:#fbf5f8}
 .gp-tip{background:#fbf5f8;border-left:4px solid #872850;border-radius:4px;padding:8px 10px;font-size:13.5px;margin:8px 0}
 .gp-gate{background:#0f3168;color:#fbf5f8;border-radius:10px;padding:12px 14px;margin:12px 0 4px;font-size:14px;line-height:1.4;animation:gpUp .35s both}
-.gp-gate b{display:block;font:300 17px/1.25 Tiempos Headline,Times New Roman,serif;color:#fff;margin-bottom:4px}
+.gp-gate b{display:block;font:300 17px/1.25 Tiempos Headline,Newsreader,Times New Roman,serif;color:#fff;margin-bottom:4px}
 @media (max-width:${MOBILE - 1}px){ .gp-gate span{display:none} .gp-gate b{margin:0} }      /* téléphone : le bouton « Ouvrir tout le dossier » doit rester à l'écran */
 .gp-real{font-style:italic;color:#6f6a5c;font-size:13.5px;margin:6px 0}
 .gp-sim{font-variant-numeric:tabular-nums;font-size:13.5px;margin:6px 0;padding:0;list-style:none}
@@ -145,11 +145,11 @@ const CSS = `
 .gp-bubble p b{display:block;font:700 10.5px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#872850;margin-bottom:2px}
 .gp-cs{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#3b2a5a,#7a3e8f);color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px;animation:gpCs .7s cubic-bezier(.2,1.4,.4,1) both}
 .gp-cs i{font-style:normal;font-size:30px;animation:gpDie 1s ease both}
-.gp-cs b{font:300 18px Tiempos Headline,Times New Roman,serif;display:block}
+.gp-cs b{font:300 18px Tiempos Headline,Newsreader,Times New Roman,serif;display:block}
 .gp-cs small{opacity:.85;font-weight:700}
 @keyframes gpCs{from{opacity:0;transform:rotateX(90deg)}}
 @keyframes gpDie{0%{transform:rotate(0)}70%{transform:rotate(720deg) scale(1.3)}100%{transform:rotate(720deg)}}
-.gp-clock{font:300 26px Tiempos Headline,Times New Roman,serif;text-align:center;color:#0f3168;margin:8px 0}
+.gp-clock{font:300 26px Tiempos Headline,Newsreader,Times New Roman,serif;text-align:center;color:#0f3168;margin:8px 0}
 @media (max-width:520px){ .gp-bubble svg{width:46px;height:46px} .gp-bubble p{font-size:12.5px;padding:6px 10px} .gp-meters{gap:4px;left:8px;right:60px} .gp-m{min-width:0;padding:4px 7px;font-size:12px} .gp-m small{display:none}
 	.gp-m.fam b:before{content:"💰 "}.gp-m.fisc b:before{content:"🏛 "}.gp-m.conf b:before{content:"⚡ "} }
 @media (max-width:440px){ .gp-c{min-height:150px;padding:8px 5px} .gp-c .ic{font-size:28px} .gp-c b{font-size:12.5px} .gp-c small{font-size:10.5px} .gp-m{min-width:56px;font-size:11.5px;padding:4px 8px} }
@@ -220,7 +220,7 @@ function world(canvas){
 		books.forEach(([x, y, z, w, h], i) => { mtx.makeScale(w, h, 1.9); mtx.setPosition(x, y, z); bm.setMatrixAt(i, mtx); bm.setColorAt(i, col.set(PAL[(i*7 + (i >> 3)) % PAL.length])); });
 		deco.add(bm);
 		// plaque de l'étude, entre la bibliothèque et la fenêtre
-		const plaque = tex(512, 128, (x, w, h) => { x.fillStyle = "#c9a548"; x.fillRect(0, 0, w, h); x.strokeStyle = "#7a5a1a"; x.lineWidth = 8; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = "#3b2a10"; x.textAlign = "center"; x.font = "300 44px Tiempos Headline,Times New Roman,serif"; x.fillText("Maître Bonchamp", w/2, 62); x.font = "700 26px Inter,Arial,sans-serif"; x.fillText("NOTAIRE", w/2, 100); });
+		const plaque = tex(512, 128, (x, w, h) => { x.fillStyle = "#c9a548"; x.fillRect(0, 0, w, h); x.strokeStyle = "#7a5a1a"; x.lineWidth = 8; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = "#3b2a10"; x.textAlign = "center"; x.font = "300 44px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillText("Maître Bonchamp", w/2, 62); x.font = "700 26px Inter,Arial,sans-serif"; x.fillText("NOTAIRE", w/2, 100); });
 		still(new THREE.PlaneGeometry(5, 1.25), new THREE.MeshStandardMaterial({ map:plaque, metalness:.4, roughness:.4 }), -8.75, FY + 13, -31.4);
 		// le mobilier de l'étude (modeles/mobilier.glb, Kenney CC0) : plantes, fauteuils club, lampadaire ; hors du chemin de la caméra
 		modele("modeles/mobilier.glb").then(gl => {
@@ -241,7 +241,7 @@ function world(canvas){
 		const bulb = new THREE.PointLight("#ffd9a0", 6, 9, 1.6); bulb.position.set(0, 1.7, .6); lamp.add(bulb);
 		const dossiers = new THREE.Group(); dossiers.position.set(-9.2, 0, -9); dossiers.rotation.y = .5; scene.add(dossiers);
 		["#d8c08a", "#c9b07a", "#e2cc98", "#bfa36b"].forEach((c, i) => { const d = mesh(new THREE.BoxGeometry(2.2, .16, 2.9), M(c), (i % 2)*.12, .08 + i*.17, -(i % 2)*.1); d.rotation.y = (i - 1.5)*.05; dossiers.add(d); });
-		const cover = mesh(new THREE.PlaneGeometry(1.9, 1.1), new THREE.MeshStandardMaterial({ map:tex(256, 148, (x, w, h) => { x.fillStyle = "#fff8e8"; x.fillRect(0, 0, w, h); x.fillStyle = "#3b2a10"; x.textAlign = "center"; x.font = "300 30px Tiempos Headline,Times New Roman,serif"; x.fillText("Dossier", w/2, 62); x.fillText("Deslaurier", w/2, 104); }) }), .12, .78, -.3); cover.rotation.x = -Math.PI/2; dossiers.add(cover);
+		const cover = mesh(new THREE.PlaneGeometry(1.9, 1.1), new THREE.MeshStandardMaterial({ map:tex(256, 148, (x, w, h) => { x.fillStyle = "#fff8e8"; x.fillRect(0, 0, w, h); x.fillStyle = "#3b2a10"; x.textAlign = "center"; x.font = "300 30px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillText("Dossier", w/2, 62); x.fillText("Deslaurier", w/2, 104); }) }), .12, .78, -.3); cover.rotation.x = -Math.PI/2; dossiers.add(cover);
 		const tampon = new THREE.Group(); tampon.position.set(-4.4, 0, -12.2); scene.add(tampon);
 		tampon.add(mesh(new THREE.BoxGeometry(1.4, .14, 1), M("#2a2a2a"), 1.1, .07, 0), mesh(new THREE.CylinderGeometry(.35, .35, .18, 20), M("#8f1d21"), 0, .09, 0), mesh(new THREE.CylinderGeometry(.12, .16, .7, 12), M("#6b3a1f"), 0, .53, 0), mesh(new THREE.SphereGeometry(.24, 14, 10), M("#6b3a1f"), 0, .95, 0));
 		const stylo = mesh(new THREE.CylinderGeometry(.07, .07, 2, 10), M("#111", { metalness:.5, roughness:.3 }), 4, .1, -12.2); stylo.rotation.set(0, 0, Math.PI/2); stylo.rotation.y = .4; scene.add(stylo);

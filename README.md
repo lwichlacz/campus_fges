@@ -43,6 +43,7 @@ Sans interaction pendant 60 s, la visite guidée se lance seule (écran de veill
 | `js/landmarks.js` | Plaques de rue, panneaux « M » vers les stations, lieux réels |
 | `js/monuments.js` | Églises, cathédrale, beffroi et tours sur l'horizon |
 | `js/data.js` | Formations, lieux, liens, ambiances, journées types « Vis ma vie d'étudiant » (`DAYS`, à faire valider avec `docs/validation-journees.md`) |
+| `js/contenu.js` · `js/contenu-campus.js` | Contenus modifiés par l'équipe dans WordPress (**Campus 3D → Contenus**) : lus au chargement et posés par-dessus `data.js` et `details.js`. `?contenu=fichier.json` pour essayer en local |
 | `js/details.js` | Fiches détaillées des formations (programme, débouchés, admission) |
 | `js/atrium.js` · `js/chapelle.js` | Les intérieurs visitables |
 | `js/games/comptoir.js` | Mini-jeu « Le Comptoir » (Licence Gestion) ; variante « caisse » avec `?caisse` |
@@ -64,9 +65,10 @@ Sans interaction pendant 60 s, la visite guidée se lance seule (écran de veill
 | `js/games/studio.js` | Qualité de rendu commune aux mini-jeux : reflets d'un studio généré en code, fond de pièce, ombres douces, légère profondeur de champ sur ordinateur (rien ne change l'univers d'un jeu) |
 | `js/games/palier.js` | Le « teasing » commun aux mini-jeux : chaque jeu s'ouvre à chaud sur une scène d'une minute, puis ce palier propose de continuer, de recevoir la plaquette ou de revenir au campus (compté dans l'entonnoir : `jeu-palier`, `jeu-suite`) |
 | `docs/validation-*.md` | Fiches de validation des mini-jeux (contenus validés par les enseignants) |
+| `docs/passation.md` | **Pour l'équipe** : modifier le campus sans code, comptes à transférer, pannes |
 | `docs/mise-en-ligne.md` | **Mise en ligne** : GitHub Pages, branchement du formulaire sur le CRM |
 | `tools/version.py` | **À lancer avant chaque push** : numérote les fichiers JS (`?v=…`) pour que les téléphones ne gardent pas d'anciennes versions en cache |
-| `tools/wordpress/` | Relais du formulaire pour la production (extension WordPress) |
+| `tools/wordpress/` | Extension WordPress : back-office des contenus, plaquettes, relais du formulaire. `python tools/wordpress/build.py` régénère `formations.json`, `contenu-base.json` et le zip |
 | `js/audio.js` | Musique lofi, ambiances et effets sonores générés |
 | `js/kit.js` | Outils 3D partagés (formes, fenêtres, étudiants) |
 | `tools/build_map.py` | Régénère `js/vauban.js` depuis les extraits de `tools/osm/` (et le repère du jeu, `tools/osm/repere.json`) |

@@ -40,7 +40,7 @@ const VIEWS = [
 		});
 		await p.goto(BASE + "?debug", { waitUntil:"load", timeout:120000 });
 		await p.waitForFunction(() => window.campus && window.campus.far.horizon, { timeout:180000 });
-		await p.evaluate(() => { document.getElementById("go").click(); });
+		await p.evaluate(() => { document.querySelector('#welcome [data-p="lycee"]').click(); });
 		await new Promise(r => setTimeout(r, 3000));
 		await p.addStyleTag({ content:"body > *:not(#scene){ visibility:hidden !important }" });
 		const info = await p.evaluate(() => { const C = window.campus; C.setQuality("haute"); return { solaire:typeof C.heure === "function", qualite:C.quality }; });

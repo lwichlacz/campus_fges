@@ -521,7 +521,7 @@ export async function createPost(renderer, scene, camera){
 			gtao.enabled = !!ao; gtao.scene = sc; gtao.camera = cam;
 			composer.render();
 		},
-		setNight(k){ bloom.strength = .12 + .5*k; bloom.threshold = .95 - .25*k; bloom.radius = .45 + .2*k; },
+		setNight(k){ bloom.strength = .12 + .3*k; bloom.threshold = .95 - .25*k; bloom.radius = .45 + .2*k; },
 		dispose(){ composer.dispose(); rt.dispose(); }
 	};
 }

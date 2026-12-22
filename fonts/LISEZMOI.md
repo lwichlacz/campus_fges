@@ -5,4 +5,5 @@
   La licence web de l'université couvre le domaine **univ-catholille.fr** ; ce dépôt est public, donc les fichiers
   ne doivent pas y être publiés. Déposer `tiempos-headline-regular.woff2` et `tiempos-headline-regular-italic.woff2`
   dans `fonts/tiempos/` (dossier ignoré par git) sur le serveur qui héberge le campus, si la licence le couvre.
-  Sans ces fichiers, les titres s'affichent en Georgia.
+  Sans ces fichiers, les titres s'affichent en Newsreader (Production Type, licence libre OFL), chargée depuis Google Fonts.
+  Dans le code, la suite est toujours : Tiempos Headline, Newsreader, Times New Roman.

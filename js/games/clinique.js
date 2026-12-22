@@ -19,10 +19,10 @@
    L'interface est le dossier de visite de la clinique ; la Dre Vasseur, vétérinaire associée, y colle ses mots.
    Ferme, personnes, animaux, produit et valeurs sont fictifs ou simplifiés ; écoles réelles citées comme débouchés.
    Contenu à relire par l'équipe de la prépa (docs/validation-veto.md). */
-import { stage3d, THREE } from "./stage3d.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
-import { soleil, modele, copie, recolorer, grain, guideGeste } from "./rendu.js?v=bb1d9ed70c";
+import { stage3d, THREE } from "./stage3d.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
+import { soleil, modele, copie, recolorer, grain, guideGeste } from "./rendu.js?v=41ad44ac9b";
 
 const SPEED = /[?&]vite/.test(location.search) ? 5 : 1;      // ?vite : attentes et animations 5 fois plus rapides (tests)
 
@@ -77,10 +77,10 @@ const CSS = `
 		repeating-linear-gradient(transparent 0 25px,rgba(33,183,203,.2) 25px 26px) 0 64px local,#fffdf8;
 	box-shadow:0 18px 40px rgba(15,49,104,.28),inset 0 0 0 1px #d8d2c4}
 .cr-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 -16px 10px -18px;padding:10px 16px 8px 18px;background:#0f3168;color:#fff;font-size:11px;font-weight:700;border-radius:0 10px 0 0}
-.cr-top b{font:300 16px "Tiempos Headline",Times New Roman,serif;color:#fff}
+.cr-top b{font:300 16px "Tiempos Headline",Newsreader,Times New Roman,serif;color:#fff}
 .cr-top span{color:#9fe6ef;text-align:right}
 .cr-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#13808f}
-.cr-h{font:300 24px/1.15 "Tiempos Headline",Times New Roman,serif;margin:2px 0 8px;color:#0f3168}
+.cr-h{font:300 24px/1.15 "Tiempos Headline",Newsreader,Times New Roman,serif;margin:2px 0 8px;color:#0f3168}
 .cr-p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#4f5c69}
 .cr-p b{font-weight:700;color:#0c2340}
 .cr-log{display:grid;gap:3px;margin:8px 0}
@@ -96,7 +96,7 @@ const CSS = `
 .cr-note small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a6d12;margin-bottom:2px}
 .cr-note:empty{display:none}
 .cr-num{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0}
-.cr-num div{font:300 24px "Tiempos Headline",Times New Roman,serif;font-variant-numeric:tabular-nums;color:#0f3168}
+.cr-num div{font:300 24px "Tiempos Headline",Newsreader,Times New Roman,serif;font-variant-numeric:tabular-nums;color:#0f3168}
 .cr-num small{display:block;font:700 10px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#848487}
 .cr-graph{display:block;width:100%;background:#fff;border:1px solid #c9d6e3;border-radius:4px;margin:6px 0;touch-action:none}
 .cr-graph[data-hct]{cursor:ew-resize}
@@ -108,7 +108,7 @@ const CSS = `
 .cr-go:focus-visible,.cr-alt:focus-visible{outline:3px solid #21b7cb;outline-offset:2px}
 .cr-course{background:#fff;border:1.5px dashed #21b7cb;border-radius:8px;padding:8px 10px;margin:8px 0;animation:crW .35s both}
 .cr-course small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#13808f}
-.cr-course b{display:block;font:300 17px "Tiempos Headline",Times New Roman,serif;color:#0f3168}
+.cr-course b{display:block;font:300 17px "Tiempos Headline",Newsreader,Times New Roman,serif;color:#0f3168}
 .cr-course span{font-size:13px;color:#4f5c69}
 .cr-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0;background:#fff}
 .cr-tbl td{padding:5px 4px;border-top:1px solid #d5dee7;vertical-align:top}.cr-tbl td:last-child{text-align:right;font-weight:700}
@@ -270,7 +270,7 @@ export function openClinique({ formation, audio, isFav, toggleFav, onClose, onEv
 		box(40, 1.6, .5, "#cfcac0", 0, 0, -7.6);
 		box(.4, 11, 20, "#8b6a46", -20, 0, 2); box(.4, 11, 20, "#8b6a46", 20, 0, 2);
 		box(40, .5, .5, "#21b7cb", 0, 7.4, -7.7);
-		const sign = W.canvasTex(512, 140, x => { x.fillStyle = "#fffdf8"; x.fillRect(0, 0, 512, 140); x.fillStyle = "#0f3168"; x.font = "300 46px 'Tiempos Headline',Times New Roman,serif"; x.textAlign = "center"; x.fillText("Ferme du Riez", 256, 64); x.font = "700 21px Inter,Arial,sans-serif"; x.fillStyle = "#13808f"; x.fillText("Vaches flamandes · élevage fictif", 256, 108); });
+		const sign = W.canvasTex(512, 140, x => { x.fillStyle = "#fffdf8"; x.fillRect(0, 0, 512, 140); x.fillStyle = "#0f3168"; x.font = "300 46px 'Tiempos Headline',Newsreader,Times New Roman,serif"; x.textAlign = "center"; x.fillText("Ferme du Riez", 256, 64); x.font = "700 21px Inter,Arial,sans-serif"; x.fillStyle = "#13808f"; x.fillText("Vaches flamandes · élevage fictif", 256, 108); });
 		mesh(G(new THREE.PlaneGeometry(6, 1.65)), new THREE.MeshBasicMaterial({ map:sign }), -7, 5.6, -7.75);
 		// le cornadis (barrière où les vaches passent la tête), et la table d'alimentation derrière
 		for(let z = -4.4; z <= 4.4; z += 1.1) cyl(.07, .07, 3, steel, 2.05, .5, z);
@@ -411,7 +411,7 @@ export function openClinique({ formation, audio, isFav, toggleFav, onClose, onEv
 		box(40, .3, .5, "#21b7cb", LX, 11.2, -6.1);
 		const sky = W.canvasTex(256, 128, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#9cc8ea"); g.addColorStop(1, "#e8f1f6"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = "#8bb75c"; x.fillRect(0, h*.68, w, h); });
 		box(11, 4.6, .3, "#f7f8f9", LX - 6, 6.2, -6.2); mesh(G(new THREE.PlaneGeometry(10.4, 4)), new THREE.MeshBasicMaterial({ map:sky }), LX - 6, 8.5, -6.0);
-		const pos = W.canvasTex(420, 160, x => { x.fillStyle = "#fff"; x.fillRect(0, 0, 420, 160); x.fillStyle = "#0f3168"; x.font = "300 36px 'Tiempos Headline',Times New Roman,serif"; x.fillText("Clinique vétérinaire des Prés", 20, 64); x.font = "700 20px Inter,Arial,sans-serif"; x.fillStyle = "#13808f"; x.fillText("Laboratoire · clinique fictive", 20, 112); });
+		const pos = W.canvasTex(420, 160, x => { x.fillStyle = "#fff"; x.fillRect(0, 0, 420, 160); x.fillStyle = "#0f3168"; x.font = "300 36px 'Tiempos Headline',Newsreader,Times New Roman,serif"; x.fillText("Clinique vétérinaire des Prés", 20, 64); x.font = "700 20px Inter,Arial,sans-serif"; x.fillStyle = "#13808f"; x.fillText("Laboratoire · clinique fictive", 20, 112); });
 		mesh(G(new THREE.PlaneGeometry(5.2, 2)), new THREE.MeshBasicMaterial({ map:pos }), LX + 8, 8, -6.15);
 	}
 	// la centrifugeuse, son rotor à huit logements, son couvercle
@@ -1064,7 +1064,7 @@ export function openClinique({ formation, audio, isFav, toggleFav, onClose, onEv
 			ordTex.redraw((x, w, h) => {
 				x.fillStyle = "#fffdf8"; x.fillRect(0, 0, w, h);
 				x.fillStyle = "#0f3168"; x.fillRect(0, 0, w, 110);
-				x.fillStyle = "#fff"; x.font = "300 44px 'Tiempos Headline',Times New Roman,serif"; x.fillText("Ordonnance et compte rendu de visite", 50, 70);
+				x.fillStyle = "#fff"; x.font = "300 44px 'Tiempos Headline',Newsreader,Times New Roman,serif"; x.fillText("Ordonnance et compte rendu de visite", 50, 70);
 				x.font = "700 21px Inter,Arial,sans-serif"; x.textAlign = "right"; x.fillText("Clinique vétérinaire des Prés (fictive)", w - 50, 68); x.textAlign = "left";
 				x.fillStyle = "#4f5c69"; x.font = "300 24px Inter,Arial,sans-serif";
 				x.fillText("Élevage : ferme du Riez (fictive), Rémi, éleveur · génisses flamandes de 18 mois", 50, 160);

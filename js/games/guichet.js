@@ -8,11 +8,11 @@
    comparer des pièces, compter des jours ouvrés, régler le simulateur, couper un budget, maintenir « Stop ».
    Les contenus (répliques, chiffres, indices, cours) sont dans guichet-data.js. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
-import { makePerson, std, box, cyl } from "../kit.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
-import { COURSES, CLIENTS, NOTE, PINS, ALERTS, SUSPECTS, CULPRIT, IMMO, immoCalc, immoBest, euro } from "./guichet-data.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
+import { makePerson, std, box, cyl } from "../kit.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
+import { COURSES, CLIENTS, NOTE, PINS, ALERTS, SUSPECTS, CULPRIT, IMMO, immoCalc, immoBest, euro } from "./guichet-data.js?v=41ad44ac9b";
 
 const SPEED = /[?&]vite/.test(location.search) ? 6 : 1;      // ?vite : tout va 6 fois plus vite (pour tester)
 const MENTIONS = ["De justesse", "Assez bien", "Bien", "Très bien"];
@@ -55,7 +55,7 @@ const CSS = `
 .gq-timer{height:6px;flex:none;border-radius:3px;background:rgba(15,49,104,.15);overflow:hidden}
 .gq-timer i{display:block;height:100%;background:#21b7cb;transform-origin:left;transition:background .3s}
 .gq-timer.low i{background:#e0533d}
-.gq-doc{background:#fffdf6;border-radius:6px;padding:12px 14px;box-shadow:0 6px 18px rgba(15,49,104,.25);font-family:Tiempos Headline,Times New Roman,serif;font-weight:300}
+.gq-doc{background:#fffdf6;border-radius:6px;padding:12px 14px;box-shadow:0 6px 18px rgba(15,49,104,.25);font-family:Tiempos Headline,Newsreader,Times New Roman,serif;font-weight:300}
 .gq-doc h4{margin:0 0 6px;font:700 12px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6b7a90}
 .gq-row{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px dashed #cdd5df;background:none;padding:9px 6px;font:300 15px Inter,Arial,sans-serif;color:#0f3168;cursor:pointer;min-height:44px;text-align:left;transition:background .2s}
 .gq-row b{font-family:Inter,Arial,sans-serif;font-weight:300;white-space:nowrap}
@@ -127,10 +127,10 @@ const CSS = `
 .gq-ov[hidden]{display:none}
 .gq-cardx{max-width:580px;width:100%;max-height:100%;overflow:auto;background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35);user-select:text;-webkit-user-select:text}
 .gq-cardx.wide{max-width:940px;background:#fffdf6}
-.gq-cardx h2{font:300 26px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 8px;color:#0f3168}
+.gq-cardx h2{font:300 26px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 8px;color:#0f3168}
 .gq-cardx .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#0f3168;font-weight:900;margin:0 0 4px}
 .gq-cardx p{font-size:14.5px;line-height:1.5;margin:0 0 10px}
-.gq-memo{background:#fffdf6;border:1px solid #e9f7fa;border-left:6px solid #e0533d;border-radius:6px;padding:10px 12px;margin:6px 0 12px;font-family:Tiempos Headline,Times New Roman,serif;font-weight:300;font-size:14px;line-height:1.45;box-shadow:0 3px 10px rgba(15,49,104,.08)}
+.gq-memo{background:#fffdf6;border:1px solid #e9f7fa;border-left:6px solid #e0533d;border-radius:6px;padding:10px 12px;margin:6px 0 12px;font-family:Tiempos Headline,Newsreader,Times New Roman,serif;font-weight:300;font-size:14px;line-height:1.45;box-shadow:0 3px 10px rgba(15,49,104,.08)}
 .gq-memo .hd{font:700 11px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9b2e1d;margin-bottom:4px}
 .gq-memo ol{list-style:none;margin:6px 0;padding:0}
 .gq-memo li{margin:4px 0;padding-left:28px;position:relative}

@@ -16,7 +16,7 @@ const CSS = `
 .pl-card{width:100%;max-width:430px;max-height:100%;overflow:auto;background:#fffcf3;color:#24302a;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:18px 18px 14px;box-sizing:border-box;animation:plUp .4s cubic-bezier(.2,.8,.2,1) both;border-top:6px solid var(--pl,#b08a3e)}
 @keyframes plUp{from{opacity:0;transform:translateY(24px)}}
 .pl-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pl,var(--ec-texte,#0f3168))}
-.pl-h{font:300 21px/1.2 Tiempos Headline,Times New Roman,serif;margin:6px 0 8px;color:#1f2b26}
+.pl-h{font:300 21px/1.2 Tiempos Headline,Newsreader,Times New Roman,serif;margin:6px 0 8px;color:#1f2b26}
 .pl-p{margin:0 0 6px;font-size:14.5px;line-height:1.45;color:#4a5450}
 .pl-go{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:var(--ec-fort,#0f3168);color:#fff;font:700 16px Inter,Arial,sans-serif;cursor:pointer;margin-top:12px}
 .pl-alt{display:block;width:100%;border:2px solid #ddd3bb;border-radius:12px;padding:11px;background:#fff;color:#1f2b26;font:700 14px Inter,Arial,sans-serif;cursor:pointer;margin-top:8px}

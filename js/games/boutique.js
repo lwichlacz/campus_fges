@@ -5,10 +5,10 @@
    Le site est montré comme une boutique en 3D vue en coupe : chaque personnage est un groupe de visiteurs,
    ceux qui font demi-tour sont des ventes perdues. Chiffres simplifiés et illustratifs, à relire par l'équipe du master. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const COURSES = {
 	ux:    ["UX design, UI et accessibilité", "Observer les utilisateurs, simplifier les parcours, rendre un site lisible par tous (contrastes, formulaires, WCAG)."],
@@ -48,7 +48,7 @@ const CSS = `
 .eb-top{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;gap:12px;padding:0 14px;z-index:4;pointer-events:none}
 .eb-top>*{pointer-events:auto}
 .eb-brand{display:flex;align-items:center;gap:9px;font:300 15px Inter,Arial,sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.eb-brand i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:300 19px Tiempos Headline,Times New Roman,serif;color:var(--cream);background:var(--brick);box-shadow:0 4px 10px rgba(178,58,36,.35);font-style:normal}
+.eb-brand i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:300 19px Tiempos Headline,Newsreader,Times New Roman,serif;color:var(--cream);background:var(--brick);box-shadow:0 4px 10px rgba(178,58,36,.35);font-style:normal}
 .eb-brand small{display:block;font:700 10.5px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .eb-steps{list-style:none;margin:0 auto;padding:4px;display:flex;gap:2px;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px}
 .eb-steps li{font:700 12.5px Inter,Arial,sans-serif;padding:6px 12px;border-radius:999px;color:var(--mut);display:flex;align-items:center;gap:6px;transition:all .3s}
@@ -89,7 +89,7 @@ const CSS = `
 .eb-wb>*{animation:ebUpIn .4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ebUpIn{from{opacity:0;transform:translateY(10px)}}
 .eb-kick{font:700 11px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--vio);margin:0 0 6px}
-.eb-h{font:300 25px/1.12 Tiempos Headline,Times New Roman,serif;letter-spacing:-.03em;margin:0 0 10px}
+.eb-h{font:300 25px/1.12 Tiempos Headline,Newsreader,Times New Roman,serif;letter-spacing:-.03em;margin:0 0 10px}
 .eb-h2{font:300 17px/1.2 Inter,Arial,sans-serif;letter-spacing:-.02em;margin:18px 0 8px}
 .eb-p{margin:0 0 12px;color:var(--ink2);font-size:14.5px;line-height:1.55}
 .eb-brief{position:relative;background:var(--soft);border-radius:12px;padding:12px 14px 12px 16px;margin:0 0 12px;font-size:14px;color:var(--ink2)}
@@ -116,7 +116,7 @@ const CSS = `
 /* le faux site de la marque */
 .st{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;color:var(--bink);font:300 13px/1.4 Inter,Arial,sans-serif;box-shadow:0 8px 24px rgba(15,49,104,.06)}
 .st-nav{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--cream);border-bottom:1px solid #fdf8ec}
-.st-logo{font:300 21px/1 Tiempos Headline,Times New Roman,serif;color:var(--brick)}
+.st-logo{font:300 21px/1 Tiempos Headline,Newsreader,Times New Roman,serif;color:var(--brick)}
 .st-nav small{font-size:11.5px;color:#8a7466}
 .st-nav .c{margin-left:auto;font-size:12px;font-weight:600}
 .st-body{padding:12px 14px 14px;display:grid;gap:10px}
@@ -142,7 +142,7 @@ const CSS = `
 .st-pay{display:block;width:100%;border:0;border-radius:10px;padding:12px;font:300 14px Inter,Arial,sans-serif;background:#dcdcdc;color:#f4f4f4;cursor:pointer}
 .st-pay.fixed{background:var(--brick);color:#fff}
 .st-pop,.hs.st-pop{position:absolute;right:14px;top:150px;width:178px;background:var(--bink);color:var(--cream);border-radius:12px;padding:14px 12px 12px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35);z-index:2}
-.st-pop b{display:block;font:300 22px/1.1 Tiempos Headline,Times New Roman,serif}
+.st-pop b{display:block;font:300 22px/1.1 Tiempos Headline,Newsreader,Times New Roman,serif}
 .st-pop small{display:block;font-size:11.5px;opacity:.8;margin:2px 0 8px}
 .st-pop .e{display:block;height:24px;border-radius:6px;background:rgba(255,255,255,.15)}
 .st-pop .x{position:absolute;right:8px;top:4px;font-size:15px;opacity:.6}
@@ -183,7 +183,7 @@ const CSS = `
 .sr-p2{text-align:center;font-size:12.5px;color:var(--mut);padding:8px 0 2px;border-top:1px dashed var(--line);margin-top:6px}
 /* la page d'accueil et la bannière cookies */
 .st-hero{position:relative;height:215px;background:linear-gradient(120deg,var(--brick),#d4553c);color:var(--cream);padding:16px 16px;overflow:hidden}
-.st-hero b{display:block;font:300 26px/1.05 Tiempos Headline,Times New Roman,serif;max-width:60%}
+.st-hero b{display:block;font:300 26px/1.05 Tiempos Headline,Newsreader,Times New Roman,serif;max-width:60%}
 .st-hero small{display:block;margin-top:6px;opacity:.85;font-size:12px}
 .st-hero .sw{position:absolute;right:18px;bottom:-14px;width:110px;height:120px;border-radius:30px 30px 10px 10px;background:var(--cream);box-shadow:-60px 22px 0 -16px #fdf8ec}
 .st-ban{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.28);padding:12px;font-size:12px;color:var(--bink)}
@@ -198,7 +198,7 @@ const CSS = `
 .st-news i.on{background:var(--brick);border-color:var(--brick);color:#fff}
 /* budget */
 .eb-budget{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:0 0 10px;position:sticky;top:-20px;z-index:2}
-.eb-budget b{font:300 20px Tiempos Headline,Times New Roman,serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.eb-budget b{font:300 20px Tiempos Headline,Newsreader,Times New Roman,serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .eb-budget small{display:block;font:700 11px Inter,Arial,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .eb-budget .bar{flex:1;display:flex;gap:3px}.eb-budget .bar i{flex:1;height:10px;border-radius:3px;background:#dcd8ea;transition:background .25s}
 .eb-ch{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 12px;margin-bottom:6px}
@@ -257,12 +257,12 @@ const CSS = `
 .eb-live{background:var(--ink);color:#fff;border-radius:16px;padding:14px;margin:0 0 12px}
 .eb-live .hd{display:flex;align-items:center;gap:8px;font:300 12px Inter,Arial,sans-serif;color:#b9b5cc}
 .eb-live .hd .rec{width:9px;height:9px;border-radius:50%;background:#ff4d4f;animation:ebDot 1s infinite}
-.eb-live .hd b{margin-left:auto;font:300 20px Tiempos Headline,Times New Roman,serif;color:#fff;font-variant-numeric:tabular-nums}
+.eb-live .hd b{margin-left:auto;font:300 20px Tiempos Headline,Newsreader,Times New Roman,serif;color:#fff;font-variant-numeric:tabular-nums}
 .eb-live .pg{height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin:8px 0 12px;overflow:hidden}.eb-live .pg i{display:block;height:100%;background:linear-gradient(90deg,#96711a,#ff7a59);width:0}
 .eb-live .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .eb-live .c{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 11px}
 .eb-live .c small{display:block;font:700 10.5px Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a9a5bd}
-.eb-live .c b{font:300 21px Tiempos Headline,Times New Roman,serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.eb-live .c b{font:300 21px Tiempos Headline,Newsreader,Times New Roman,serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .eb-live .c b.ko{color:#ff8a8c}.eb-live .c b.ok{color:#6ee7b7}
 .eb-alert{border:1.5px solid var(--ko);border-radius:14px;padding:12px 14px;background:#fff;animation:ebAlert .5s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 0 4px var(--kob)}
 @keyframes ebAlert{from{opacity:0;transform:scale(.94)}}
@@ -272,7 +272,7 @@ const CSS = `
 .eb-wait{text-align:center;font-size:13px;color:var(--mut);padding:18px 0}
 .eb-done{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink2);padding:6px 0;border-top:1px dashed var(--line)}
 .eb-score{text-align:center;margin:6px 0 14px}
-.eb-score b{display:block;font:300 44px/1 Tiempos Headline,Times New Roman,serif;letter-spacing:-.04em;background:linear-gradient(135deg,#96711a,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eb-score b{display:block;font:300 44px/1 Tiempos Headline,Newsreader,Times New Roman,serif;letter-spacing:-.04em;background:linear-gradient(135deg,#96711a,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eb-score small{font:700 12px Inter,Arial,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
 .eb-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
 .eb-stages div{border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12px;font-weight:600}
@@ -352,7 +352,7 @@ function world(canvas){
 	box(.35, 1.1, .8, WALL, -12.1, 0, 3.2);
 	for(const x of [-5.4, 1.2, 7.8]){ box(.3, 1.6, 3.2, WALL, x, 0, -5.8); box(.4, .1, 3.2, CAP, x, 1.6, -5.8); }
 	// enseigne
-	const signT = tex(512, 150, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#b23a24"; x.beginPath(); x.roundRect(0, 0, w, h, 26); x.fill(); x.fillStyle = "#f8f0e5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "300 92px Tiempos Headline,Times New Roman,serif"; x.fillText("Courée", w/2, h/2 + 6); });
+	const signT = tex(512, 150, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#b23a24"; x.beginPath(); x.roundRect(0, 0, w, h, 26); x.fill(); x.fillStyle = "#f8f0e5"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "300 92px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillText("Courée", w/2, h/2 + 6); });
 	texts.push(signT);
 	const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.35), new THREE.MeshStandardMaterial({ map:signT, transparent:true, roughness:.5 })); sign.position.set(-8.7, 2.25, -7.2); scene.add(sign);
 	// accueil : table de présentation, plantes, paillasson
@@ -408,7 +408,7 @@ function world(canvas){
 		box(1.2, 1.35, 1.78, "#ffffff", 1.75, .35, 0, van); box(.05, .7, 1.5, "#2b2640", 2.36, 1.0, 0, van);
 		box(3.32, .22, 1.82, "#b23a24", -.5, .75, 0, van);
 		for(const [x, z] of [[-1.5, .82], [-1.5, -.82], [1.6, .82], [1.6, -.82]]){ const w = mesh(new THREE.CylinderGeometry(.36, .36, .3, 18), M("#2b2640"), x, .36, z, van); w.rotation.x = Math.PI/2; }
-		const lt = tex(256, 96, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#b23a24"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "300 64px Tiempos Headline,Times New Roman,serif"; x.fillText("Courée", w/2, h/2 + 4); }); texts.push(lt);
+		const lt = tex(256, 96, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = "#b23a24"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "300 64px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillText("Courée", w/2, h/2 + 4); }); texts.push(lt);
 		const logo = new THREE.Mesh(new THREE.PlaneGeometry(2, .75), new THREE.MeshBasicMaterial({ map:lt, transparent:true })); logo.position.set(-.5, 1.65, .91); van.add(logo);
 		body.userData.van = 1;
 	}
@@ -562,7 +562,7 @@ function world(canvas){
 	controls.target.set(0, 0, -.6); camera.position.copy(controls.target).add(OFF);
 	raf = requestAnimationFrame(loop);
 	// les polices de la marque arrivent parfois après le premier dessin
-	document.fonts && Promise.all([document.fonts.load("300 64px 'Tiempos Headline'"), document.fonts.load("700 40px Inter")]).then(() => texts.forEach(t => t.userData.redraw())).catch(() => {});
+	document.fonts && Promise.all(["300 64px 'Tiempos Headline'", "300 64px Newsreader", "700 40px Inter"].map(f => document.fonts.load(f).catch(() => {}))).then(() => texts.forEach(t => t.userData.redraw())).catch(() => {});
 
 	const pct0 = v => Math.round(v*100) + " %";
 	return {

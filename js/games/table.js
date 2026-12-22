@@ -36,7 +36,7 @@ const CSS = `
 	.tb-tl{bottom:auto}
 }
 .tb-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
-.tb-h{font:300 22px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 6px;color:var(--dark)}
+.tb-h{font:300 22px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 6px;color:var(--dark)}
 .tb-p{margin:0 0 10px;color:#4a4f58;font-size:14.5px}
 .tb-year{display:inline-block;font:300 13px Inter,Arial,sans-serif;background:var(--dark);color:#f3e3b8;border-radius:6px;padding:3px 9px;margin-bottom:6px}
 .tb-story{background:var(--paper2);border-left:4px solid var(--accent);border-radius:4px;padding:10px 12px;margin:8px 0 12px;font-size:14px;color:#3a3530}
@@ -45,7 +45,7 @@ const CSS = `
 .tb-alt{display:block;width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--dark);font:700 14px Inter,Arial,sans-serif;cursor:pointer;margin-top:8px;text-align:center;text-decoration:none;box-sizing:border-box}
 .tb-course{background:#fff;border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin:10px 0 4px}
 .tb-course .tag{display:inline-block;background:var(--paper2);color:var(--accent-ink);font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px;margin-bottom:6px}
-.tb-course b{display:block;font:300 16px Tiempos Headline,Times New Roman,serif;margin-bottom:3px;color:var(--dark)}
+.tb-course b{display:block;font:300 16px Tiempos Headline,Newsreader,Times New Roman,serif;margin-bottom:3px;color:var(--dark)}
 .tb-course span{font-size:13.5px;color:#4a4f58}
 .tb-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
 .tb-list li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:700}

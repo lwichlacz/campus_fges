@@ -5,7 +5,7 @@
    La déléguée à la protection des données bloque le rangement tant qu'une bande est mal traitée ;
    quand tout est juste, le tube reçoit son code-barres pseudonyme et part au congélateur dans un nuage de givre. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
 
 // la valeur « repliée » (généralisée) de chaque champ
 const FOLD = { name:"A. M.", ssn:"1 98 •• •• ••• …", mail:"a•••@…", dob:"1998 · aged 27", zip:"59 · Nord", sex:"M", sym:"Fatigue …", fer:"> 1,000 µg/L", ts:"> 45 %", code:"P-04••" };
@@ -17,7 +17,7 @@ const CSS = `
 .cc canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .cc-hud{position:absolute;right:14px;top:14px;bottom:14px;width:360px;display:flex;flex-direction:column;gap:10px;background:rgba(9,26,48,.88);border:1px solid rgba(203,151,26,.35);border-radius:16px;padding:16px;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .cc-k{font:700 11px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cb971a}
-.cc-h{font:300 25px/1.15 Tiempos Headline,Times New Roman,serif;margin:0;color:#fff}
+.cc-h{font:300 25px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:0;color:#fff}
 .cc-p{margin:0;font-size:14.5px;line-height:1.5;color:#cfe1ee}
 .cc-p b{color:#fff}
 .cc-say{display:flex;gap:8px;align-items:flex-start}

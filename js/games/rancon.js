@@ -20,10 +20,10 @@
      7 · la cellule de crise (9 h, en visio) : à chaque objection, poser la bonne pièce du dossier sur l'écran.
    Entreprise, personnes, domaines, adresses et chiffres sont fictifs ; contenu à relire par l'équipe du master
    (docs/validation-master-cyber.md). */
-import { guideGeste, modele, meuble, grain } from "./rendu.js?v=bb1d9ed70c";
-import { stage3d, THREE } from "./stage3d.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { guideGeste, modele, meuble, grain } from "./rendu.js?v=41ad44ac9b";
+import { stage3d, THREE } from "./stage3d.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const COURSES = {
 	reseau:  ["M1", "Réseaux · architecture et sécurité des réseaux", "Lire un switch, repérer le poste qui chiffre, l'isoler : couper au bon endroit sans arrêter l'entreprise."],
@@ -50,7 +50,7 @@ const PEOPLE = {
 };
 const MENTIONS = ["De justesse", "Assez bien", "Bien", "Très bien"];
 const INK = "#0c2340", GREY = "#4f5c69", LIGHT = "#848487", RED = "#c62828", NAVY = "#0f3168", GOLD = "#cb971a", DGOLD = "#96711a", GREEN = "#2f7d4a", ORANGE = "#e8890c";
-const SANS = "Inter,Arial,sans-serif", SERIF = "'Tiempos Headline', Times New Roman,serif", MONO = "Consolas,'Courier New',monospace";
+const SANS = "Inter,Arial,sans-serif", SERIF = "'Tiempos Headline', Newsreader, Times New Roman,serif", MONO = "Consolas,'Courier New',monospace";
 const PXU = 240;
 const T0 = 6*60 + 12, T9 = 9*60;     // l'horloge : de 6 h 12 à la cellule de crise de 9 h
 
@@ -141,7 +141,7 @@ const CSS = `
 .rc-x{position:absolute;right:12px;top:10px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(15,49,104,.3);background:rgba(255,255,255,.85);color:${NAVY};font-size:24px;line-height:1;cursor:pointer}
 .rc-top{position:absolute;left:16px;top:10px;z-index:4;display:flex;align-items:center;gap:14px;pointer-events:none}
 .rc-clock{display:flex;flex-direction:column;gap:3px;background:${NAVY};color:#fff;border-radius:6px;padding:5px 12px 7px;box-shadow:0 6px 18px rgba(12,35,64,.25)}
-.rc-clock b{font:300 26px/1.05 'Tiempos Headline',Times New Roman,serif;font-variant-numeric:tabular-nums}
+.rc-clock b{font:300 26px/1.05 'Tiempos Headline',Newsreader,Times New Roman,serif;font-variant-numeric:tabular-nums}
 .rc-bat{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f3dfae}
 .rc-bat i{position:relative;display:block;width:44px;height:11px;border:1.5px solid #f3dfae;border-radius:3px;box-sizing:border-box}
 .rc-bat i:after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:#f3dfae;border-radius:0 1px 1px 0}
@@ -178,7 +178,7 @@ const CSS = `
 .rc-note{position:absolute;right:14px;top:64px;z-index:3;width:310px;max-height:calc(100% - 80px);overflow:auto;background:#fff;color:${INK};border-radius:4px;box-shadow:0 18px 44px rgba(12,35,64,.3);scrollbar-width:thin}
 .rc-note-hd{display:block;width:100%;text-align:left;border:0;background:${NAVY};color:#fff;padding:12px 16px 10px;cursor:default;font:inherit}
 .rc-note-hd .k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f3dfae}
-.rc-note-hd b{display:block;font:300 19px/1.2 'Tiempos Headline',Times New Roman,serif;margin-top:3px}
+.rc-note-hd b{display:block;font:300 19px/1.2 'Tiempos Headline',Newsreader,Times New Roman,serif;margin-top:3px}
 .rc-note-hd em{display:none}
 .rc-note.flash .rc-note-hd{animation:rcFlash .9s ease}
 @keyframes rcFlash{30%{background:${DGOLD}}}
@@ -196,12 +196,12 @@ const CSS = `
 .rc-ov[hidden]{display:none}
 .rc-card{width:100%;max-width:580px;max-height:100%;overflow:auto;box-sizing:border-box;background:#fff;color:${INK};border-radius:6px;border-top:8px solid ${GOLD};padding:20px 20px 16px;box-shadow:0 26px 70px rgba(0,0,0,.45);user-select:text;-webkit-user-select:text}
 .rc-card .k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${DGOLD};margin:0 0 4px}
-.rc-card h2{font:300 30px/1.12 'Tiempos Headline',Times New Roman,serif;color:${NAVY};margin:2px 0 8px}
+.rc-card h2{font:300 30px/1.12 'Tiempos Headline',Newsreader,Times New Roman,serif;color:${NAVY};margin:2px 0 8px}
 .rc-card p{font-size:14.5px;line-height:1.5;margin:0 0 10px;color:${INK}}
 .rc-stamp{display:inline-block;border:3px solid currentColor;border-radius:6px;padding:3px 10px;font:700 13px Inter,Arial,sans-serif;letter-spacing:.16em;transform:rotate(-3deg);margin:2px 0 10px}
 .rc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
 .rc-stats div{background:#f7f1e2;border-radius:4px;padding:7px 10px;font-size:12px;font-weight:700;color:${GREY}}
-.rc-stats b{display:block;font:300 20px 'Tiempos Headline',Times New Roman,serif;color:${NAVY}}
+.rc-stats b{display:block;font:300 20px 'Tiempos Headline',Newsreader,Times New Roman,serif;color:${NAVY}}
 .rc-list{list-style:none;margin:0 0 10px;padding:0}
 .rc-list li{font-size:13px;line-height:1.4;padding:6px 0;border-bottom:1px solid #e3e8ee}
 .rc-list li span{display:inline-block;background:${NAVY};color:#fff;border-radius:3px;padding:1px 6px;font-size:10.5px;font-weight:700;margin-right:6px}

@@ -16,11 +16,11 @@
      F · la salle du comité : régler le prix, les interrupteurs de la console, et présenter au comité (PDG, élu du CSE,
          actionnaire néerlandais en anglais, responsable RSE).
    Sociétés, personnes et chiffres sont fictifs ; contenu à relire par l'équipe du master (docs/validation-master-cgao.md). */
-import { createBureau, THREE } from "./bureau.js?v=bb1d9ed70c";
-import { mountTable, MOBILE } from "./table.js?v=bb1d9ed70c";
-import { modele, meuble, grain, guideGeste } from "./rendu.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { createBureau, THREE } from "./bureau.js?v=41ad44ac9b";
+import { mountTable, MOBILE } from "./table.js?v=41ad44ac9b";
+import { modele, meuble, grain, guideGeste } from "./rendu.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const COURSES = {
 	cg:     ["M1", "Contrôle de gestion · Comptabilité de gestion", "Coûts complets, clés de répartition : le coût d'un produit dépend de la façon dont on répartit les charges indirectes."],
@@ -40,7 +40,7 @@ const TIMELINE = TABS.map(([l, n, k]) => [n, l, [k]]);
 const kE = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v)).toLocaleString("fr-FR") + " k€";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
 const NAVY = "#0f3168", PRUNE = "#872850", INK = "#1b2433", TEAL = "#1d6f7a", GREEN = "#2f7a4a", RED = "#b3261e", AMBER = "#d89b1d", OAK = "#b48a5a";
-const SERIF = "Tiempos Headline, Times New Roman, serif";
+const SERIF = "Tiempos Headline, Newsreader, Times New Roman, serif";
 const MONO = "Consolas,'Courier New',monospace";
 
 /* ---------- A · la gamme Sur-mesure, au modèle actuel (k€) ---------- */

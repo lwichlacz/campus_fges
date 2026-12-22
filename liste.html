@@ -12,7 +12,7 @@
 <meta name="description" content="Toutes les formations de la FGES, de l'ISEA et de l'École du Numérique (Université Catholique de Lille) : programmes, débouchés, admission et lieux du campus Vauban.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,700;1,300&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap" rel="stylesheet">
 <style>
 /* charte de l'université : voir fonts/LISEZMOI.md */
 @font-face{font-family:"Tiempos Headline";src:url(fonts/tiempos/tiempos-headline-regular.woff2) format("woff2");font-weight:300 400;font-style:normal;font-display:swap}
@@ -28,8 +28,8 @@ header{background:var(--brand);color:var(--on-brand);padding:28px 20px 24px}
 header .in,main{max-width:860px;margin:0 auto}
 header p{margin:6px 0 0;opacity:.92}
 header a{color:var(--on-brand)}
-h1{font:300 32px/1.1 Tiempos Headline,Times New Roman,serif;margin:0}
-h2{font:300 24px/1.2 Tiempos Headline,Times New Roman,serif;margin:34px 0 4px}
+h1{font:300 32px/1.1 Tiempos Headline,Newsreader,Times New Roman,serif;margin:0}
+h2{font:300 24px/1.2 Tiempos Headline,Newsreader,Times New Roman,serif;margin:34px 0 4px}
 h2 small{display:block;font:300 14px Inter,Arial,sans-serif;color:var(--muted);margin-top:4px}
 main{padding:8px 20px 60px}
 .tools{position:sticky;top:0;z-index:2;background:var(--cream);padding:14px 0 10px;border-bottom:1px solid var(--line)}
@@ -42,20 +42,27 @@ main{padding:8px 20px 60px}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
 summary{cursor:pointer;padding:14px 0;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary b{display:block;font:300 18px/1.3 Tiempos Headline,Times New Roman,serif}
-summary span{display:block;color:var(--muted);font-weight:700;font-size:14px}
+summary b{display:block;font:300 18px/1.3 Tiempos Headline,Newsreader,Times New Roman,serif}
+summary>span{display:block;color:var(--ink2);font-weight:700;font-size:14px;margin-top:5px}
+/* couleurs de l'école : les mêmes que dans index.html */
+[data-ecole=FGES]{--ec:#21b7cb;--ec-texte:#0f3168;--ec-pale:#e9f7fa}
+[data-ecole=ISEA]{--ec:#872850;--ec-texte:#872850;--ec-pale:#fbf5f8}
+[data-ecole=EDN]{--ec:#cb971a;--ec-texte:#7a5b10;--ec-pale:#fdf8ec}
+.school{display:inline-block;font-size:12px;line-height:1.35;font-weight:700;padding:3px 9px;margin-right:4px;border-radius:999px;white-space:nowrap}
+.s-FGES{background:#21b7cb;color:#0f3168} .s-ISEA{background:#872852;color:#fff} .s-EDN{background:#ca971a;color:#1f1a10}
+details[open]{border-color:var(--ec)}
 summary:after{content:"Afficher le détail ▾";display:inline-block;margin-top:6px;font-size:13px;font-weight:800;color:var(--brand-ink)}
 details[open] summary:after{content:"Masquer ▴"}
 .det{padding:0 0 16px}
-.det h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink);margin:12px 0 6px}
+.det h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ec-texte);margin:12px 0 6px}
 .det ul{margin:0;padding-left:20px}
 .det li{margin-bottom:6px}
-.det .game{background:#f2f2f2;border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.det .game{background:var(--ec-pale);border-radius:12px;padding:10px 12px;margin:12px 0 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .acts a{display:inline-block;padding:9px 14px;border-radius:10px;border:2px solid var(--line);text-decoration:none;background:#fff}
 .acts a.main{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .place{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
-.place h3{margin:0 0 4px;font:300 18px Tiempos Headline,Times New Roman,serif}
+.place h3{margin:0 0 4px;font:300 18px Tiempos Headline,Newsreader,Times New Roman,serif}
 .place p{margin:0 0 6px;color:var(--ink2)}
 .place ul{margin:6px 0 0;padding-left:20px}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:12px;background:#fff}
@@ -89,13 +96,15 @@ footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
 </main>
 <footer>Université Catholique de Lille · FGES. Plan du campus : données © les contributeurs d'<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. <a href="credits.html">Crédits et sources</a> · <a href="https://www.fges.fr/mentions-legales/">Mentions légales et données personnelles</a>.</footer>
 <script type="module">
-import { FORMATIONS as F, PLACES, LIFE, GAMES, GAME_INFO } from "./js/data.js?v=bb1d9ed70c";
-import { DETAILS } from "./js/details.js?v=bb1d9ed70c";
+import { FORMATIONS as F, PLACES, LIFE, GAMES, GAME_INFO } from "./js/data.js?v=41ad44ac9b";
+import { DETAILS } from "./js/details.js?v=41ad44ac9b";
+import { chargerContenu } from "./js/contenu.js?v=41ad44ac9b";
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
 const norm = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const LV = { tout:["prep","L","LP","M","DU"], L:["prep","L"], M:["LP","M"], DU:["DU"] };
-const HAY = Object.fromEntries(F.map(f => { const d = DETAILS[f.id] || {}; return [f.id, norm([f.name, f.pitch, f.school, f.rhythm, (d.p || []).flat().join(" "), d.j || "", d.a || "", d.k || ""].join(" "))]; }));
+let HAY = {};
+const indexer = () => Object.fromEntries(F.map(f => { const d = DETAILS[f.id] || {}; return [f.id, norm([f.name, f.pitch, f.school, f.rhythm, (d.p || []).flat().join(" "), d.j || "", d.a || "", d.k || ""].join(" "))]; }));
 let lv = "tout", q = "";
 
 function apply(f){
@@ -103,9 +112,10 @@ function apply(f){
 	if(f.level === "M") return `<a class="main" href="https://www.monmaster.gouv.fr/">Candidater en M1 sur Mon Master</a>`;
 	return "";
 }
+const ECOLES = { FGES:"FGES", ISEA:"ISEA", EDN:"École du Numérique" };
 function card(f){
 	const d = DETAILS[f.id] || {};
-	return `<details><summary><b>${esc(f.name)}</b><span>${f.school} · ${[f.seats ? f.seats + " places" : null, f.rhythm].filter(Boolean).join(" · ")}</span></summary>
+	return `<details data-ecole="${f.school}"><summary><b>${esc(f.name)}</b><span><span class="school s-${f.school}">${ECOLES[f.school]}</span> ${[f.seats ? f.seats + " places" : null, f.rhythm].filter(Boolean).join(" · ")}</span></summary>
 		<div class="det"><p>${esc(f.pitch)}</p>
 		${d.p ? `<h3>Au programme</h3><ul>${d.p.map(([k,v]) => `<li><b>${esc(k)} :</b> ${esc(v)}</li>`).join("")}</ul>` : ""}
 		${d.j ? `<h3>Et après ?</h3><p>${esc(d.j)}</p>` : ""}
@@ -131,11 +141,16 @@ document.querySelectorAll("[data-lv]").forEach(b => b.addEventListener("click", 
 	document.querySelectorAll("[data-lv]").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
 	render();
 }));
+
+// contenus modifiés dans WordPress d'abord (2,5 s au plus), puis l'affichage
+chargerContenu().then(() => {
+HAY = indexer();
 render();
 
 const places = [...Object.values(PLACES), ...Object.values(LIFE)];
 document.getElementById("lieux").innerHTML = places.map(p => `<div class="place"><h3>${p.icon} ${esc(p.name)}</h3><p><b>${esc(p.kicker)}</b></p><p>${esc(p.text)}</p>
 	${p.links && p.links.length ? `<ul>${p.links.map(l => `<li><a href="${l.url}">${esc(l.label)}</a></li>`).join("")}</ul>` : ""}</div>`).join("");
+});
 </script>
 <!-- mesure d audience anonyme, sans cookie (GoatCounter) -->
 <script data-goatcounter="https://lucas-wichlacz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

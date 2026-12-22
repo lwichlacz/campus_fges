@@ -16,11 +16,11 @@
      G · la salle du conseil : charger la balance des anomalies que la direction refuse de corriger, signer sous
          l'opinion qui en découle, puis classer ou révéler au procureur.
    Sociétés, personnes et chiffres sont fictifs ; contenu à relire par l'équipe du master (docs/validation-master-cca.md). */
-import { createBureau, THREE, PX } from "./bureau.js?v=bb1d9ed70c";
-import { mountTable, MOBILE } from "./table.js?v=bb1d9ed70c";
-import { modele, meuble, grain, guideGeste } from "./rendu.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { createBureau, THREE, PX } from "./bureau.js?v=41ad44ac9b";
+import { mountTable, MOBILE } from "./table.js?v=41ad44ac9b";
+import { modele, meuble, grain, guideGeste } from "./rendu.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const COURSES = {
 	method:  ["M1", "Commissariat et méthodologie de l'audit", "Assister à l'inventaire, sonder, circulariser : réunir des preuves suffisantes et appropriées, sans tout vérifier."],
@@ -44,7 +44,7 @@ const kE = v => (Math.round(v*10)/10).toLocaleString("fr-FR") + " k€";
 const eur = v => Math.round(v).toLocaleString("fr-FR") + " €";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
 const NAVY = "#0f3168", PRUNE = "#872850", INK = "#1b2140", GREEN = "#2f6b45", RED = "#b3261e", COPPER = "#b06a3b", GOLD = "#cb971a";
-const SERIF = "Tiempos Headline, Times New Roman, serif";
+const SERIF = "Tiempos Headline, Newsreader, Times New Roman, serif";
 
 /* ---------- A · les allées du chai ---------- */
 const ALLEES = ["A", "B", "C", "D", "E", "F", "G", "H"];

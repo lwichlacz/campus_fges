@@ -12,11 +12,11 @@
      5 · le Conseil (le verdict) : à chaque objection, poser la bonne pièce sur le rétroprojecteur, avant la fin du sablier.
    Chaque pièce remplit la note au Conseil, dans le panneau. Banque, personnes et chiffres sont fictifs et simplifiés ;
    contenu à relire par l'équipe de la prépa (docs/validation-prepa-d2.md). */
-import { guideGeste, modele, meuble, grain } from "./rendu.js?v=bb1d9ed70c";
-import { stage3d, THREE } from "./stage3d.js?v=bb1d9ed70c";
-import { makePerson } from "../kit.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { guideGeste, modele, meuble, grain } from "./rendu.js?v=41ad44ac9b";
+import { stage3d, THREE } from "./stage3d.js?v=41ad44ac9b";
+import { makePerson } from "../kit.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const COURSES = {
 	stats: ["Statistique", "Indices et pondérations", "Un indice des prix est une moyenne pondérée : avant de réagir, on regarde d'où vient la hausse."],
@@ -39,7 +39,7 @@ const PEOPLE = {
 };
 const MENTIONS = ["De justesse", "Assez bien", "Bien", "Très bien"];
 const INK = "#0c2340", GREY = "#4f5c69", LIGHT = "#848487", RED = "#c62828", NAVY = "#0f3168", CYAN = "#21b7cb", GREEN = "#2f7d4a";
-const SANS = "Inter,Arial,sans-serif", SERIF = "'Tiempos Headline', Times New Roman,serif";
+const SANS = "Inter,Arial,sans-serif", SERIF = "'Tiempos Headline', Newsreader, Times New Roman,serif";
 const PXU = 240;      // pixels de texture par unité : des pièces lisibles, même sur téléphone
 const fr = (v, d = 1) => v.toLocaleString("fr-FR", { minimumFractionDigits:d, maximumFractionDigits:d });
 const sm = v => { v = Math.max(0, Math.min(1, v)); return v*v*(3 - 2*v); };
@@ -93,7 +93,7 @@ const CSS = `
 .mo-x{position:absolute;right:12px;top:10px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(15,49,104,.3);background:rgba(255,255,255,.85);color:${NAVY};font-size:24px;line-height:1;cursor:pointer}
 .mo-top{position:absolute;left:16px;top:10px;z-index:4;display:flex;align-items:center;gap:14px;pointer-events:none}
 .mo-clock{display:flex;flex-direction:column;background:${NAVY};color:#fff;border-radius:6px;padding:5px 12px 6px;box-shadow:0 6px 18px rgba(12,35,64,.25)}
-.mo-clock b{font:300 26px/1.05 'Tiempos Headline',Times New Roman,serif;font-variant-numeric:tabular-nums}
+.mo-clock b{font:300 26px/1.05 'Tiempos Headline',Newsreader,Times New Roman,serif;font-variant-numeric:tabular-nums}
 .mo-clock span{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bff3fa}
 .mo-steps{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .mo-steps li{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:3px;color:${LIGHT};background:rgba(255,255,255,.75);border:1px solid rgba(15,49,104,.15)}
@@ -123,7 +123,7 @@ const CSS = `
 .mo-note{position:absolute;right:14px;top:64px;z-index:3;width:310px;max-height:calc(100% - 80px);overflow:auto;background:#fff;color:${INK};border-radius:4px;box-shadow:0 18px 44px rgba(12,35,64,.3);scrollbar-width:thin}
 .mo-note-hd{display:block;width:100%;text-align:left;border:0;background:${NAVY};color:#fff;padding:12px 16px 10px;cursor:default;font:inherit}
 .mo-note-hd .k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#bff3fa}
-.mo-note-hd b{display:block;font:300 19px/1.2 'Tiempos Headline',Times New Roman,serif;margin-top:3px}
+.mo-note-hd b{display:block;font:300 19px/1.2 'Tiempos Headline',Newsreader,Times New Roman,serif;margin-top:3px}
 .mo-note-hd em{display:none}
 .mo-note.flash .mo-note-hd{animation:moFlash .9s ease}
 @keyframes moFlash{30%{background:${CYAN}}}
@@ -133,7 +133,7 @@ const CSS = `
 .mo-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mo-tile{border:1px solid #dde3ea;border-radius:4px;padding:6px 9px 7px;min-height:52px;box-sizing:border-box}
 .mo-tile small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${LIGHT}}
-.mo-tile b{display:block;font:300 22px/1.15 'Tiempos Headline',Times New Roman,serif;color:#b7c0ca;font-variant-numeric:tabular-nums}
+.mo-tile b{display:block;font:300 22px/1.15 'Tiempos Headline',Newsreader,Times New Roman,serif;color:#b7c0ca;font-variant-numeric:tabular-nums}
 .mo-tile i{display:block;font-style:normal;font-size:11px;color:${GREY};line-height:1.3}
 .mo-tile.ok{border-color:${CYAN};background:#f0fbfc}.mo-tile.ok b{color:${NAVY}}
 .mo-tile.wide{grid-column:1 / -1}
@@ -143,12 +143,12 @@ const CSS = `
 .mo-ov[hidden]{display:none}
 .mo-card{width:100%;max-width:580px;max-height:100%;overflow:auto;box-sizing:border-box;background:#fff;color:${INK};border-radius:6px;border-top:8px solid ${NAVY};padding:20px 20px 16px;box-shadow:0 26px 70px rgba(0,0,0,.45);user-select:text;-webkit-user-select:text}
 .mo-card .k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${NAVY};margin:0 0 4px}
-.mo-card h2{font:300 30px/1.12 'Tiempos Headline',Times New Roman,serif;color:${NAVY};margin:2px 0 8px}
+.mo-card h2{font:300 30px/1.12 'Tiempos Headline',Newsreader,Times New Roman,serif;color:${NAVY};margin:2px 0 8px}
 .mo-card p{font-size:14.5px;line-height:1.5;margin:0 0 10px;color:${INK}}
 .mo-stamp{display:inline-block;border:3px solid currentColor;border-radius:6px;padding:3px 10px;font:700 13px Inter,Arial,sans-serif;letter-spacing:.16em;transform:rotate(-3deg);margin:2px 0 10px}
 .mo-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
 .mo-stats div{background:#eef6f8;border-radius:4px;padding:7px 10px;font-size:12px;font-weight:700;color:${GREY}}
-.mo-stats b{display:block;font:300 20px 'Tiempos Headline',Times New Roman,serif;color:${NAVY}}
+.mo-stats b{display:block;font:300 20px 'Tiempos Headline',Newsreader,Times New Roman,serif;color:${NAVY}}
 .mo-list{list-style:none;margin:0 0 10px;padding:0}
 .mo-list li{font-size:13px;line-height:1.4;padding:6px 0;border-bottom:1px solid #e3e8ee}
 .mo-list li span{display:inline-block;background:${NAVY};color:#fff;border-radius:3px;padding:1px 6px;font-size:10.5px;font-weight:700;margin-right:6px}

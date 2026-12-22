@@ -51,6 +51,8 @@ Si une extension de sécurité (Wordfence, iThemes, « Disable REST API »…) f
 pas être en « Simple ».
 
 **Ce que fait l'extension, en plus du relais :**
+- l'onglet **Contenus** : l'équipe modifie les formations, les rendez-vous, les lieux et les textes des jeux sans toucher
+  au code (voir [passation.md](passation.md)). Le campus les lit sur `/wp-json/campus-fges/v1/contenu` ;
 - si le CRM ne répond pas (maintenance, clé changée…), la demande n'est **pas perdue** : elle est gardée et
   renvoyée toute seule toutes les 5 minutes, jusqu'à 7 jours, et l'adresse choisie reçoit un e-mail d'alerte
   (au plus un par heure). Le menu **Campus 3D** affiche un compteur tant que des demandes attendent ;
@@ -62,7 +64,7 @@ pas être en « Simple ».
 Pour l'équipe technique : les réglages sensibles peuvent aussi être posés dans `wp-config.php`
 (`CAMPUS_FGES_CRM_URL`, `CAMPUS_FGES_CRM_TOKEN`, `CAMPUS_FGES_CRM_LIVE`, `CAMPUS_FGES_ORIGINS`) ; ils sont alors
 verrouillés dans l'écran de réglages. Après une modification des formations ou des jeux dans `js/data.js`, lancer
-`python tools/wordpress/build.py` : il met à jour `formations.json` (lu par l'extension) et refait le zip ; la
+`python tools/wordpress/build.py` : il met à jour `formations.json` et `contenu-base.json` (lus par l'extension) et refait le zip ; la
 vérification avant chaque envoi le rappelle si on l'oublie.
 
 ## 2. Donner au campus sa propre adresse : campus.fges.fr
@@ -136,7 +138,5 @@ génère les liens et les QR codes.
 
 ## 5. Encore à fournir
 
-- Les liens PDF des plaquettes, formation par formation : `PLAQUETTES` dans [`js/data.js`](../js/data.js)
-  (téléverser les PDF dans la médiathèque WordPress et copier leur adresse). En attendant, le formulaire renvoie
-  vers le catalogue Calaméo.
+- Les plaquettes PDF manquantes : *Campus 3D → Plaquettes*. En attendant, le formulaire renvoie vers le catalogue Calaméo.
 - Mesure d'audience (plus tard) : la FGES utilise déjà Matomo (voir ses mentions légales).

@@ -66,6 +66,15 @@ else ok(`un seul numéro de version (${[...versions][0] || "aucun"})`);
 	if(have !== want) bad("formations.json n'est plus à jour : lancer python tools/wordpress/build.py");
 	else ok("formations.json à jour pour l'extension WordPress");
 
+	// contenu-base.json : les textes de départ de l'onglet Contenus
+	const { base } = await import(new URL("./wordpress/base.mjs", import.meta.url).href);
+	const { DETAILS } = await import(new URL("../js/details.js", import.meta.url).href);
+	const depart = JSON.stringify(base(d, DETAILS, readFileSync(join(ROOT, "index.html"), "utf8")));
+	let ecrit = "";
+	try { ecrit = JSON.stringify(JSON.parse(readFileSync(join(ROOT, "contenu-base.json"), "utf8"))); } catch(e){}
+	if(ecrit !== depart) bad("contenu-base.json n'est plus à jour : lancer python tools/wordpress/build.py");
+	else ok("contenu-base.json à jour pour l'onglet Contenus de WordPress");
+
 	// chaque mini-jeu a sa vignette (img/fiches) et son bandeau pour la fiche de fges.fr (docs/bandeaux), à jour
 	const vues = readFileSync(join(ROOT, "tools", "fiches", "captures.js"), "utf8");
 	const manques = [];
@@ -159,12 +168,9 @@ async function browserChecks(){
 			if(bad) throw new Error(`${bad} shader(s) en erreur`);
 			await shot("01-accueil", "Écran d'accueil");
 		});
-		// le vrai parcours d'un lycéen : profil, puis « Entrer sur le campus »
+		// le vrai parcours d'un lycéen : toucher son profil fait entrer sur le campus
 		await step("entrée sur le campus (profil lycée)", async () => {
 			await evaluate(`document.querySelector('#welcome [data-p="lycee"]').click();
-				for(let i = 0; i < 50 && document.getElementById("go").disabled; i++) await new Promise(r => setTimeout(r, 100));
-				if(document.getElementById("go").disabled) throw new Error("le bouton Entrer reste grisé");
-				document.getElementById("go").click();
 				await new Promise(r => setTimeout(r, 3500));
 				${calm} ${frames(6)}`);
 			const shown = await evaluate(`const w = document.getElementById("welcome"); return !!w && !w.hidden && getComputedStyle(w).display !== "none" && getComputedStyle(w).visibility !== "hidden" && +getComputedStyle(w).opacity > .1;`);

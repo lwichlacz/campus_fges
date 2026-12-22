@@ -14,10 +14,10 @@
    Entreprises, banques, personnes, navire et chiffres sont fictifs et simplifiés. Contenus à relire par l'équipe pédagogique
    (docs/validation-licence-lieg.md). */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 /* ---------- les cours (intitulés et années à faire valider) ---------- */
 const COURSES = {
@@ -127,7 +127,7 @@ const CSS = `
 @keyframes cgPop{from{transform:scale(.6);opacity:0}}
 .cg-hint{font-size:13px;font-weight:800;color:#0f3168;margin:0 0 6px}
 .cg-k{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#21b7cb}
-.cg-h{font:300 21px/1.2 Tiempos Headline,Times New Roman,serif;margin:2px 0 6px;color:#0c2340}
+.cg-h{font:300 21px/1.2 Tiempos Headline,Newsreader,Times New Roman,serif;margin:2px 0 6px;color:#0c2340}
 .cg-p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#4f5c69}
 .cg-p b{color:#0c2340;font-weight:700}
 .cg-ok{color:#1d6b49;font-weight:700;font-size:14px;margin:4px 0 8px}
@@ -136,7 +136,7 @@ const CSS = `
 .cg-tbl td:last-child{text-align:right;font-weight:700;color:#0c2340}
 .cg-tbl tr.hot td{background:#fdeceb}
 .cg-row{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 6px}
-.cg-big{font:300 24px/1 Tiempos Headline,Times New Roman,serif;font-variant-numeric:tabular-nums;color:#0c2340}
+.cg-big{font:300 24px/1 Tiempos Headline,Newsreader,Times New Roman,serif;font-variant-numeric:tabular-nums;color:#0c2340}
 .cg-big small{display:block;font:800 10.5px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#848487;margin-bottom:4px}
 .cg-big .g{color:#1d6b49}.cg-big .r{color:#c0362c}
 .cg-go{display:block;width:100%;border:0;border-radius:10px;padding:13px;margin-top:8px;background:#0f3168;color:#fff;font:700 15.5px Inter,Arial,sans-serif;cursor:pointer}
@@ -513,7 +513,7 @@ export function openCargo({ formation, audio, isFav, toggleFav, onClose, onEvent
 	const contractDoc = doc(6.8, 9.6, (x, w, h) => {
 		x.fillStyle = "#fffdf8"; x.fillRect(0, 0, w, h);
 		x.strokeStyle = "#0f3168"; x.lineWidth = 3; x.strokeRect(16, 16, w - 32, h - 32);
-		T(x, "SALES CONTRACT", w/2, 84, 40, { a:"center", w:300, f:"Tiempos Headline,Times New Roman,serif" });
+		T(x, "SALES CONTRACT", w/2, 84, 40, { a:"center", w:300, f:"Tiempos Headline,Newsreader,Times New Roman,serif" });
 		T(x, "No. BB-US-001 · signed on 16 November 2026", w/2, 120, 20, { a:"center", c:"#4f5c69" });
 		T(x, "Seller: Beffroi Bikes SAS, Lille (France)", 40, 172, 21, { w:700 });
 		T(x, "Buyer: Lone Star Cycles LLC, Austin (Texas)", 40, 204, 21, { w:700 });
@@ -764,7 +764,7 @@ export function openCargo({ formation, audio, isFav, toggleFav, onClose, onEvent
 	{
 		const g = G.shop;
 		g.add(box(16, .3, 4.4, "#e8e2d4", 0, 0, -3.2));
-		const sign = doc(16, 2.6, (x, w, h) => { x.fillStyle = "#0c2340"; x.fillRect(0, 0, w, h); T(x, "LONE STAR CYCLES", w/2, 130, 84, { w:300, f:"Tiempos Headline,Times New Roman,serif", c:"#fff", a:"center" }); T(x, "E-BIKES · AUSTIN, TEXAS", w/2, 200, 34, { w:700, c:"#d9a441", a:"center" }); });
+		const sign = doc(16, 2.6, (x, w, h) => { x.fillStyle = "#0c2340"; x.fillRect(0, 0, w, h); T(x, "LONE STAR CYCLES", w/2, 130, 84, { w:300, f:"Tiempos Headline,Newsreader,Times New Roman,serif", c:"#fff", a:"center" }); T(x, "E-BIKES · AUSTIN, TEXAS", w/2, 200, 34, { w:700, c:"#d9a441", a:"center" }); });
 		sign.g.rotation.x = Math.PI/2; sign.g.position.set(0, 3.4, -5.45); g.add(sign.g);
 		for(const r of RIVALS){
 			const x0 = priceX(r.p), b = miniBike(r.c, 1.6); b.position.set(x0, .3, -3.6); g.add(b);

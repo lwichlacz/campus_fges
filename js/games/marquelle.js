@@ -13,11 +13,11 @@
    Commune, personnes, entreprises et chiffres sont fictifs et simplifiés. Contenus à relire par l'équipe pédagogique
    (docs/validation-licence-aese.md). */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { makePerson } from "../kit.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { makePerson } from "../kit.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 /* ---------- les cours (disciplines de la licence, fiche fges.fr ; la maquette par année n'est pas encore publiée) ---------- */
 const COURSES = {
@@ -151,14 +151,14 @@ const CSS = `
 .mf-top>*{pointer-events:auto}
 .mf-cal{background:#fff;border-radius:6px;box-shadow:0 6px 16px rgba(15,49,104,.22);overflow:hidden;text-align:center;min-width:96px}
 .mf-cal small{display:block;background:#0f3168;color:#fff;font:700 9.5px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px}
-.mf-cal b{display:block;font:300 21px/1.1 "Tiempos Headline",Times New Roman,serif;margin-top:4px;color:#0f3168}
+.mf-cal b{display:block;font:300 21px/1.1 "Tiempos Headline",Newsreader,Times New Roman,serif;margin-top:4px;color:#0f3168}
 .mf-cal span{display:block;font-size:12.5px;font-weight:700}
 .mf-cal em{display:block;font:700 11px Inter,Arial,sans-serif;font-style:normal;color:#0f3168;background:#21b7cb;margin-top:4px;padding:2px 0}
 .mf-cal.flip{animation:mfFlip .6s ease}
 @keyframes mfFlip{0%{transform:rotateX(0)}40%{transform:rotateX(80deg)}100%{transform:rotateX(0)}}
 .mf-title{background:rgba(255,255,255,.94);border-radius:8px;padding:6px 12px 7px;box-shadow:0 6px 16px rgba(15,49,104,.18)}
 .mf-title small{display:block;font:700 10px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0f3168;opacity:.75}
-.mf-title b{display:block;font:300 18px/1.2 "Tiempos Headline",Times New Roman,serif;color:#0f3168}
+.mf-title b{display:block;font:300 18px/1.2 "Tiempos Headline",Newsreader,Times New Roman,serif;color:#0f3168}
 .mf-bord{display:flex;gap:4px;align-items:center;background:rgba(255,255,255,.94);border-radius:8px;padding:5px 7px;box-shadow:0 6px 16px rgba(15,49,104,.18)}
 .mf-bord i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:5px;border:2px dashed #b7c3d4;font-size:16px;filter:grayscale(1);opacity:.4;transition:all .4s}
 .mf-bord i.on{border:2px solid #0f3168;background:#e9f7fa;filter:none;opacity:1}
@@ -172,10 +172,10 @@ const CSS = `
 .mf-folder:after{content:"";position:absolute;right:26px;top:0;bottom:0;width:7px;background:#21b7cb;opacity:.85;pointer-events:none;border-radius:2px}
 .mf-sheet{position:relative;flex:1;overflow:auto;background:#fff;border-radius:3px;padding:14px 16px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3);scrollbar-width:thin;overscroll-behavior:contain;overflow-x:hidden;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;z-index:1}
 .mf-dh{display:flex;gap:10px;align-items:center;border-bottom:2px solid #0f3168;padding-bottom:8px;margin-bottom:10px}
-.mf-blason{flex:none;width:30px;height:34px;background:#0f3168;color:#fff;display:grid;place-items:center;font:300 17px "Tiempos Headline",Times New Roman,serif;border-radius:3px 3px 15px 15px}
+.mf-blason{flex:none;width:30px;height:34px;background:#0f3168;color:#fff;display:grid;place-items:center;font:300 17px "Tiempos Headline",Newsreader,Times New Roman,serif;border-radius:3px 3px 15px 15px}
 .mf-dh div{flex:1;min-width:0}
 .mf-dh small{display:block;font:700 10px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#56657a}
-.mf-dh b{display:block;font:300 18px/1.2 "Tiempos Headline",Times New Roman,serif;color:#0f3168}
+.mf-dh b{display:block;font:300 18px/1.2 "Tiempos Headline",Newsreader,Times New Roman,serif;color:#0f3168}
 .mf-ref{flex:none;border:2px solid #0f3168;border-radius:4px;padding:2px 7px;font:700 10.5px Inter,Arial,sans-serif;color:#0f3168;text-align:center}
 .mf-postit{background:#fff4a8;padding:9px 11px 10px;margin:4px 2px 12px;box-shadow:0 4px 10px rgba(80,70,0,.18);transform:rotate(-.8deg);font-size:13.5px;line-height:1.45;color:#3a3410}
 .mf-postit b.who{display:block;font:700 10.5px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a6a00;margin-bottom:2px}
@@ -189,7 +189,7 @@ const CSS = `
 .mf-alt{display:block;width:100%;border:2px solid #c9d2df;border-radius:10px;padding:11px;margin-top:8px;background:#fff;color:#0f3168;font:700 14px Inter,Arial,sans-serif;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box;min-height:46px}
 .mf-course{border-left:4px solid #21b7cb;background:#e9f7fa;border-radius:0 8px 8px 0;padding:8px 11px;margin:10px 0}
 .mf-course small{display:block;font:700 10.5px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0f3168}
-.mf-course b{display:block;font:300 16px "Tiempos Headline",Times New Roman,serif;color:#0f3168;margin:1px 0 2px}
+.mf-course b{display:block;font:300 16px "Tiempos Headline",Newsreader,Times New Roman,serif;color:#0f3168;margin:1px 0 2px}
 .mf-course span{font-size:13px;color:#2c3a52}
 .mf-piece{display:flex;gap:10px;align-items:center;background:#0f3168;color:#fff;border-radius:8px;padding:9px 12px;margin:10px 0;animation:mfUp .5s ease both}
 .mf-piece i{font-style:normal;font-size:24px}
@@ -205,7 +205,7 @@ const CSS = `
 .mf-clock text{font:700 9px Inter,Arial,sans-serif;fill:#0f3168;text-anchor:middle;dominant-baseline:middle}
 .mf-clock .hand{stroke:#0f3168;stroke-width:4.5;stroke-linecap:round}
 .mf-clock .hub{fill:#0f3168}
-.mf-now{font:300 17px/1.2 "Tiempos Headline",Times New Roman,serif;color:#0f3168;margin-bottom:6px}
+.mf-now{font:300 17px/1.2 "Tiempos Headline",Newsreader,Times New Roman,serif;color:#0f3168;margin-bottom:6px}
 .mf-now small{display:block;font:700 11px Inter,Arial,sans-serif;color:#56657a}
 .mf-quota{display:grid;gap:4px;flex:1;min-width:0}
 .mf-quota div{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
@@ -221,7 +221,7 @@ const CSS = `
 .mf-bars.b em{background:#9aa7ba}
 .mf-meas{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 10px}
 .mf-meas div{border:2px dashed #c9d2df;border-radius:6px;padding:6px 8px;font-size:12.5px;font-weight:700;color:#56657a}
-.mf-meas div b{display:block;font:300 18px "Tiempos Headline",Times New Roman,serif;color:#9aa7ba}
+.mf-meas div b{display:block;font:300 18px "Tiempos Headline",Newsreader,Times New Roman,serif;color:#9aa7ba}
 .mf-meas div.on{border:2px solid #f2c230;background:#fffbe6}.mf-meas div.on b{color:#0f3168}
 .mf-devis{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0}
 .mf-devis th{font:700 10px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#56657a;text-align:left;border-bottom:1px solid #0f3168;padding:4px 3px}
@@ -232,7 +232,7 @@ const CSS = `
 .mf-cell:hover{background:#e9f7fa}
 .mf-cell.no{animation:mfShake .35s}
 .mf-cell.circ{border:2.5px solid #c0392b;border-radius:50%;padding:4px 6px;color:#8a94a6;text-decoration:line-through}
-.mf-fix{font:italic 300 15px "Tiempos Headline",Times New Roman,serif;color:#c0392b;margin-left:4px;white-space:nowrap}
+.mf-fix{font:italic 300 15px "Tiempos Headline",Newsreader,Times New Roman,serif;color:#c0392b;margin-left:4px;white-space:nowrap}
 @keyframes mfShake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .mf-sec{font:700 11px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#0f3168;padding:4px 8px;margin:12px 0 2px;display:flex;justify-content:space-between}
 .mf-sub{font:700 10.5px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#56657a;margin:6px 0 0;padding:0 6px}
@@ -243,7 +243,7 @@ const CSS = `
 .mf-line.struck{color:#8a94a6;cursor:default;background:none}
 .mf-line.struck:after{width:calc(100% - 8px);transition:width .2s}
 .mf-line.moved{animation:mfUp .5s ease both;background:#f4fbf7}
-.mf-line .nt{display:block;font:italic 300 13.5px "Tiempos Headline",Times New Roman,serif;color:#c0392b}
+.mf-line .nt{display:block;font:italic 300 13.5px "Tiempos Headline",Newsreader,Times New Roman,serif;color:#c0392b}
 .mf-line.moved .nt{color:#1f7a4d}
 .mf-line.no{animation:mfShake .35s}
 .mf-tot{display:flex;justify-content:space-between;font-weight:700;border-top:2px solid #0f3168;padding:6px;font-size:13.5px}
@@ -269,12 +269,12 @@ const CSS = `
 .mf-track .knob{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:3px solid #0f3168;box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .mf-track .v{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:#0f3168;white-space:nowrap}
 .mf-track .v.in{color:#fff}
-.mf-act{border:1px solid #c9d2df;border-radius:3px;padding:10px 12px;background:#fbfcfe;font:300 13.5px/1.5 "Tiempos Headline",Times New Roman,serif;color:#14213d;min-height:60px}
+.mf-act{border:1px solid #c9d2df;border-radius:3px;padding:10px 12px;background:#fbfcfe;font:300 13.5px/1.5 "Tiempos Headline",Newsreader,Times New Roman,serif;color:#14213d;min-height:60px}
 .mf-act p{margin:0 0 5px;animation:mfUp .35s ease both}
 .mf-act .ph{color:#9aa7ba;font-style:italic}
 .mf-act .dc{font-weight:700;letter-spacing:.06em;text-align:center;margin:8px 0}
 .mf-strips{display:grid;gap:6px;margin:8px 0}
-.mf-strip{display:block;width:100%;text-align:left;border:1px solid #c9d2df;border-radius:4px;background:#fffdf6;padding:9px 11px;font:300 13.5px/1.4 "Tiempos Headline",Times New Roman,serif;color:#14213d;cursor:pointer;box-shadow:0 2px 0 #c9d2df;transition:transform .15s}
+.mf-strip{display:block;width:100%;text-align:left;border:1px solid #c9d2df;border-radius:4px;background:#fffdf6;padding:9px 11px;font:300 13.5px/1.4 "Tiempos Headline",Newsreader,Times New Roman,serif;color:#14213d;cursor:pointer;box-shadow:0 2px 0 #c9d2df;transition:transform .15s}
 .mf-strip:hover{transform:translateY(-1px)}
 .mf-strip.no{animation:mfShake .35s;border-color:#c0392b}
 .mf-strip.gone{text-decoration:line-through;color:#c0392b;opacity:.55;pointer-events:none}
@@ -285,7 +285,7 @@ const CSS = `
 .mf-pc:hover{border-color:#0f3168}
 .mf-pc i{font-style:normal;font-size:20px}
 .mf-pc b{display:block;font-size:13px;font-weight:700}
-.mf-votes{font:300 28px "Tiempos Headline",Times New Roman,serif;color:#0f3168;margin:4px 0}
+.mf-votes{font:300 28px "Tiempos Headline",Newsreader,Times New Roman,serif;color:#0f3168;margin:4px 0}
 .mf-votes small{font:700 12px Inter,Arial,sans-serif;color:#56657a}
 .mf-elus{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
 .mf-elus span{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 8px;background:#eef2f6;color:#56657a}

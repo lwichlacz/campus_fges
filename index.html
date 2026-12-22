@@ -20,16 +20,16 @@
 <link rel="icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,700;1,300&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap" rel="stylesheet">
 <style>
-/* charte de l'université : Tiempos Headline (titres) ; fichiers sous licence, hors du dépôt public (voir fonts/LISEZMOI.md) */
+/* charte de l'université : Tiempos Headline (titres) ; fichiers sous licence, hors du dépôt public (voir fonts/LISEZMOI.md) ; à défaut, Newsreader, libre et proche */
 @font-face{font-family:"Tiempos Headline";src:url(fonts/tiempos/tiempos-headline-regular.woff2) format("woff2");font-weight:300 400;font-style:normal;font-display:swap}
 @font-face{font-family:"Tiempos Headline";src:url(fonts/tiempos/tiempos-headline-regular-italic.woff2) format("woff2");font-weight:300 400;font-style:italic;font-display:swap}
 b,strong{font-weight:700}
-/* couleurs de l'école du jeu ouvert (main.js pose data-ecole) : relevées sur les fiches de fges.fr, marine commun aux trois */
+/* couleurs de l'école, sur l'élément qui porte data-ecole (la page pour un jeu ouvert, le panneau pour une fiche, une carte) : relevées sur les fiches de fges.fr, marine commun aux trois */
 :root,[data-ecole=FGES]{--ec:#21b7cb;--ec-fort:#0f3168;--ec-texte:#0f3168;--ec-pale:#e9f7fa}
 [data-ecole=ISEA]{--ec:#872850;--ec-fort:#872850;--ec-texte:#872850;--ec-pale:#fbf5f8}
-[data-ecole=EDN]{--ec:#cb971a;--ec-fort:#96711a;--ec-texte:#96711a;--ec-pale:#fdf8ec}      /* Inter n'est chargée qu'en 300 et 700 : le gras doit viser 700 */
+[data-ecole=EDN]{--ec:#cb971a;--ec-fort:#96711a;--ec-texte:#7a5b10;--ec-pale:#fdf8ec}      /* Inter n'est chargée qu'en 300 et 700 : le gras doit viser 700 */
 :root{
 	--cream:#ffffff; --cream2:#f2f2f2; --ink:#0c2340; --ink2:#4f5c69; --muted:#848487;
 	--navy:#0f3168; --brand:#21b7cb; --brand-ink:#0f3168; --on-brand:#0f3168; --brand-soft:#e9f7fa; --gold:#21b7cb; --line:#e6e6e6;
@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- Chargement & fondu ---------- */
 #loader{position:fixed;inset:0;display:grid;place-items:center;background:#e6e6e6;z-index:50;transition:opacity .8s ease}
 #loader.gone{opacity:0;pointer-events:none}
-#loader p{font:300 20px Tiempos Headline,Times New Roman,serif;color:var(--brand-ink);margin:0}
+#loader p{font:300 20px Tiempos Headline,Newsreader,Times New Roman,serif;color:var(--brand-ink);margin:0}
 #loader i{display:block;width:44px;height:44px;margin:0 auto 14px;border-radius:50%;border:4px solid #e6e6e6;border-top-color:var(--brand);animation:spin 1s linear infinite}
 #loader>div{text-align:center;padding:0 16px}
 #loader .lbar{position:relative;width:min(280px,72vw);height:8px;margin:18px auto 6px;border-radius:var(--r-pill);background:#d4d4d4;overflow:hidden}
@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #fade.on{opacity:1;pointer-events:auto}
 
 /* ---------- Intro ---------- */
-#introCap{position:fixed;left:24px;bottom:max(28px,env(safe-area-inset-bottom));font:300 clamp(26px,5vw,44px)/1.05 Tiempos Headline,Times New Roman,serif;color:#fff;text-shadow:0 2px 18px rgba(12,35,64,.45);opacity:0;transform:translateY(12px);transition:.8s ease;z-index:8;pointer-events:none}
+#introCap{position:fixed;left:24px;bottom:max(28px,env(safe-area-inset-bottom));font:300 clamp(26px,5vw,44px)/1.05 Tiempos Headline,Newsreader,Times New Roman,serif;color:#fff;text-shadow:0 2px 18px rgba(12,35,64,.45);opacity:0;transform:translateY(12px);transition:.8s ease;z-index:8;pointer-events:none}
 #introCap.on{opacity:1;transform:none}
 #skip,#cineSkip{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;border:0;background:rgba(255,255,255,.92);border-radius:var(--r-pill);padding:10px 16px;font-weight:700;box-shadow:var(--sh-3)}
 
@@ -126,47 +126,81 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pin.hasgame span{position:relative}
 .pin.hasgame span em{box-shadow:0 0 0 2px var(--brand)}          /* un mini-jeu ici : un anneau de couleur, plus de pastille posée sur l'épingle */
 
-/* ---------- Accueil ---------- */
-#welcome{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:20;background:radial-gradient(ellipse at center,rgba(12,35,64,.08),rgba(12,35,64,.38));transition:opacity .6s ease;overflow:auto}
-#welcome.gone{opacity:0;pointer-events:none}
-.card{background:var(--cream);border-radius:var(--r-m);box-shadow:var(--sh-3);padding:26px 24px 22px;width:100%;max-width:470px;text-align:center;animation:rise .7s cubic-bezier(.2,.8,.2,1) both .3s}
+/* ---------- Accueil ----------
+   Le campus occupe tout l'écran ; le titre et les trois profils sont posés en bas, sur un voile marine.
+   Toucher un profil fait entrer. Pendant l'accueil (body.welcoming), la barre du haut et les épingles s'effacent. */
+#welcome{position:fixed;inset:0;z-index:20;overflow:hidden auto;color:#fff;transition:opacity .6s ease,visibility 0s}
+#welcome.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s .6s}
+.welcoming :is(.hud,#pins,.dock,.carousel,.hint){visibility:hidden}
+.welcoming .osm{z-index:21}          /* les crédits de la carte restent lisibles et cliquables */
+.wbox{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:100%;overflow:hidden;padding:max(20px,env(safe-area-inset-top)) max(32px,calc(50% - 588px)) max(40px,env(safe-area-inset-bottom))}
+.wtop{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+/* logo officiel : toujours sur fond blanc, avec sa zone de protection */
+.wlogo{display:block;height:64px;width:auto;padding:9px 14px;border-radius:var(--r-m);background:#fff;box-shadow:var(--sh-2)}
+.toggle{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px 0 14px;border-radius:var(--r-pill);background:#fff;box-shadow:var(--sh-2);font-weight:700;color:var(--ink);font-size:14px;cursor:pointer}
+.toggle input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:var(--r-pill);background:#848487;position:relative;cursor:pointer;transition:.2s;margin:0}
+.toggle input:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:var(--sh-1)}
+.toggle input:checked{background:var(--primary)}
+.toggle input:checked:after{left:19px}
+.whero{position:relative;isolation:isolate;animation:rise .7s cubic-bezier(.2,.8,.2,1) both .3s}
+/* le voile marine suit la hauteur du texte, pas celle de l'écran : le titre reste lisible sur les petits téléphones */
+.whero:before{content:"";position:absolute;z-index:-1;inset:-130px -100vw -80px;pointer-events:none;background:linear-gradient(to bottom,rgba(12,35,64,0) 0,rgba(12,35,64,.62) 130px,rgba(12,35,64,.84) 50%,rgba(12,35,64,.94) 100%)}
 @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
 .kick{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink)}
-.card h1{font:300 34px/1.08 Tiempos Headline,Times New Roman,serif;margin:8px 0 10px;letter-spacing:-.01em}
-.card .wlogo{display:block;height:54px;width:auto;margin:0 auto 6px}
-.card p{margin:0 auto 16px;color:var(--ink2);max-width:380px}
-/* mot d'accueil : météo réelle de Lille et prochain rendez-vous sur le campus (remplis par main.js) */
-.wnote{display:grid;gap:6px;margin:-4px auto 14px;max-width:400px;text-align:left}
+.whero h1{font:300 clamp(34px,5.6vw,68px)/1.02 Tiempos Headline,Newsreader,Times New Roman,serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.whero>p{margin:0 0 18px;max-width:560px;font-size:17px;line-height:1.45}
+/* prochain rendez-vous sur le campus (rempli par main.js) */
+.wnote{margin:0 0 20px;padding-left:12px;border-left:3px solid var(--brand);font-size:14px;line-height:1.45}
 .wnote[hidden]{display:none}
-.card .wnote p{margin:0;max-width:none;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:8px 12px;font-size:13.5px;line-height:1.4;color:var(--ink2)}
-.wnote a{color:var(--brand-ink);font-weight:700;white-space:nowrap}
-.wnote .short{display:none}
-@media (max-width:480px), (max-height:820px){ .wnote{gap:4px;margin:-6px auto 12px} .card .wnote p{padding:6px 10px;font-size:12.5px} .wnote .long{display:none} .wnote .short{display:inline} }
-/* écran peu haut (portable 1366×768) : la carte d'accueil se resserre pour que « Entrer sur le campus » reste visible */
-@media (min-width:481px) and (max-height:820px){ #welcome .card{padding:18px 24px 16px} #welcome .card .wlogo{height:44px;margin-bottom:2px} #welcome .card h1{font-size:30px;margin:4px 0 8px} #welcome .card>p{margin-bottom:12px} #welcome .profiles{gap:7px} #welcome .profile{padding:8px 14px} #welcome .toggle{margin-bottom:10px} #welcome .go{padding:13px} #welcome .plain{margin-top:8px} }
-.profiles{display:grid;gap:9px;margin:0 0 12px}
-.profile{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:var(--r-m);padding:11px 14px;transition:.15s ease}
-.profile:hover{border-color:#80b5e3;transform:translateY(-1px)}
-.profile[aria-pressed=true]{border-color:var(--brand-ink);background:var(--brand-soft)}
-.profile .e{font-size:24px}
-.profile b{display:block;font-size:15px}
-.profile small{color:var(--muted);font-weight:700}
-.toggle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;font-weight:700;color:var(--ink2);font-size:14px;cursor:pointer}
-.toggle input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:var(--r-pill);background:#c4c6c9;position:relative;cursor:pointer;transition:.2s;margin:0}
-.toggle input:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:var(--sh-1)}
-.toggle input:checked{background:var(--brand)}
-.toggle input:checked:after{left:21px}
+.wnote a{color:inherit;font-weight:700;white-space:nowrap}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.profile{display:flex;align-items:center;gap:14px;text-align:left;border:0;background:#fff;color:var(--ink);border-radius:var(--r-m);padding:16px;min-height:84px;box-shadow:var(--sh-2);transition:transform .15s ease,box-shadow .15s ease}
+.profile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px var(--brand),var(--sh-2)}
+.profile[aria-pressed=true]{box-shadow:0 0 0 3px var(--brand),var(--sh-2)}
+.profile .e{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-m);background:var(--brand-soft);color:var(--brand-ink);font-size:24px}
+.profile .t{flex:1;min-width:0}
+.profile b{display:block;font-size:16px;line-height:1.25}
+.profile small{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:var(--ink2)}
+.profile .a{flex:none;font-size:20px;font-weight:700;color:var(--brand-ink);transition:transform .15s ease}
+.profile:hover .a{transform:translateX(3px)}
+#welcome :is(a,button,input):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.toggle:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.plain{display:inline-block;margin-top:16px;font-size:14px;font-weight:700;color:#fff}
+.plain:hover{text-decoration-thickness:2px}
+@media (max-width:860px){
+	.wbox{padding:max(14px,env(safe-area-inset-top)) 16px 40px}
+	.wlogo{height:52px;padding:7px 10px}
+	.whero>p{font-size:15.5px;margin-bottom:12px}
+	.wnote{margin-bottom:14px;font-size:13.5px}
+	.profiles{grid-template-columns:1fr;gap:8px}
+	.profile{min-height:64px;padding:9px 14px 9px 10px}
+	.profile .e{width:44px;height:44px;font-size:22px}
+	.plain{margin-top:12px;padding:4px 0}
+}
+@media (max-width:720px){ .wbox{padding-bottom:max(18px,env(safe-area-inset-bottom))} }
+@media (max-width:720px) and (max-height:700px){ .whero .more{display:none} }
+/* téléphone couché, fenêtre très basse : trois profils côte à côte, l'essentiel seulement */
+@media (max-height:520px) and (min-width:560px){
+	.wbox{gap:10px}
+	.whero h1{font-size:30px;margin-bottom:8px}
+	.whero>p{display:none}
+	.wnote{margin-bottom:10px}
+	.profiles{grid-template-columns:repeat(3,1fr)}
+	.profile .e,.profile .a{display:none}
+	.profile{padding:10px 14px}
+	.plain{margin-top:8px}
+}
 .go{width:100%;border:0;background:var(--primary);color:var(--on-primary);border-radius:var(--r-m);padding:15px;font-weight:700;font-size:16px;box-shadow:var(--sh-2);transition:.15s ease}
 .go:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
 .go:disabled{opacity:.45;transform:none;box-shadow:none;cursor:default}
-.plain{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--muted)}
-.plain:hover{color:var(--brand-ink)}
 
 /* ---------- Panneau ---------- */
 #panel{position:fixed;top:84px;right:16px;bottom:16px;width:400px;background:var(--cream);border-radius:var(--r-m);box-shadow:var(--sh-3);z-index:12;transform:translateX(calc(100% + 30px));transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden}
 #panel.on{transform:none}
 #panel .ph{padding:22px 22px 14px;border-bottom:1px solid var(--line);position:relative}
-#panel .ph h2{font:300 25px/1.12 Tiempos Headline,Times New Roman,serif;margin:5px 40px 8px 0}
+/* rien ne passe sous la croix */
+#panel .ph .kick{padding-right:44px}
+#panel .ph h2{font:300 25px/1.12 Tiempos Headline,Newsreader,Times New Roman,serif;margin:5px 40px 8px 0}
 #panel .ph p{margin:0;color:var(--ink2);font-size:14px}
 .close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--cream2);font-size:22px;line-height:1}
 .close:hover{background:#e6e6e6}
@@ -177,15 +211,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pb h3:first-child{margin-top:2px}
 .fcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:13px 14px 12px;margin:0 0 10px;transition:.15s ease}
 .fcard:hover{border-color:#80b5e3;box-shadow:var(--sh-2)}
-.fcard.has-game{border:2px solid var(--gold)}
+.fcard.has-game{border:2px solid var(--ec)}
 .fcard .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.school{font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:var(--r-pill);color:#fff}
+.school{display:inline-block;font-size:11px;line-height:1.35;font-weight:700;letter-spacing:.02em;text-transform:none;padding:3px 9px;border-radius:var(--r-pill);color:#fff;white-space:nowrap}
 /* couleurs officielles des entités ; texte foncé sur le turquoise et le jaune pour rester lisible */
 .s-FGES{background:#21b7cb;color:#0f3168} .s-ISEA{background:#872852;color:#fff} .s-EDN{background:#ca971a;color:#1f1a10}
 .fav{border:0;background:var(--cream2);width:34px;height:34px;border-radius:50%;font-size:17px;line-height:1;color:var(--brand-ink);transition:transform .15s ease}
 .fav[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
 .fav:active{transform:scale(.85)}
-.fcard h4{margin:8px 0 2px;font:300 16px/1.25 Tiempos Headline,Times New Roman,serif}
+.fcard h4{margin:8px 0 2px;font:300 16px/1.25 Tiempos Headline,Newsreader,Times New Roman,serif}
 .fcard .meta{margin:0 0 6px;font-size:12.5px;color:var(--muted);font-weight:700}
 .fcard .pitch{margin:0;font-size:14px;color:var(--ink2)}
 .fcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
@@ -211,25 +245,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:grid;place-items:center}
 .empty{background:#fff;border:1px dashed #80b5e3;border-radius:var(--r-m);padding:16px;color:var(--ink2);font-size:14px;text-align:center}
 /* mini-jeux : bandeau en tête de fiche formation, cartes de la vue Jeux et médailles du carnet */
-.gteaser{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:var(--r-m);padding:10px 12px;margin:2px 0 6px;background:linear-gradient(135deg,#f4fbfd,#e9f7fa);box-shadow:inset 0 0 0 2px #21b7cb;cursor:pointer;font:inherit;color:var(--ink)}
+.gteaser{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:var(--r-m);padding:10px 12px;margin:2px 0 6px;background:var(--ec-pale);box-shadow:inset 0 0 0 2px var(--ec);cursor:pointer;font:inherit;color:var(--ink)}
 .gteaser>span:nth-child(2){flex:1;min-width:0}
 .gteaser .gic{background:#fff}
-.gteaser b{display:block;font:300 16px/1.15 Tiempos Headline,Times New Roman,serif}
+.gteaser b{display:block;font:300 16px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif}
 .gteaser small{display:block;font-size:12px;color:var(--ink2);font-weight:700}
 .gteaser .gplay{flex:none;background:var(--primary);color:var(--on-primary);border-radius:var(--r-pill);padding:7px 12px;font-weight:700;font-size:13px;white-space:nowrap}
 .gteaser:hover{filter:brightness(1.03)}
 .acts .more{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--navy);padding:6px;text-decoration:underline;text-underline-offset:3px}
-.gcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:14px;margin-bottom:10px}
-.gcard.got{border-color:var(--gold)}
-.gcard p{margin:8px 0;font-size:14px;color:var(--ink2)}
-.gtop{display:flex;align-items:center;gap:10px}
-.gtop b{display:block;font:300 17px/1.15 Tiempos Headline,Times New Roman,serif}
-.gtop small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);margin-bottom:14px;overflow:hidden;transition:box-shadow .15s ease}
+.gcard:hover{box-shadow:var(--sh-2)}
+.gcard.got{border-color:var(--ec)}
+.gimg .school{position:absolute;left:10px;top:10px;box-shadow:var(--sh-1)}
+.gimg{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:var(--brand-soft);cursor:pointer}
+.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gimg .gico{font-size:44px;color:var(--brand-ink)}
+.gcard:hover .gimg img{transform:scale(1.03)}
+.gdur,.gmed{position:absolute;bottom:10px;display:inline-flex;align-items:center;gap:5px;border-radius:var(--r-pill);padding:4px 10px;font-size:12px;font-weight:700}
+.gdur{left:10px;background:rgba(12,35,64,.86);color:#fff}
+.gmed{right:10px;background:#fff;color:var(--ink);box-shadow:var(--sh-1)}
+.gtxt{padding:13px 14px 14px}
+.gtxt small{display:block;font-size:12px;font-weight:700;color:var(--ink2)}
+.gtxt b{display:block;margin-top:3px;font:300 21px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif}
+.gtxt p{margin:6px 0 12px;font-size:14px;color:var(--ink2);text-wrap:pretty}
+.gfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gfoot .play{flex:none;width:auto;margin:0;padding:11px 22px;min-height:44px}
+.gwhere{display:flex;align-items:center;gap:5px;min-width:0;min-height:44px;border:0;background:none;padding:0;font:700 12.5px/1.3 Inter,Arial,sans-serif;color:var(--ink2);text-align:left;cursor:pointer}
+.gwhere:hover span{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.gimg img{transition:none}.gcard:hover .gimg img{transform:none}}
 .gic{width:44px;height:44px;border-radius:var(--r-m);background:var(--cream2);display:grid;place-items:center;font-size:24px;flex:none}
-.gmed{margin-left:auto;font-size:24px}
-.gmeta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700;color:var(--ink2)}
-.gmeta>*{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 9px;font:inherit;color:inherit}
-.gmeta button{cursor:pointer}
 .gpar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .gpar span{font-size:12px;font-weight:700;border:1.5px dashed var(--line);border-radius:var(--r-pill);padding:3px 9px;color:var(--muted)}
 .gpar span.got{border:1.5px solid #3d7a55;background:#eef8f0;color:#2f6b45}
@@ -242,7 +286,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .medal i{font-style:normal;font-size:24px;filter:grayscale(1);opacity:.5}
 .medal b{font-size:13px;color:var(--ink)}
 .medal small{font-size:11.5px;font-weight:700}
-.medal.got{border-style:solid;border-color:var(--gold)}
+.medal.got{border-style:solid;border-color:var(--ec)}
 .medal.got i{filter:none;opacity:1}
 .stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
 .stamp{background:#fff;border:2px dashed var(--line);border-radius:var(--r-m);padding:12px 6px;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
@@ -254,7 +298,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lifechip.got{filter:none;opacity:1;border-style:solid;border-color:var(--gold)}
 .disco{background:#fff;border:2px solid var(--line);border-radius:var(--r-m);padding:12px 14px;margin:4px 0 6px}
 .disco-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
-.disco-top span{font:300 22px Tiempos Headline,Times New Roman,serif;color:var(--brand-ink)}
+.disco-top span{font:300 22px Tiempos Headline,Newsreader,Times New Roman,serif;color:var(--brand-ink)}
 .disco-bar{height:10px;border-radius:var(--r-pill);background:var(--cream2);overflow:hidden;margin:6px 0 10px}
 .disco-bar i{display:block;height:100%;min-width:6px;border-radius:inherit;background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .6s ease}
 .disco ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px;font-weight:700;color:var(--ink2)}
@@ -298,6 +342,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .frow:hover{border-color:#80b5e3;transform:translateX(2px)}
 .frow b{display:block;font:300 14.5px/1.25 Inter,Arial,sans-serif}
 .frow small{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-top:2px}
+.frow small .school{margin-right:4px}
 .frow .tx{flex:1;min-width:0}
 .frow .chev{color:var(--muted);font-weight:700}
 .frow .g{font-size:15px}
@@ -317,10 +362,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .back:hover{background:#e6e6e6}
 .prog{list-style:none;margin:0;padding:0;position:relative}
 .prog li{position:relative;padding:0 0 12px 22px}
-.prog li:before{content:"";position:absolute;left:5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.prog li:before{content:"";position:absolute;left:5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--ec)}
 .prog li:after{content:"";position:absolute;left:9px;top:17px;bottom:0;width:1px;background:var(--line)}
 .prog li:last-child:after{display:none}
-.prog b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
+.prog b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ec-texte)}
+#panel[data-ecole] .ph{background:var(--ec-pale)}
+.kick.ec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px;padding-right:44px;color:var(--ec-texte)}
 .prog span{font-size:14px;color:var(--ink2)}
 .info{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:11px 13px;font-size:14px;color:var(--ink2);margin-bottom:8px}
 .info b{color:var(--ink)}
@@ -332,7 +379,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #badge{position:fixed;inset:0;z-index:43;display:grid;place-items:center;padding:12px;background:rgba(15,20,32,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overflow:auto}
 #badge[hidden]{display:none}
 .badge-card{position:relative;width:100%;max-width:420px;max-height:100%;overflow:auto;background:var(--cream);border-radius:var(--r-m);box-shadow:var(--sh-3);padding:22px 20px 18px;animation:rise .35s ease both;text-align:center}
-.badge-card h2{font:300 24px/1.15 Tiempos Headline,Times New Roman,serif;margin:6px 30px 6px}
+.badge-card h2{font:300 24px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:6px 30px 6px}
 .badge-card p{margin:0 0 12px;color:var(--ink2);font-size:14px}
 .badge-card img{display:block;width:100%;max-width:320px;margin:0 auto 12px;border-radius:var(--r-m);box-shadow:var(--sh-3);aspect-ratio:1}
 .badge-acts{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
@@ -344,7 +391,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #lead{position:fixed;inset:0;z-index:42;display:grid;place-items:center;padding:12px;background:rgba(12,35,64,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overflow:auto}
 #lead[hidden]{display:none}
 .lead-card{position:relative;width:100%;max-width:470px;max-height:100%;overflow:auto;background:var(--cream);border-radius:var(--r-m);box-shadow:var(--sh-3);padding:22px 20px 18px;animation:rise .35s ease both}
-.lead-card h2{font:300 24px/1.15 Tiempos Headline,Times New Roman,serif;margin:6px 40px 6px 0}
+.lead-card h2{font:300 24px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:6px 40px 6px 0}
 .lead-p{color:var(--ink2);font-size:14.5px;margin:0 0 10px}
 .lead-f{border:0;margin:0 0 4px;padding:0}
 .lead-f legend{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -373,6 +420,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- Visite guidée ---------- */
 .tour{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 70px);z-index:13;width:min(460px,calc(100% - 24px));background:var(--cream);border-radius:var(--r-m);box-shadow:var(--sh-3);padding:14px 16px 12px;animation:rise .4s ease both}
 .tour[hidden]{display:none}
+/* fiche ouverte pendant la visite : la carte se range à gauche du panneau ; sur téléphone elle attend qu'on le ferme */
+@media (min-width:721px){ body:has(#panel.on) .tour{right:416px;width:min(460px,calc(100% - 440px))} }
+@media (max-width:720px){ body:has(#panel.on) .tour{display:none} }
 .tour-top{display:flex;justify-content:space-between;align-items:center}
 .tour-face{display:none}
 .tour.day{margin-top:30px}
@@ -381,7 +431,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tour.day .tour-top,.tour.day h3{padding-left:72px}
 .tour-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink)}
 .tour-dots{font-size:12px;font-weight:700;color:var(--muted)}
-.tour h3{font:300 21px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 4px}
+.tour h3{font:300 21px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 4px}
 .tour p{margin:0 0 10px;color:var(--ink2);font-size:14px}
 .tour-bar{height:4px;border-radius:var(--r-s);background:var(--line);overflow:hidden;margin-bottom:10px}
 .tour-bar i{display:block;height:100%;width:0;background:var(--gold)}
@@ -407,7 +457,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes coachBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.coach-ic,.dock button.bump{animation:none!important}}
 .coach-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink)}
-.coach-tx b{display:block;font:300 18px/1.2 Tiempos Headline,Times New Roman,serif;margin:2px 0}
+.coach-tx b{display:block;font:300 18px/1.2 Tiempos Headline,Newsreader,Times New Roman,serif;margin:2px 0}
 .coach-tx p{margin:0;color:var(--ink2);font-size:14px}
 .coach-ctl{grid-column:2;display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
 .coach-ctl button{border:0;border-radius:var(--r-m);padding:9px 14px;font-weight:700;background:var(--cream2)}
@@ -419,9 +469,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes metroPulse{50%{box-shadow:0 0 0 7px rgba(214,33,58,.25),var(--shadow)}}
 @media (max-width:720px){ .chip.metro{width:46px;min-height:46px;justify-content:center;padding:0} }
 .mline{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:var(--r-m);padding:12px;margin:0 0 10px}
-.mline>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-s);background:#d6213a;color:#fff;font:300 20px Tiempos Headline,Times New Roman,serif;font-style:normal}
+.mline>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-s);background:#d6213a;color:#fff;font:300 20px Tiempos Headline,Newsreader,Times New Roman,serif;font-style:normal}
 .mline>span{flex:1;min-width:0}
-.mline b{display:block;font:300 16px Tiempos Headline,Times New Roman,serif}
+.mline b{display:block;font:300 16px Tiempos Headline,Newsreader,Times New Roman,serif}
 .mline small{display:block;font-size:12.5px;color:var(--ink2);font-weight:700}
 .mline .acts2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .mline .acts2 .btn{margin:0;width:auto;padding:9px 12px;font-size:13.5px}
@@ -446,7 +496,7 @@ body.walking .toast.on{opacity:1!important}          /* à pied : on garde le me
 @keyframes mtBob{to{transform:translateY(2px)}}
 .mt-next{position:relative;text-align:center;margin:6px 0 18px}
 .mt-next small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:700}
-.mt-next b{display:block;font:300 26px/1.15 Tiempos Headline,Times New Roman,serif;margin-top:4px}
+.mt-next b{display:block;font:300 26px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin-top:4px}
 .mt-strip{position:relative;list-style:none;margin:0;padding:0 6px;display:flex;justify-content:space-between;width:min(560px,92vw)}
 .mt-strip:before{content:"";position:absolute;left:14px;right:14px;top:9px;height:5px;border-radius:var(--r-pill);background:#d6213a}
 .mt-strip li{position:relative;flex:1;text-align:center;font-size:12px;font-weight:700;opacity:.55;transition:opacity .3s}
@@ -492,7 +542,7 @@ body.walking .toast.on{opacity:1!important}          /* à pied : on garde le me
 	.ccard{flex:0 0 80%;max-width:330px;scroll-snap-align:center;display:flex;align-items:center;gap:10px;border:0;text-align:left;background:var(--cream);border-radius:var(--r-m);padding:10px 12px;box-shadow:var(--sh-2);font:inherit;color:var(--ink);min-height:74px;cursor:pointer;transition:transform .2s ease}
 	.ccard:not(.cur){transform:scale(.96)}
 	.ccard>span:nth-child(2){flex:1;min-width:0}
-	.ccard b{display:block;font:300 16px/1.15 Tiempos Headline,Times New Roman,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+	.ccard b{display:block;font:300 16px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 	.ccard small{display:block;margin-top:2px;font-size:12px;color:var(--ink2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 	.ccard .ok{color:#3f8a4f;font-weight:700}
 	.ccard .go-c{flex:none;background:var(--primary);color:var(--on-primary);border-radius:var(--r-pill);padding:8px 12px;font-weight:700;font-size:13px}
@@ -511,8 +561,6 @@ body.walking .toast.on{opacity:1!important}          /* à pied : on garde le me
 	.stickycta .fv{flex:none;width:auto;padding:13px 16px;font-size:17px}
 	.acts [data-lead],.acts [data-favd]{display:none}
 	#panel .ph h2{font-size:22px}
-	.card{padding:22px 18px 18px}
-	.card h1{font-size:28px}
 	.hint{font-size:12px}
 	.toast{top:70px}
 	#cineSkip{bottom:max(22px,env(safe-area-inset-bottom))}
@@ -538,23 +586,24 @@ body.walking .toast.on{opacity:1!important}          /* à pied : on garde le me
 <script type="importmap">
 {"imports":{"three":"./vendor/three-0.165.0/build/three.module.min.js","three/addons/":"./vendor/three-0.165.0/examples/jsm/"}}
 </script>
-<link rel="modulepreload" href="js/main.js?v=bb1d9ed70c">
-<link rel="modulepreload" href="js/kit.js?v=bb1d9ed70c">
-<link rel="modulepreload" href="js/data.js?v=bb1d9ed70c">
-<link rel="modulepreload" href="js/details.js?v=bb1d9ed70c">
-<link rel="modulepreload" href="js/vauban.js?v=bb1d9ed70c">
-<link rel="modulepreload" href="js/city.js?v=bb1d9ed70c">
-<link rel="modulepreload" href="js/render.js?v=bb1d9ed70c">
-<link rel="modulepreload" href="js/landmarks.js?v=bb1d9ed70c">
-<link rel="modulepreload" href="js/monuments.js?v=bb1d9ed70c">
-<link rel="modulepreload" href="js/audio.js?v=bb1d9ed70c">
+<script type="module" async src="js/contenu-campus.js?v=41ad44ac9b"></script>
+<link rel="modulepreload" href="js/main.js?v=41ad44ac9b">
+<link rel="modulepreload" href="js/kit.js?v=41ad44ac9b">
+<link rel="modulepreload" href="js/data.js?v=41ad44ac9b">
+<link rel="modulepreload" href="js/details.js?v=41ad44ac9b">
+<link rel="modulepreload" href="js/vauban.js?v=41ad44ac9b">
+<link rel="modulepreload" href="js/city.js?v=41ad44ac9b">
+<link rel="modulepreload" href="js/render.js?v=41ad44ac9b">
+<link rel="modulepreload" href="js/landmarks.js?v=41ad44ac9b">
+<link rel="modulepreload" href="js/monuments.js?v=41ad44ac9b">
+<link rel="modulepreload" href="js/audio.js?v=41ad44ac9b">
 <link rel="modulepreload" href="vendor/three-0.165.0/build/three.module.min.js">
 <link rel="modulepreload" href="vendor/three-0.165.0/examples/jsm/controls/OrbitControls.js">
 </head>
-<body>
+<body class="welcoming">
 <noscript><p style="padding:24px;font:300 16px Inter,Arial,sans-serif">Le campus en 3D nécessite JavaScript. <a href="liste.html">Voir toutes les formations en version liste</a>.</p></noscript>
 <div id="scene"></div>
-<div id="loader" data-modules="22"><div><p>Le campus se réveille…</p><div class="lbar" id="lbar" role="progressbar" aria-label="Chargement du campus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3"><span></span></div><small class="lstep" id="lstep">Téléchargement du campus · 3 %</small><div class="ltip" id="ltip" aria-live="polite"></div><a class="lfast" id="lfast" href="liste.html" hidden>Pressé·e ? La version rapide, sans 3D →</a></div></div>
+<div id="loader" data-modules="24"><div><p>Le campus se réveille…</p><div class="lbar" id="lbar" role="progressbar" aria-label="Chargement du campus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3"><span></span></div><small class="lstep" id="lstep">Téléchargement du campus · 3 %</small><div class="ltip" id="ltip" aria-live="polite"></div><a class="lfast" id="lfast" href="liste.html" hidden>Pressé·e ? La version rapide, sans 3D →</a></div></div>
 <script>
 /* Écran de chargement : de vraies anecdotes (reprises des fiches des lieux et des formations, js/data.js) défilent,
    puis la version rapide sans 3D est proposée. Script classique, hors des modules : il tourne même si la 3D ne charge pas. */
@@ -591,7 +640,7 @@ body.walking .toast.on{opacity:1!important}          /* à pied : on garde le me
 	};
 	try { new PerformanceObserver(count).observe({ type:"resource", buffered:true }); } catch(e){}
 	paint();
-	const show = () => { box.innerHTML = "<b>Le savais-tu ?</b>" + TIPS[i++ % TIPS.length]; };
+	const show = () => { const L = window.campusAnecdotes || TIPS; box.innerHTML = "<b>Le savais-tu ?</b>" + L[i++ % L.length]; };
 	show();
 	// navigateur trop ancien pour les importmap (iPhone resté en iOS 15 ou moins, vieux Android) : le campus ne démarrerait
 	// jamais. On le dit tout de suite et on bascule vers la version liste.
@@ -642,19 +691,22 @@ body.walking .toast.on{opacity:1!important}          /* à pied : on garde le me
 <div id="fade"></div>
 
 <div id="welcome">
-	<div class="card">
-		<img class="wlogo" src="img/logo-fges.svg" alt="FGES · Faculté de Gestion, Économie et Sciences · Université Catholique de Lille" width="1148" height="351">
-		<h1>Bienvenue sur le campus</h1>
-		<p>Promène-toi dans le vrai quartier Vauban, entre dans les bâtiments… et <b>joue une formation</b> : chaque mini-jeu te fait vivre une licence avec de vrais exercices, et te rapporte une médaille 🏅</p>
-		<div class="wnote" id="wnote" hidden></div>
-		<div class="profiles">
-			<button class="profile" data-p="lycee"><span class="e">🎒</span><span><b>Je suis au lycée</b><small>Licences, prépa, année préparatoire</small></span></button>
-			<button class="profile" data-p="bac3"><span class="e">🎓</span><span><b>J'ai un bac+2 ou un bac+3</b><small>Masters et licence pro</small></span></button>
-			<button class="profile" data-p="pro"><span class="e">💼</span><span><b>Je suis en poste</b><small>Diplômes universitaires (formation continue)</small></span></button>
+	<div class="wbox">
+		<div class="wtop">
+			<img class="wlogo" src="img/logo-fges.svg" alt="FGES · Faculté de Gestion, Économie et Sciences · Université Catholique de Lille" width="1148" height="351">
+			<label class="toggle"><span>🎵 Musique</span><input type="checkbox" id="musicPref" checked></label>
 		</div>
-		<label class="toggle"><input type="checkbox" id="musicPref" checked> 🎵 Musique d'ambiance</label>
-		<button class="go" id="go" disabled>Entrer sur le campus</button>
-		<a class="plain" href="liste.html">Préférer une version sans 3D (liste des formations)</a>
+		<div class="whero" id="whero">
+			<h1>Joue ta future formation</h1>
+			<p>Explore le vrai quartier Vauban en 3D et teste nos formations en <span style="white-space:nowrap">mini-jeux</span>, avec de vrais exercices.<span class="more"> Pour commencer, choisis ton profil.</span></p>
+			<div class="wnote" id="wnote" hidden></div>
+			<div class="profiles">
+				<button class="profile" data-p="lycee"><span class="e">🎒</span><span class="t"><b>Je suis au lycée</b><small>Licences, prépa, année préparatoire</small></span><span class="a" aria-hidden="true">→</span></button>
+				<button class="profile" data-p="bac3"><span class="e">🎓</span><span class="t"><b>J'ai un bac+2 ou un bac+3</b><small>Masters et licence pro</small></span><span class="a" aria-hidden="true">→</span></button>
+				<button class="profile" data-p="pro"><span class="e">💼</span><span class="t"><b>Je suis en poste</b><small>Diplômes universitaires (formation continue)</small></span><span class="a" aria-hidden="true">→</span></button>
+			</div>
+			<a class="plain" href="liste.html">Voir la liste des formations, sans 3D</a>
+		</div>
 	</div>
 </div>
 
@@ -756,7 +808,7 @@ body.walking .toast.on{opacity:1!important}          /* à pied : on garde le me
 	<div class="pb" id="pbody"></div>
 </aside>
 
-<script type="module" src="js/main.js?v=bb1d9ed70c"></script>
+<script type="module" src="js/main.js?v=41ad44ac9b"></script>
 <!-- mesure d audience anonyme, sans cookie (GoatCounter) -->
 <script data-goatcounter="https://lucas-wichlacz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- cache hors ligne (sw.js) : la borne de la JPO survit à une coupure du Wi-Fi ; installé après le chargement, sans retarder le campus.

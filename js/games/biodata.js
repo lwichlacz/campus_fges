@@ -13,9 +13,9 @@
    plus de compteur d'erreurs ni de mention : une découverte, pas un test. */
 
 import * as THREE from "three";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
-import { coldChain } from "./coldchain.js?v=bb1d9ed70c";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
+import { coldChain } from "./coldchain.js?v=41ad44ac9b";
 
 const COURSES = {
 	protect: ["M2", "Data protection & health data", "GDPR, data minimisation, pseudonymisation, certified hosting (HDS): health data are handled before they are analysed."],
@@ -187,7 +187,7 @@ const CSS = `
 .bd-skills span{background:#fdf8ec;color:#6b3fa0;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800}
 .bd-skills em{font-style:normal;color:#8a95a1;font-size:12.5px}
 .bd-mis .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#96711a;font-weight:800}
-.bd-mis h3{font:300 22px/1.2 Tiempos Headline,Times New Roman,serif;margin:2px 0 6px}
+.bd-mis h3{font:300 22px/1.2 Tiempos Headline,Newsreader,Times New Roman,serif;margin:2px 0 6px}
 .bd-mis p{margin:0 0 8px;font-size:14px;line-height:1.55}
 .bd-step{display:inline-block;background:#fdf8ec;color:#96711a;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;margin-bottom:6px}
 .bd-live{font-weight:800;color:#0f3168;font-size:13.5px;margin:6px 0}
@@ -283,7 +283,7 @@ const CSS = `
 .bd-ov[hidden]{display:none}
 .bd-crd{max-width:560px;width:100%;max-height:100%;overflow:auto;background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 20px 50px rgba(20,30,45,.35);animation:bdUp .3s ease both}
 @keyframes bdUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.bd-crd h2{font:300 25px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 8px}
+.bd-crd h2{font:300 25px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 8px}
 .bd-crd .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#96711a;font-weight:800}
 .bd-crd p{font-size:14.5px;line-height:1.55;margin:0 0 10px}
 .bd-crd ul{list-style:none;margin:0 0 12px;padding:0}

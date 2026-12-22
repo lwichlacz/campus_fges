@@ -9,12 +9,12 @@
      6. jeudi : devant le comité, répondre à chaque objection en montrant la pièce et la ligne qui le prouvent.
    Le dossier s'épaissit sur le bureau à chaque pièce. Environ 9 minutes. Contenus dans affaires-data.js. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
-import { makePerson, std, box, cyl } from "../kit.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
+import { makePerson, std, box, cyl } from "../kit.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 import { PRET, TAUX, CAF_PREV, SERVICE, VIE, PATRI, PROPRES, NANT, BPI_MAX, PAL, annuite, LIASSE, RATIOS, PALLETS, ORDERS, LETTER, ORG, RBE, GRID,
-	PIECES, MEMBERS, objections, COURSES, NEXT } from "./affaires-data.js?v=bb1d9ed70c";
+	PIECES, MEMBERS, objections, COURSES, NEXT } from "./affaires-data.js?v=41ad44ac9b";
 
 const SPEED = /[?&]vite/.test(location.search) ? 6 : 1;      // ?vite : tout va 6 fois plus vite (pour tester)
 const MENTIONS = ["De justesse", "Assez bien", "Bien", "Très bien"];
@@ -32,7 +32,7 @@ const CSS = `
 .dv-top{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 12px) 6px calc(env(safe-area-inset-left) + 12px);z-index:5;pointer-events:none}
 .dv-top>*{pointer-events:auto}
 .dv-tag{background:#fff;border:1px solid #cdd6de;border-radius:6px;padding:6px 11px;font-weight:900;font-size:13px;white-space:nowrap;box-shadow:0 2px 6px rgba(15,49,104,.12)}
-.dv-tag.n{background:${NAVY};border-color:${NAVY};color:#e9f7fa;font-family:Tiempos Headline,Times New Roman,serif;font-weight:700}
+.dv-tag.n{background:${NAVY};border-color:${NAVY};color:#e9f7fa;font-family:Tiempos Headline,Newsreader,Times New Roman,serif;font-weight:400}
 .dv-tag.f{transition:transform .25s}
 .dv-tag.f.pop{transform:scale(1.18)}
 .dv-x{margin-left:auto;width:48px;height:48px;border-radius:50%;border:1px solid #cdd6de;background:#fff;font-size:24px;cursor:pointer;color:${INK};box-shadow:0 2px 6px rgba(15,49,104,.15)}
@@ -53,10 +53,10 @@ const CSS = `
 .dv-ov{position:absolute;inset:0;z-index:9;display:grid;place-items:center;padding:14px;background:rgba(15,25,40,.42)}
 .dv-ov[hidden]{display:none}
 .dv-card{max-width:580px;width:100%;max-height:100%;overflow:auto;background:${PAPER};border-radius:10px;border-top:6px solid ${NAVY};padding:20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35);user-select:text;-webkit-user-select:text}
-.dv-card h2{font:300 27px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 8px;color:${NAVY}}
+.dv-card h2{font:300 27px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 8px;color:${NAVY}}
 .dv-card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${GOLD};font-weight:900;margin:0 0 4px}
 .dv-card p{font-size:14.5px;line-height:1.5;margin:0 0 10px}
-.dv-q{background:#e9f7fa;border-left:4px solid ${NAVY};padding:9px 12px;font:300 16px/1.4 Tiempos Headline,Times New Roman,serif;color:${NAVY};margin:0 0 12px}
+.dv-q{background:#e9f7fa;border-left:4px solid ${NAVY};padding:9px 12px;font:300 16px/1.4 Tiempos Headline,Newsreader,Times New Roman,serif;color:${NAVY};margin:0 0 12px}
 .dv-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 12px}
 .dv-legend div{background:#eef1f3;border-radius:8px;padding:7px 9px;font-size:13px;line-height:1.3}
 .dv-legend b{font-size:18px;display:block}
@@ -156,14 +156,14 @@ export function openAffaires({ formation, audio, isFav, toggleFav, onClose, onEv
 	box(scene, .3, .02, .2, M.black, .3, DY, -.42); box(scene, .05, .32, .05, M.black, .3, DY, -.47);
 	const monG = new THREE.Group(); monG.position.set(.3, DY + .5, -.45); monG.rotation.x = -.1; scene.add(monG);
 	box(monG, 1.08, .68, .04, M.black, 0, -.34, -.03);
-	{ const sc = canvasPlane(monG, 800, 480, 1.04, (x, W, H) => { x.fillStyle = "#0f2236"; x.fillRect(0, 0, W, H); x.fillStyle = "#f1e6c8"; x.font = "300 64px Tiempos Headline,Times New Roman,serif"; x.textAlign = "center"; x.fillText("Crédit des Flandres", W/2, 230); x.font = "700 30px Inter,Arial,sans-serif"; x.fillStyle = "#8fa3b8"; x.fillText("Centre d'affaires de Roubaix", W/2, 290); }); sc.m.position.z = .001; }
+	{ const sc = canvasPlane(monG, 800, 480, 1.04, (x, W, H) => { x.fillStyle = "#0f2236"; x.fillRect(0, 0, W, H); x.fillStyle = "#f1e6c8"; x.font = "300 64px Tiempos Headline,Newsreader,Times New Roman,serif"; x.textAlign = "center"; x.fillText("Crédit des Flandres", W/2, 230); x.font = "700 30px Inter,Arial,sans-serif"; x.fillStyle = "#8fa3b8"; x.fillText("Centre d'affaires de Roubaix", W/2, 290); }); sc.m.position.z = .001; }
 	// la calculatrice
 	box(scene, .34, .03, .48, M.black, 1.06, DY, .16);
 	// une étagère de classeurs, une plante, le nom de la banque
 	box(scene, 1.6, 2, .35, M.oak, -4.6, 0, -2.8);
 	for(let i = 0; i < 9; i++) box(scene, .14, .34, .28, [M.navy, M.manila, M.frame][i % 3], -5.25 + i*.16, 1.02, -2.8, 0, false);
 	cyl(scene, .3, .24, .5, M.pot, 4.6, 0, -2.4); { const p = new THREE.Mesh(geo(new THREE.IcosahedronGeometry(.55, 0)), M.plant); p.position.set(4.6, 1, -2.4); p.castShadow = true; scene.add(p); }
-	{ const sg = canvasPlane(scene, 900, 160, 3, (x, W, H) => { x.fillStyle = NAVY; x.fillRect(0, 0, W, H); x.fillStyle = "#f1e6c8"; x.font = "300 64px Tiempos Headline,Times New Roman,serif"; x.fillText("Crédit des Flandres", 40, 82); x.font = "700 34px Inter,Arial,sans-serif"; x.fillText("Centre d'affaires de Roubaix", 42, 132); }, false); sg.m.position.set(0, 3.1, -3.08); }
+	{ const sg = canvasPlane(scene, 900, 160, 3, (x, W, H) => { x.fillStyle = NAVY; x.fillRect(0, 0, W, H); x.fillStyle = "#f1e6c8"; x.font = "300 64px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillText("Crédit des Flandres", 40, 82); x.font = "700 34px Inter,Arial,sans-serif"; x.fillText("Centre d'affaires de Roubaix", 42, 132); }, false); sg.m.position.set(0, 3.1, -3.08); }
 	// le dossier Duval, qui s'épaissit à chaque pièce
 	const folder = new THREE.Group(); folder.position.set(-1.18, DY, -.32); folder.rotation.y = .12; scene.add(folder);
 	box(folder, .36, .006, .46, M.manila, 0, 0, 0);
@@ -235,7 +235,7 @@ export function openAffaires({ formation, audio, isFav, toggleFav, onClose, onEv
 	{ const w = new THREE.Mesh(geo(new THREE.PlaneGeometry(1.6, 2.2)), M.sky); w.rotation.y = Math.PI/2; w.position.set(-4.88, 1.7, -1.5); com.add(w); }
 	box(com, 5.2, .05, 2.1, M.table, 0, DY - .05, -1.15);
 	for(const dx of [-2.4, 2.4]) for(const dz of [-1.9, -.4]) box(com, .08, DY - .05, .08, M.leg, dx, 0, dz, 0, false);
-	{ const sc = canvasPlane(com, 1000, 420, 2.4, (x, W, H) => { x.fillStyle = "#1d2024"; x.fillRect(0, 0, W, H); x.fillStyle = "#f1e6c8"; x.font = "300 62px Tiempos Headline,Times New Roman,serif"; x.fillText("Comité de crédit", 50, 120); x.font = "700 40px Inter,Arial,sans-serif"; x.fillStyle = "#cfd8e0"; x.fillText("Jeudi 14 h · Duval Textiles · 1 200 k€", 50, 200); x.fillText("Rapporteur : le chargé d'affaires", 50, 260); x.fillText("Décision : accord / refus / ajournement", 50, 320); }); sc.m.position.set(0, 2.2, -4.08); }
+	{ const sc = canvasPlane(com, 1000, 420, 2.4, (x, W, H) => { x.fillStyle = "#1d2024"; x.fillRect(0, 0, W, H); x.fillStyle = "#f1e6c8"; x.font = "300 62px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillText("Comité de crédit", 50, 120); x.font = "700 40px Inter,Arial,sans-serif"; x.fillStyle = "#cfd8e0"; x.fillText("Jeudi 14 h · Duval Textiles · 1 200 k€", 50, 200); x.fillText("Rapporteur : le chargé d'affaires", 50, 260); x.fillText("Décision : accord / refus / ajournement", 50, 320); }); sc.m.position.set(0, 2.2, -4.08); }
 	const members = {};
 	[["lambert", -1.5], ["vasseur", 0], ["okafor", 1.5]].forEach(([id, x], i) => {
 		box(com, .55, .48, .55, M.chair, x, 0, -2.75, 0, false);
@@ -489,7 +489,7 @@ export function openAffaires({ formation, audio, isFav, toggleFav, onClose, onEv
 			P(x, `${live} palettes en rotation normale : ${fr(live*PAL)} k€`, 40, 360, 620, 26, GREEN, 900);
 			P(x, `4 palettes Autolux invendables (client fermé) : 600 k€ à déprécier`, 40, 470, 620, 26, RED, 900);
 			P(x, "Capitaux propres corrigés : 2 200 k€, endettement après prêt 0,95 (sous 1, de justesse)", 40, 610, 620, 22, INK, 800);
-			T(x, "Vu sur place ✍", 640, 840, 34, NAVY, 300, "right", "Tiempos Headline, Times New Roman,serif");
+			T(x, "Vu sur place ✍", 640, 840, 34, NAVY, 300, "right", "Tiempos Headline, Newsreader, Times New Roman,serif");
 		}
 	});
 	/* -- le tableau de l'usine : carnet de commandes et lettre de Volta -- */

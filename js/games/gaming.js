@@ -12,10 +12,10 @@
    La lumière des fenêtres suit les 48 heures (vendredi 18 h → dimanche 17 h) ; le style choisi habille toute la salle.
    Équipe, joueurs et scores sont fictifs. Contenu à relire par un enseignant de la licence. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
-import { makePerson } from "../kit.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
+import { makePerson } from "../kit.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const COURSES = {
 	gaming: ["L1", "Projet Gaming", "Toute la première année, chaque équipe conçoit et programme son propre jeu vidéo : idée, niveaux, code, tests, présentation devant un jury."],
@@ -132,7 +132,7 @@ const CSS = `
 .gj-card{animation:gjCard .35s ease both}
 @keyframes gjCard{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .gj-k{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#96711a}
-.gj-h{font:300 23px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 8px}
+.gj-h{font:300 23px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 8px}
 .gj-p{font-size:14.5px;line-height:1.5;margin:6px 0}
 .gj-say{display:flex;gap:8px;align-items:flex-start;background:#fff;border-radius:12px;padding:9px 11px;margin:8px 0;font-size:14px;line-height:1.45;box-shadow:0 2px 8px rgba(15,49,104,.08)}
 .gj-say i{font-style:normal;font-size:20px;line-height:1}
@@ -174,7 +174,7 @@ const CSS = `
 .gj-json{background:#161a33;color:#9dfcb4;border-radius:10px;padding:10px 12px;font:300 12.5px/1.6 Inter,Arial,sans-serif;white-space:pre;overflow-x:auto;margin-top:8px}
 .gj-course{background:#fff;border:2px solid #96711a;border-radius:10px;padding:12px 14px;margin:10px 0 4px}
 .gj-course .tag{display:inline-block;background:#fdf8ec;color:#96711a;font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px;margin-bottom:6px}
-.gj-course b{display:block;font:300 17px Tiempos Headline,Times New Roman,serif;margin-bottom:3px}
+.gj-course b{display:block;font:300 17px Tiempos Headline,Newsreader,Times New Roman,serif;margin-bottom:3px}
 .gj-course span{font-size:14px;color:#4f4a65}
 .gj-seg{display:flex;gap:6px;flex-wrap:wrap}
 .gj-seg button{flex:1;min-width:84px;border:2px solid #fdf8ec;border-radius:10px;background:#fff;padding:8px 6px;font:700 13px Inter,Arial,sans-serif;color:#1d2238;cursor:pointer}
@@ -194,7 +194,7 @@ const CSS = `
 .gj-shared{background:#fdf8ec;border:2px solid #cb971a;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:800;font-size:14px}
 .gj-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .gj-notes div{background:#fff;border-radius:10px;padding:10px 6px;text-align:center;font-size:12px;font-weight:800;color:#5d5978}
-.gj-notes b{display:block;font:300 26px Tiempos Headline,Times New Roman,serif;color:#96711a}
+.gj-notes b{display:block;font:300 26px Tiempos Headline,Newsreader,Times New Roman,serif;color:#96711a}
 @media (max-width:820px){
 	.gj{--pw:0px;--vh:46vh}
 	.gj-pan{top:46vh;width:100%;box-shadow:0 -10px 30px rgba(0,0,0,.35);border-radius:16px 16px 0 0;padding-bottom:calc(30px + env(safe-area-inset-bottom))}

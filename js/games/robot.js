@@ -11,11 +11,11 @@
    Tableau de bord : cadrans d'articulations, capteur d'effort de la pince, caméra de la pince, journal.
    Mise en scène illustrative (cellule, client et chiffres fictifs) ; contenu à relire par un enseignant de la licence. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { makePerson } from "../kit.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { makePerson } from "../kit.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const SPEED = /[?&]vite/.test(location.search) ? 6 : 1;      // ?vite : tout va 6 fois plus vite (pour tester)
 const MENTIONS = ["De justesse", "Assez bien", "Bien", "Très bien"];
@@ -85,7 +85,7 @@ const CSS = `
 .rb-fval{font:700 13px Inter,Arial,sans-serif;color:#96711a;float:right;margin-top:-22px}
 .rb-term{font:300 12px/1.45 Inter,Arial,sans-serif;background:#16202b;color:#b9f3d0;border-radius:10px;padding:8px 10px;min-height:80px;max-height:140px;overflow:auto}
 .rb-term .ko{color:#ff8b95}.rb-term .inf{color:#fdf8ec}
-.rb-mis b.t{display:block;font:300 18px/1.2 Tiempos Headline,Times New Roman,serif;margin:2px 0 4px}
+.rb-mis b.t{display:block;font:300 18px/1.2 Tiempos Headline,Newsreader,Times New Roman,serif;margin:2px 0 4px}
 .rb-mis p{margin:0 0 6px;font-size:13.5px;line-height:1.45}
 .rb-mis .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#96711a;font-weight:800}
 .rb-say{background:#fdf8ec;border-left:4px solid #cb971a;border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.4;margin:6px 0}
@@ -126,7 +126,7 @@ const CSS = `
 .rb-ov[hidden]{display:none}
 .rb-card{max-width:520px;width:100%;max-height:100%;overflow:auto;background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 20px 50px rgba(20,30,45,.35);animation:rbUp .3s ease both}
 @keyframes rbUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.rb-card h2{font:300 24px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 8px}
+.rb-card h2{font:300 24px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 8px}
 .rb-card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#96711a;font-weight:800}
 .rb-card p{font-size:14.5px;line-height:1.5;margin:0 0 10px}
 .rb-card ul{list-style:none;margin:0 0 12px;padding:0}

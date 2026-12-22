@@ -15,10 +15,10 @@
    indénombrable) ; on ne gomme jamais, on barre dans le cahier de labo, on explique, puis on refait avec la méthode.
    L'interface est le cahier de laboratoire, à petits carreaux ; la responsable, Nadia Keller, y laisse ses visas.
    École, laboratoire, personnes et valeurs sont fictifs ou simplifiés. Contenu à relire par l'équipe de l'APES. */
-import { soleil, guideGeste, modele, meuble, grain } from "./rendu.js?v=bb1d9ed70c";
-import { stage3d, THREE } from "./stage3d.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { soleil, guideGeste, modele, meuble, grain } from "./rendu.js?v=41ad44ac9b";
+import { stage3d, THREE } from "./stage3d.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const SPEED = /[?&]vite/.test(location.search) ? 5 : 1;      // ?vite : attentes et animations 5 fois plus rapides (tests)
 
@@ -72,9 +72,9 @@ const CSS = `
 		linear-gradient(90deg,rgba(33,183,203,.15) 1px,transparent 1px) 0 0/13px 13px local,#fdfefe;
 	box-shadow:0 18px 40px rgba(15,49,104,.28),inset 0 0 0 1px #d5dee7}
 .lb-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:2px solid #0f3168;padding-bottom:4px;margin-bottom:8px;font-size:11px;font-weight:700;color:#5b6b85}
-.lb-top b{font:300 16px "Tiempos Headline",Times New Roman,serif;color:#0f3168}
+.lb-top b{font:300 16px "Tiempos Headline",Newsreader,Times New Roman,serif;color:#0f3168}
 .lb-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#13808f}
-.lb-h{font:300 24px/1.15 "Tiempos Headline",Times New Roman,serif;margin:2px 0 8px;color:#0f3168}
+.lb-h{font:300 24px/1.15 "Tiempos Headline",Newsreader,Times New Roman,serif;margin:2px 0 8px;color:#0f3168}
 .lb-p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#22335a}
 .lb-p b{font-weight:700;color:#0f3168}
 .lb-log{display:grid;gap:3px;margin:8px 0}
@@ -90,7 +90,7 @@ const CSS = `
 .lb-visa small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#13808f}
 .lb-visa:empty{display:none}
 .lb-num{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0}
-.lb-num div{font:300 26px "Tiempos Headline",Times New Roman,serif;font-variant-numeric:tabular-nums;color:#0f3168}
+.lb-num div{font:300 26px "Tiempos Headline",Newsreader,Times New Roman,serif;font-variant-numeric:tabular-nums;color:#0f3168}
 .lb-num small{display:block;font:700 10px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b6b85}
 .lb-graph{display:block;width:100%;background:#fff;border:1px solid #c9d6e3;border-radius:4px;margin:6px 0;touch-action:none;cursor:crosshair}
 .lb-eye{display:block;margin:8px auto;width:210px;height:210px;border-radius:50%;box-shadow:0 0 0 8px #0f1a2c,0 0 0 10px #5b6b85;background:#000;touch-action:none;cursor:crosshair}
@@ -102,7 +102,7 @@ const CSS = `
 .lb-ko{color:#b91c1c;font-weight:700;font-size:13.5px;margin:6px 0}
 .lb-course{background:#fff;border:1.5px dashed #21b7cb;border-radius:8px;padding:8px 10px;margin:8px 0;animation:lbW .35s both}
 .lb-course small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#13808f}
-.lb-course b{display:block;font:300 17px "Tiempos Headline",Times New Roman,serif;color:#0f3168}
+.lb-course b{display:block;font:300 17px "Tiempos Headline",Newsreader,Times New Roman,serif;color:#0f3168}
 .lb-course span{font-size:13px;color:#22335a}
 .lb-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0;background:#fff}
 .lb-tbl td{padding:5px 4px;border-top:1px solid #d5dee7}.lb-tbl td:last-child{text-align:right;font-weight:700}
@@ -179,7 +179,7 @@ export function openTP({ formation, audio, isFav, toggleFav, onClose, onEvent, o
 		box(16, Y, 3.6, "#dfe3e6", CX, 0, -3.6); box(16.2, .14, 3.8, "#c9cfd5", CX, Y - .14, -3.6);
 		// dessins d'enfants et affiche de la cantine
 		const art = W.canvasTex(512, 160, x => {
-			x.fillStyle = "#fff"; x.fillRect(0, 0, 512, 160); x.fillStyle = "#0f3168"; x.font = "300 44px 'Tiempos Headline',Times New Roman,serif"; x.textAlign = "center";
+			x.fillStyle = "#fff"; x.fillRect(0, 0, 512, 160); x.fillStyle = "#0f3168"; x.font = "300 44px 'Tiempos Headline',Newsreader,Times New Roman,serif"; x.textAlign = "center";
 			x.fillText("Cantine des Tilleuls", 256, 70); x.font = "700 22px Inter,Arial,sans-serif"; x.fillStyle = "#13808f"; x.fillText("Bon appétit ! · école élémentaire (fictive)", 256, 118);
 		});
 		mesh(G(new THREE.PlaneGeometry(7, 2.2)), new THREE.MeshBasicMaterial({ map:art }), CX - 4, 8.6, -5.35);
@@ -928,7 +928,7 @@ export function openTP({ formation, audio, isFav, toggleFav, onClose, onEvent, o
 			bulTex.redraw((x, w, h) => {
 				x.fillStyle = "#fffdf8"; x.fillRect(0, 0, w, h);
 				x.fillStyle = "#0f3168"; x.fillRect(0, 0, w, 110);
-				x.fillStyle = "#fff"; x.font = "300 44px 'Tiempos Headline',Times New Roman,serif"; x.fillText("Bulletin d'analyse", 50, 70);
+				x.fillStyle = "#fff"; x.font = "300 44px 'Tiempos Headline',Newsreader,Times New Roman,serif"; x.fillText("Bulletin d'analyse", 50, 70);
 				x.font = "700 22px Inter,Arial,sans-serif"; x.textAlign = "right"; x.fillText(`Laboratoire des eaux (fictif) · n° ${SAMPLE}`, w - 50, 68); x.textAlign = "left";
 				x.fillStyle = "#22335a"; x.font = "300 24px Inter,Arial,sans-serif";
 				x.fillText("Prélèvement : école élémentaire des Tilleuls (fictive), robinet de la cantine, lundi 8 h 52", 50, 160);

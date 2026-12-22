@@ -5,10 +5,10 @@
      seuil de rentabilité, décision d'investissement) qui révèle le cours de la licence.
    Les chiffres sont volontairement simples et doivent être relus par un enseignant de la licence. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
-import { makeStudent, std, box, cyl, mesh, mulberry32 } from "../kit.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
+import { makeStudent, std, box, cyl, mesh, mulberry32 } from "../kit.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 /* ---------- Économie du Comptoir (à valider par l'enseignant) ---------- */
 const ECO = { amortVelo:7, cafe:.25, lait:.20, gobelet:.10, tasse:.55, croissantAchat:.45, croissantPrix:1.2, salaire:25,
@@ -107,7 +107,7 @@ const CSS = `
 .cz-card{width:100%;max-width:470px;background:#e9f7fa;border-radius:24px;box-shadow:0 30px 80px rgba(20,10,5,.45);padding:20px 18px 18px;animation:czUp .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes czUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .cz-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0f3168}
-.cz-h{font:300 23px/1.15 Tiempos Headline,Times New Roman,serif;margin:4px 0 6px}
+.cz-h{font:300 23px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:4px 0 6px}
 .cz-p{margin:0 0 12px;color:#4f5c69;font-size:14.5px}
 .cz-row{background:#fff;border:1px solid #e9f7fa;border-radius:16px;padding:11px 13px;margin-bottom:8px}
 .cz-row .t{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px}
@@ -142,7 +142,7 @@ const CSS = `
 .cz-opt.ko{border-color:#0f3168;background:#fdeceb}
 .cz-course{background:#fff;border:2px solid #21b7cb;border-radius:16px;padding:12px 14px;margin:10px 0 4px}
 .cz-course .tag{display:inline-block;background:#e9f7fa;color:#0f3168;font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px;margin-bottom:6px}
-.cz-course b{display:block;font:300 17px Tiempos Headline,Times New Roman,serif;margin-bottom:3px}
+.cz-course b{display:block;font:300 17px Tiempos Headline,Newsreader,Times New Roman,serif;margin-bottom:3px}
 .cz-course span{font-size:14px;color:#4f5c69}
 .cz-chart{width:100%;height:150px;display:block;background:#fff;border:1px solid #e9f7fa;border-radius:14px;margin:6px 0 10px}
 .cz-big{font-size:50px;text-align:center}
@@ -226,8 +226,8 @@ export function openComptoir({ formation, audio, isFav, toggleFav, onClose, onEv
 	function paintMenu(){
 		const x = menuCv.getContext("2d");
 		x.fillStyle = "#2c2f2b"; x.fillRect(0,0,512,300); x.strokeStyle = "#a07a4e"; x.lineWidth = 14; x.strokeRect(7,7,498,286);
-		x.fillStyle = "#f4ead6"; x.textAlign = "center"; x.font = "300 46px Tiempos Headline,Times New Roman,serif"; x.fillText("Le Comptoir", 256, 70);
-		x.textAlign = "left"; x.font = "300 34px Tiempos Headline,Times New Roman,serif"; x.fillStyle = "#f4ead6";
+		x.fillStyle = "#f4ead6"; x.textAlign = "center"; x.font = "300 46px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillText("Le Comptoir", 256, 70);
+		x.textAlign = "left"; x.font = "300 34px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillStyle = "#f4ead6";
 		x.fillText("Café / cappuccino", 50, 150); x.fillText("Croissant", 50, 220);
 		x.textAlign = "right"; x.fillStyle = "#e9c27a"; x.fillText(euro(curPrice()), 462, 150); x.fillText(euro(ECO.croissantPrix), 462, 220);
 		menuTex.needsUpdate = true;

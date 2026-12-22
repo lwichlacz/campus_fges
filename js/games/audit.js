@@ -10,12 +10,12 @@
    La fiche est une feuille de travail d'auditeur sur son porte-bloc ; la responsable laisse des notes de revue.
    Entreprise, personnes, sociétés et documents sont fictifs. Contenu à relire par un enseignant de la licence. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=bb1d9ed70c";
+import { studio } from "./studio.js?v=41ad44ac9b";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { soigner, modele, meuble, grain } from "./rendu.js?v=bb1d9ed70c";
-import { mountTable, MOBILE } from "./table.js?v=bb1d9ed70c";
-import { jpoCard } from "./jpo.js?v=bb1d9ed70c";
-import { palier } from "./palier.js?v=bb1d9ed70c";
+import { soigner, modele, meuble, grain } from "./rendu.js?v=41ad44ac9b";
+import { mountTable, MOBILE } from "./table.js?v=41ad44ac9b";
+import { jpoCard } from "./jpo.js?v=41ad44ac9b";
+import { palier } from "./palier.js?v=41ad44ac9b";
 
 const COURSES = {
 	compta:   ["L1", "Comptabilité financière", "Classer chaque opération : une charge, un produit, ou un investissement qui s'amortit sur plusieurs années."],
@@ -52,7 +52,7 @@ const EXTRA_CSS = `
 .aw-clip{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:9px 9px 5px 5px;background:linear-gradient(#e4e7eb,#9aa2ab);box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.15)}
 .aw-clip:after{content:"";position:absolute;left:50%;top:7px;width:30px;height:9px;border-radius:5px;transform:translateX(-50%);background:#7b5a3c;box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
 .aw-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:6px}
-.aw-hd b{display:block;font:300 16px/1.2 Tiempos Headline,Times New Roman,serif;color:#0f3168}
+.aw-hd b{display:block;font:300 16px/1.2 Tiempos Headline,Newsreader,Times New Roman,serif;color:#0f3168}
 .aw-hd small{display:block;font-size:11.5px;font-weight:700;color:#6a6f78}
 .aw-ref{flex:none;border:2px solid #0f3168;border-radius:4px;padding:2px 8px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.08em;color:#0f3168;background:#fffdf6}
 .aw-ref b{font:300 18px/1.1 Inter,Arial,sans-serif}
@@ -63,7 +63,7 @@ const EXTRA_CSS = `
 .aw-tabs span.past{background:#dfeee3;color:#2f6b45;border-color:#9cc7a8}
 .aw-tabs span.now{background:#0f3168;color:#fff;border-color:#0f3168}
 .aw-k{font-size:10.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#872850}
-.aw-h{font:300 21px/1.15 Tiempos Headline,Times New Roman,serif;margin:2px 0 6px;color:#1b2140}
+.aw-h{font:300 21px/1.15 Tiempos Headline,Newsreader,Times New Roman,serif;margin:2px 0 6px;color:#1b2140}
 .aw-p{margin:0 0 9px;color:#3e434c;font-size:14px;line-height:1.5}
 .aw-tm{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;font-weight:800;color:#6a6f78;margin:0 0 8px}
 .aw-tm b{color:#2f6b45}.aw-tm b.r{color:#b91c1c}
@@ -371,7 +371,7 @@ function world(canvas){
 			const D = doc(4.4, 5.2, (x, w, h) => {
 				x.fillStyle = "#fffdf8"; x.fillRect(0, 0, w, h); x.fillStyle = v.col; x.fillRect(0, 0, w, 16);
 				T(x, v.sale ? "FACTURE DE VENTE" : "FACTURE", 20, 58, 20, { w:900, c:"#6a6f78" });
-				x.font = "300 30px Tiempos Headline,Times New Roman,serif"; x.fillStyle = "#1b2140"; wrap(x, v.l, 20, 104, w - 40, 34);
+				x.font = "300 30px Tiempos Headline,Newsreader,Times New Roman,serif"; x.fillStyle = "#1b2140"; wrap(x, v.l, 20, 104, w - 40, 34);
 				T(x, "Total HT", 20, h - 140, 22, { c:"#6a6f78" }); T(x, euro(v.ht), w - 20, h - 140, 24, { a:"right", w:800 });
 				T(x, "Total TTC", 20, h - 90, 24, { w:800 }); T(x, euro(v.ttc), w - 20, h - 90, 30, { a:"right", w:900 });
 				if(st.done.has(v.id)){ x.globalAlpha = .9; T(x, "✓ pointé", w - 20, h - 26, 28, { a:"right", w:900, c:"#2f6b45" }); x.globalAlpha = 1; }
@@ -417,7 +417,7 @@ function world(canvas){
 		x.fillStyle = "#fffef9"; x.fillRect(0, 0, w, h);
 		x.strokeStyle = "#1e305e"; x.lineWidth = 3*s; x.strokeRect(14*s, 14*s, w - 28*s, h - 28*s);
 		T(x, "GREFFE DU TRIBUNAL DE COMMERCE DE LILLE MÉTROPOLE", w/2, 72*s, 17*s, { a:"center", w:800, c:"#1e305e" });
-		T(x, "Extrait Kbis", w/2, 128*s, 46*s, { a:"center", w:300, f:"Tiempos Headline, Times New Roman,serif", c:"#1b2140" });
+		T(x, "Extrait Kbis", w/2, 128*s, 46*s, { a:"center", w:300, f:"Tiempos Headline, Newsreader, Times New Roman,serif", c:"#1b2140" });
 		T(x, "Extrait d'immatriculation principale au registre", w/2, 160*s, 17*s, { a:"center", c:"#3e434c" });
 		T(x, "du commerce et des sociétés · à jour au 2 octobre 2026", w/2, 182*s, 17*s, { a:"center", c:"#3e434c" });
 		let y = 220*s;
@@ -451,14 +451,14 @@ function world(canvas){
 	});
 	pinDoc("morel", 5, 3.8, 6.6, 11, (x, w, h) => {
 		head(x, w, "#5d6b7a", "FICHE SALARIÉ · confidentiel");
-		T(x, "MOREL Julien", 22, 106, 30, { w:300, f:"Tiempos Headline, Times New Roman,serif", c:"#1b2140" });
+		T(x, "MOREL Julien", 22, 106, 30, { w:300, f:"Tiempos Headline, Newsreader, Times New Roman,serif", c:"#1b2140" });
 		T(x, "Comptable de l'entreprise, depuis 2019", 22, 144, 19, { c:"#3e434c" });
 		T(x, "Adresse", 22, 192, 17, { c:"#6a6f78" }); T(x, "14 rue des Lilas, 59000 Lille", 22, 222, 22, { w:800 });
 		T(x, "IBAN de paie", 22, 270, 17, { c:"#6a6f78" }); T(x, "FR76 •••• •••• •••• •••• 4821", 22, 304, 23, { w:700, f:"Inter,Arial,sans-serif" });
 	});
 	pinDoc("benali", 5, 3.8, 3.6, 5.6, (x, w, h) => {
 		head(x, w, "#5d6b7a", "FICHE SALARIÉ · confidentiel");
-		T(x, "BENALI Inès", 22, 106, 30, { w:300, f:"Tiempos Headline, Times New Roman,serif", c:"#1b2140" });
+		T(x, "BENALI Inès", 22, 106, 30, { w:300, f:"Tiempos Headline, Newsreader, Times New Roman,serif", c:"#1b2140" });
 		T(x, "Commerciale, depuis 2022", 22, 144, 19, { c:"#3e434c" });
 		T(x, "Adresse", 22, 192, 17, { c:"#6a6f78" }); T(x, "3 place du Concert, 59800 Lille", 22, 222, 22, { w:800 });
 		T(x, "IBAN de paie", 22, 270, 17, { c:"#6a6f78" }); T(x, "FR76 •••• •••• •••• •••• 0937", 22, 304, 23, { w:700, f:"Inter,Arial,sans-serif" });
