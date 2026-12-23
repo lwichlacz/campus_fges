@@ -63,6 +63,19 @@ function cfges_avec_contenus($list) {
 		}
 		$out[] = $f;
 	}
+	// masquée dans le code du campus, réaffichée ici : elle manque dans formations.json, on la reprend des textes de départ
+	$base = cfges_base();
+	foreach ($base['formations'] as $f) {
+		$o = $ov[$f['id']] ?? null;
+		if (!$o || !isset($o['off']) || $o['off']) continue;
+		$f = array_merge($f, $o); $game = null;
+		foreach ($base['jeux'] as $g) if ($g['fid'] === $f['id']) {
+			$g = array_merge($g, $p['jeux'][$g['id']] ?? []);
+			if (empty($g['off'])) $game = ['id' => $g['id'], 'title' => $g['title'], 'icon' => $g['icon'], 'dur' => $g['dur'], 'pitch' => $g['pitch']];
+			break;
+		}
+		$out[] = ['id' => $f['id'], 'name' => $f['name'], 'school' => $f['school'], 'level' => $f['level'], 'levelLabel' => $niv[$f['level']] ?? '', 'url' => $f['url'], 'game' => $game];
+	}
 	foreach ($ov as $id => $o) if (!empty($o['neuf']) && empty($o['off']) && !empty($o['name'])) {
 		$out[] = ['id' => $id, 'name' => $o['name'], 'school' => $o['school'] ?? 'FGES', 'level' => $o['level'] ?? 'L', 'levelLabel' => $niv[$o['level'] ?? 'L'] ?? '', 'url' => $o['url'] ?? '', 'game' => null];
 	}
@@ -120,6 +133,7 @@ function cfges_champs($o, $regles) {
 		if (is_int($regle)) $r[$k] = cfges_t($o[$k], $regle);
 		elseif ($regle === 'url') $r[$k] = cfges_u($o[$k]);
 		elseif ($regle === 'oui') { if (!empty($o[$k])) $r[$k] = 1; }
+		elseif ($regle === 'visible') $r[$k] = empty($o[$k]) ? 0 : 1;      // 0 : réaffiche une formation masquée dans le code
 		elseif (is_array($regle)) { if (in_array($o[$k], $regle, true)) $r[$k] = $o[$k]; }
 		else $r[$k] = $regle($o[$k]);
 	}
@@ -149,13 +163,13 @@ function cfges_nettoie($doc) {
 		'formations' => ['name' => 140, 'school' => ['FGES', 'ISEA', 'EDN'], 'level' => ['prep', 'L', 'LP', 'M', 'DU'], 'place' => ['falise', 'wenov', 'ha'],
 			'seats' => function ($v) { return max(0, min(9999, (int) $v)); }, 'rhythm' => 90, 'pitch' => 260, 'url' => 'url',
 			'p' => function ($v) { return cfges_liste($v, 12, function ($l) { $l = [cfges_t($l[0] ?? '', 80), cfges_t($l[1] ?? '', 700)]; return $l === ['', ''] ? null : $l; }); },
-			'j' => 700, 'a' => 700, 'k' => 300, 'off' => 'oui', 'neuf' => 'oui'],
+			'j' => 700, 'a' => 700, 'k' => 300, 'off' => 'visible', 'neuf' => 'oui'],
 		'lieux' => ['name' => 90, 'kicker' => 120, 'text' => 900,
 			'facts' => function ($v) { return cfges_liste($v, 6, function ($t) { $t = cfges_t($t, 60); return $t === '' ? null : $t; }); },
 			'links' => function ($v) { return cfges_liste($v, 8, function ($l) { $l = cfges_champs($l, ['label' => 80, 'url' => 'url']) + ['label' => '', 'url' => '']; return implode('', $l) === '' ? null : $l; }); }],
-		'jeux' => ['title' => 70, 'hook' => 160, 'pitch' => 700, 'dur' => 60, 'img' => 'url', 'off' => 'oui'],
+		'jeux' => ['title' => 70, 'hook' => 160, 'pitch' => 700, 'dur' => 60, 'img' => 'url', 'off' => 'visible'],
 		'journees' => ['who' => 40, 'level' => 90, 'pitch' => 200,
-			'steps' => function ($v) { return cfges_liste($v, 30, function ($s) { return cfges_champs($s, ['h' => 8, 't' => 400]) + ['h' => '', 't' => '']; }); }, 'off' => 'oui'],
+			'steps' => function ($v) { return cfges_liste($v, 30, function ($s) { return cfges_champs($s, ['h' => 8, 't' => 400]) + ['h' => '', 't' => '']; }); }, 'off' => 'visible'],
 	];
 	foreach ($regles as $s => $r) {
 		$n = 0;
@@ -187,7 +201,7 @@ function cfges_erreurs($doc) {
 		if ($r['label'] === '') $e[] = "$n : le nom manque.";
 		if ($r['url'] === '') $e[] = "$n : l'adresse de la page manque ou n'est pas valable.";
 	}
-	$visibles = array_filter($b['formations'], function ($f) use ($doc) { return empty($doc['formations'][$f['id']]['off']); });
+	$visibles = array_filter($b['formations'], function ($f) use ($doc) { return empty($doc['formations'][$f['id']]['off'] ?? $f['off'] ?? 0); });
 	if (!$visibles) $e[] = 'Formations : il doit en rester au moins une visible.';
 	foreach ($doc['formations'] ?? [] as $id => $o) {
 		$f = array_merge($b['formations'][$id] ?? [], $o);

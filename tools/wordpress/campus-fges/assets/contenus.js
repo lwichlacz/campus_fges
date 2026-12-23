@@ -51,7 +51,7 @@
 	function ecartsDe(s, x){
 		const b = deBase(s, x.id), m = {};
 		for(const k of SECTIONS[s]) if(!b || !pareil(x[k], b[k])) m[k] = propre(s, k, x[k]);
-		if(x.off) m.off = 1;
+		if(!!x.off !== !!(b && b.off)) m.off = x.off ? 1 : 0;      // 0 : masquée dans le code, réaffichée ici
 		if(!b) m.neuf = 1;
 		return m;
 	}

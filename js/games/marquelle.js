@@ -13,11 +13,11 @@
    Commune, personnes, entreprises et chiffres sont fictifs et simplifiés. Contenus à relire par l'équipe pédagogique
    (docs/validation-licence-aese.md). */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=41ad44ac9b";
+import { studio } from "./studio.js?v=ed4f4a85f4";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { makePerson } from "../kit.js?v=41ad44ac9b";
-import { jpoCard } from "./jpo.js?v=41ad44ac9b";
-import { palier } from "./palier.js?v=41ad44ac9b";
+import { makePerson } from "../kit.js?v=ed4f4a85f4";
+import { jpoCard } from "./jpo.js?v=ed4f4a85f4";
+import { palier } from "./palier.js?v=ed4f4a85f4";
 
 /* ---------- les cours (disciplines de la licence, fiche fges.fr ; la maquette par année n'est pas encore publiée) ---------- */
 const COURSES = {

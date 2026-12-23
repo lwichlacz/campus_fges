@@ -60,7 +60,7 @@ else ok(`un seul numéro de version (${[...versions][0] || "aucun"})`);
 // formations.json (lu par l'extension WordPress) doit suivre js/data.js
 {
 	const d = await import(new URL("../js/data.js", import.meta.url).href);
-	const want = d.FORMATIONS.map(f => `${f.id}|${f.name}|${d.GAMES[f.id] ? d.GAME_INFO[d.GAMES[f.id]].title : ""}`).join("\n");
+	const want = d.FORMATIONS.filter(f => !d.MASQUEES.includes(f.id)).map(f => `${f.id}|${f.name}|${d.GAMES[f.id] ? d.GAME_INFO[d.GAMES[f.id]].title : ""}`).join("\n");
 	let have = "";
 	try { have = JSON.parse(readFileSync(join(ROOT, "formations.json"), "utf8")).formations.map(f => `${f.id}|${f.name}|${f.game ? f.game.title : ""}`).join("\n"); } catch(e){}
 	if(have !== want) bad("formations.json n'est plus à jour : lancer python tools/wordpress/build.py");
@@ -193,7 +193,7 @@ async function browserChecks(){
 			});
 		}
 		await evaluate(`window.campus.placeExt("ha"); ${frames(4)}`);
-		const games = await evaluate(`return Object.keys((await import("./js/data.js")).GAMES);`);
+		const games = await evaluate(`const d = await import("./js/data.js"); return Object.keys(d.GAMES).filter(id => !d.MASQUEES.includes(id));`);
 		for(const fid of games){
 			await step(`mini-jeu : ${fid}`, async () => {
 				await evaluate(`window.__avant = new Set(document.body.children); window.campus.openGame("${fid}");

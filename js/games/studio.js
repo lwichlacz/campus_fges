@@ -9,7 +9,7 @@
    Usage, une fois le rendu et la scène créés :  studio(renderer, scene, { dof:true, warm:.5, env:.6 })
    Tout est libéré avec renderer.dispose(). */
 import * as THREE from "three";
-import { qualiteJeu } from "./rendu.js?v=41ad44ac9b";
+import { qualiteJeu } from "./rendu.js?v=ed4f4a85f4";
 
 function roomScene(warm){
 	const s = new THREE.Scene();

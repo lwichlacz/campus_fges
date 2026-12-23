@@ -5,7 +5,7 @@
 const LV = { prep:"Année préparatoire", L:"Licences et prépas", LP:"Licence professionnelle", M:"Masters", DU:"Diplômes d'université" };
 
 export function formations(d){
-	return { formations:d.FORMATIONS.map(f => {
+	return { formations:d.FORMATIONS.filter(f => !d.MASQUEES.includes(f.id)).map(f => {
 		const g = d.GAMES[f.id] && d.GAME_INFO[d.GAMES[f.id]];
 		return { id:f.id, name:f.name, school:f.school, level:f.level, levelLabel:LV[f.level] || f.level, url:f.url,
 			game: g ? { id:d.GAMES[f.id], title:g.title, icon:g.icon, dur:g.dur, pitch:g.pitch } : null };
@@ -19,7 +19,7 @@ export function base(d, details, index){
 		accueil:{ titre:d.ACCUEIL.titre, texte:d.ACCUEIL.texte, anecdotes:tips },
 		catalogue:d.CATALOGUE_PLAQUETTES,
 		rdv:d.RENDEZ_VOUS,
-		formations:d.FORMATIONS.map(f => { const x = details[f.id] || {}; return { ...f, p:x.p || [], j:x.j || "", a:x.a || "", k:x.k || "" }; }),
+		formations:d.FORMATIONS.map(f => { const x = details[f.id] || {}; return { ...f, p:x.p || [], j:x.j || "", a:x.a || "", k:x.k || "", ...(d.MASQUEES.includes(f.id) ? { off:1 } : {}) }; }),
 		lieux:[...Object.entries(d.PLACES).map(([id, p]) => lieu(id, p, "batiment")), ...Object.entries(d.LIFE).map(([id, p]) => lieu(id, p, p.zone === "eura" ? "eura" : "vauban"))],
 		jeux:Object.entries(d.GAME_INFO).map(([id, g]) => ({ id, fid:g.fid, icon:g.icon, where:g.whereLabel, title:g.title, hook:g.hook, pitch:g.pitch, dur:g.dur, img:"" })),
 		journees:Object.entries(d.DAYS).map(([id, j]) => ({ id, fid:j.fid, icon:j.icon, who:j.who, level:j.level, pitch:j.pitch,

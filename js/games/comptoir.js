@@ -5,10 +5,10 @@
      seuil de rentabilité, décision d'investissement) qui révèle le cours de la licence.
    Les chiffres sont volontairement simples et doivent être relus par un enseignant de la licence. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=41ad44ac9b";
-import { makeStudent, std, box, cyl, mesh, mulberry32 } from "../kit.js?v=41ad44ac9b";
-import { jpoCard } from "./jpo.js?v=41ad44ac9b";
-import { palier } from "./palier.js?v=41ad44ac9b";
+import { studio } from "./studio.js?v=ed4f4a85f4";
+import { makeStudent, std, box, cyl, mesh, mulberry32 } from "../kit.js?v=ed4f4a85f4";
+import { jpoCard } from "./jpo.js?v=ed4f4a85f4";
+import { palier } from "./palier.js?v=ed4f4a85f4";
 
 /* ---------- Économie du Comptoir (à valider par l'enseignant) ---------- */
 const ECO = { amortVelo:7, cafe:.25, lait:.20, gobelet:.10, tasse:.55, croissantAchat:.45, croissantPrix:1.2, salaire:25,

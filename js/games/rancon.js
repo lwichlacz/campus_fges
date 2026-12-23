@@ -20,10 +20,10 @@
      7 · la cellule de crise (9 h, en visio) : à chaque objection, poser la bonne pièce du dossier sur l'écran.
    Entreprise, personnes, domaines, adresses et chiffres sont fictifs ; contenu à relire par l'équipe du master
    (docs/validation-master-cyber.md). */
-import { guideGeste, modele, meuble, grain } from "./rendu.js?v=41ad44ac9b";
-import { stage3d, THREE } from "./stage3d.js?v=41ad44ac9b";
-import { jpoCard } from "./jpo.js?v=41ad44ac9b";
-import { palier } from "./palier.js?v=41ad44ac9b";
+import { guideGeste, modele, meuble, grain } from "./rendu.js?v=ed4f4a85f4";
+import { stage3d, THREE } from "./stage3d.js?v=ed4f4a85f4";
+import { jpoCard } from "./jpo.js?v=ed4f4a85f4";
+import { palier } from "./palier.js?v=ed4f4a85f4";
 
 const COURSES = {
 	reseau:  ["M1", "Réseaux · architecture et sécurité des réseaux", "Lire un switch, repérer le poste qui chiffre, l'isoler : couper au bon endroit sans arrêter l'entreprise."],

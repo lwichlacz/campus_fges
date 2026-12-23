@@ -25,6 +25,9 @@ Dans l'administration de fges.fr, menu **Campus 3D → Contenus**.
 
 Les plaquettes PDF se choisissent dans l'onglet **Plaquettes**.
 
+**Réafficher une formation masquée** : *Contenus → Formations*, la choisir (son nom est barré), cocher « Visible sur le
+campus », puis **Publier**. Son mini-jeu et sa plaquette reviennent avec elle.
+
 ### Le calendrier à tenir
 
 | Quand | Quoi |

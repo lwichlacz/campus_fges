@@ -15,11 +15,11 @@
    anglais écrit et oral, écrire pour convaincre, communication interpersonnelle et simulations d'entretien.
    Marque, cabinet, personnes, chiffres et documents sont fictifs ; écoles réelles citées comme débouchés.
    Contenu à relire par l'équipe de la prépa (docs/validation-prepa-cupge.md). */
-import { guideGeste, modele, meuble, grain } from "./rendu.js?v=41ad44ac9b";
-import { stage3d, THREE } from "./stage3d.js?v=41ad44ac9b";
-import { makePerson } from "../kit.js?v=41ad44ac9b";
-import { jpoCard } from "./jpo.js?v=41ad44ac9b";
-import { palier } from "./palier.js?v=41ad44ac9b";
+import { guideGeste, modele, meuble, grain } from "./rendu.js?v=ed4f4a85f4";
+import { stage3d, THREE } from "./stage3d.js?v=ed4f4a85f4";
+import { makePerson } from "../kit.js?v=ed4f4a85f4";
+import { jpoCard } from "./jpo.js?v=ed4f4a85f4";
+import { palier } from "./palier.js?v=ed4f4a85f4";
 
 const COURSES = {
 	doc:    ["Prépa 1", "Technique du document", "Dépouiller une liasse, juger une source, ne garder que ce qui prouve : la base de toute synthèse."],

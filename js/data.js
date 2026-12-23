@@ -47,6 +47,10 @@ export const FORMATIONS = [
 	["duhm","Parcours Humanités & Management","FGES","DU","ha",0,"Sur mesure · sur devis","Conférences et ateliers d'éthique pour les équipes.","du-humanite-management/"]
 ].map(a => ({ id:a[0], name:a[1], school:a[2], level:a[3], place:a[4], seats:a[5], rhythm:a[6], pitch:a[7], url:U + a[8] }));
 
+/* Formations masquées sur le campus, avec leur mini-jeu et leur plaquette : js/contenu.js les retire au chargement.
+   Pour en réafficher une : enlever son identifiant d'ici, ou la rendre visible dans WordPress (Campus 3D → Contenus). */
+export const MASQUEES = ["d2", "veto", "aese"];
+
 /* Plaquettes : id de formation → lien direct vers le PDF (plaquettes de nov. 2026, toutes vérifiées le 27/11/2026).
    Tant qu'une formation n'a pas son lien (les DU), le visiteur reçoit le catalogue Calaméo de toutes les plaquettes. */
 const P = "https://www.fges.fr/wp-content/uploads/2026/11/Plaquette-";

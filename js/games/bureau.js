@@ -7,9 +7,9 @@
    - la calculatrice de bureau, et les petites animations (envol, apparition, tremblement au tampon).
    createBureau(canvas, { views, bg, fog }) → l'objet W que l'on donne à mountTable (T.bind(W)). */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=41ad44ac9b";
+import { studio } from "./studio.js?v=ed4f4a85f4";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { soigner, rendreJeu, ombreSelonQualite, geoBiseau, decalSurSurface } from "./rendu.js?v=41ad44ac9b";
+import { soigner, rendreJeu, ombreSelonQualite, geoBiseau, decalSurSurface } from "./rendu.js?v=ed4f4a85f4";
 
 export { THREE };
 export const PX = 96;              // pixels de texture par unité, pour des documents lisibles

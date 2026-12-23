@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Campus FGES 3D
  * Description:       Relie le campus 3D de la FGES au site : les demandes de plaquettes arrivent dans le CRM, les textes du campus et les plaquettes PDF se modifient ici, et un bloc « Campus 3D » s'ajoute à n'importe quelle page.
- * Version:           3.0.0
+ * Version:           3.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            FGES · Université Catholique de Lille
@@ -18,7 +18,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('CFGES_VERSION', '3.0.0');
+define('CFGES_VERSION', '3.0.1');
 define('CFGES_FILE', __FILE__);
 define('CFGES_URL', plugin_dir_url(__FILE__));
 define('CFGES_DIR', plugin_dir_path(__FILE__));

@@ -4,8 +4,8 @@
    Si WordPress ne répond pas : la dernière version reçue sur cet appareil, sinon le contenu de départ. Le campus
    s'ouvre donc toujours.
    Tout ce qui arrive est revérifié ici (longueur, adresses, pas de balises) : les pages l'écrivent en HTML. */
-import { FORMATIONS, GAMES, GAME_INFO, PLACES, LIFE, DAYS, RENDEZ_VOUS, ACCUEIL, LEAD_ENDPOINT, reglerCatalogue } from "./data.js?v=41ad44ac9b";
-import { DETAILS } from "./details.js?v=41ad44ac9b";
+import { FORMATIONS, GAMES, GAME_INFO, PLACES, LIFE, DAYS, RENDEZ_VOUS, ACCUEIL, MASQUEES, LEAD_ENDPOINT, reglerCatalogue } from "./data.js?v=ed4f4a85f4";
+import { DETAILS } from "./details.js?v=ed4f4a85f4";
 
 const DELAI = 2500, CLE = "campusfges:contenu";
 const QS = new URLSearchParams(location.search);
@@ -23,7 +23,7 @@ const connu = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
 /** Pose les contenus de WordPress par-dessus ceux du code. Les tableaux et objets de data.js sont modifiés sur place. */
 export function appliquer(c){
-	if(!c || typeof c !== "object") return;
+	if(!c || typeof c !== "object") c = {};      // sans WordPress, il reste les formations masquées dans data.js
 
 	if(c.accueil){
 		pose(ACCUEIL, { titre:texte(c.accueil.titre, 80) || undefined, texte:texte(c.accueil.texte, 260) || undefined });
@@ -40,7 +40,7 @@ export function appliquer(c){
 		RENDEZ_VOUS.splice(0, RENDEZ_VOUS.length, ...l);
 	}
 
-	const caches = new Set();
+	const caches = new Set(MASQUEES);
 	for(const [id, o] of table(c.formations)){
 		let f = FORMATIONS.find(x => x.id === id);
 		const champs = { name:texte(o.name, 140) || undefined, school:parmi(o.school, ["FGES", "ISEA", "EDN"]), level:parmi(o.level, ["prep", "L", "LP", "M", "DU"]),
@@ -53,7 +53,7 @@ export function appliquer(c){
 			FORMATIONS.splice(n < 0 ? FORMATIONS.length : n + 1, 0, f);
 		}
 		pose(f, champs);
-		if(o.off) caches.add(id);
+		if(o.off) caches.add(id); else if(connu(o, "off")) caches.delete(id);
 		const d = DETAILS[id] = DETAILS[id] || {};
 		if(Array.isArray(o.p)){ const p = o.p.map(l => [texte(l && l[0], 80), texte(l && l[1], 700)]).filter(l => l[0] && l[1]); if(p.length) d.p = p; else delete d.p; }
 		pose(d, { j:texte(o.j, 700), a:texte(o.a, 700), k:texte(o.k, 300) });

@@ -10,12 +10,12 @@
    La fiche est une feuille de travail d'auditeur sur son porte-bloc ; la responsable laisse des notes de revue.
    Entreprise, personnes, sociétés et documents sont fictifs. Contenu à relire par un enseignant de la licence. */
 import * as THREE from "three";
-import { studio } from "./studio.js?v=41ad44ac9b";
+import { studio } from "./studio.js?v=ed4f4a85f4";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { soigner, modele, meuble, grain } from "./rendu.js?v=41ad44ac9b";
-import { mountTable, MOBILE } from "./table.js?v=41ad44ac9b";
-import { jpoCard } from "./jpo.js?v=41ad44ac9b";
-import { palier } from "./palier.js?v=41ad44ac9b";
+import { soigner, modele, meuble, grain } from "./rendu.js?v=ed4f4a85f4";
+import { mountTable, MOBILE } from "./table.js?v=ed4f4a85f4";
+import { jpoCard } from "./jpo.js?v=ed4f4a85f4";
+import { palier } from "./palier.js?v=ed4f4a85f4";
 
 const COURSES = {
 	compta:   ["L1", "Comptabilité financière", "Classer chaque opération : une charge, un produit, ou un investissement qui s'amortit sur plusieurs années."],
